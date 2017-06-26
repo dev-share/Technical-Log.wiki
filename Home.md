@@ -25,3 +25,5 @@ Welcome to the complex-system wiki!
 8.Maven配置以及丰富Maven仓库(setting.xml|pom.xml)
 
 9.支持Kafka消息队列服务
+
+10.支持MongoDB连接及其接口服务封装
