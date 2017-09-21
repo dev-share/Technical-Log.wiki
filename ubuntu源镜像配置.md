@@ -32,7 +32,6 @@
 *  deb-src http://cn.archive.ubuntu.com/ubuntu/ trusty-updates main restricted universe multiverse
 *  deb-src http://cn.archive.ubuntu.com/ubuntu/ trusty-backports main restricted universe multiverse
 *  deb-src http://cn.archive.ubuntu.com/ubuntu/ trusty-proposed main restricted universe multiverse
-*  deb http://archive.canonical.com/ubuntu/ trusty partner
 *  deb http://extras.ubuntu.com/ubuntu/ trusty main
 
 软件更新
