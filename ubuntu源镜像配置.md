@@ -35,8 +35,26 @@
 *  deb http://archive.canonical.com/ubuntu/ trusty partner
 *  deb http://extras.ubuntu.com/ubuntu/ trusty main
 
+软件更新
+
 **apt-get update**
 
-**apt-get install sysstat**
+系统全部更新
 
-**apt-get install atsar**
+**apt-get dist-upgrade**
+
+安装软件
+
+sudo apt-get install sysstat
+
+sudo apt-get install atsar
+
+sudo apt-get install rpm
+
+sudo apt-get install zip
+
+sudo apt-get install gzip
+
+sudo apt-get install yum
+
+sudo apt-get install curl
