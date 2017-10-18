@@ -10,7 +10,7 @@ tar -zvxf kafka_2.11-0.9.0.1.tgz -C /home/kafka
 
 broker.id=0
 
-# socket监听IP及端口(必须包含IP以便外网访问)
+#socket监听IP及端口(必须包含IP以便外网访问)
 
 listeners=PLAINTEXT://192.168.0.1:9092
 
