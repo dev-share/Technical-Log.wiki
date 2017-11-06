@@ -43,7 +43,7 @@ PUT _cluster/settings
 
 POST _flush/synced
 
-8.等待节点恢复以及数据同步完成[yellow --> green](192.168.0.100)
+8.等待节点恢复以及数据同步完成(yellow --> green)(192.168.0.100)
 
 GET _cat/health
 
