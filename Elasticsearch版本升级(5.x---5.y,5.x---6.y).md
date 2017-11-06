@@ -33,6 +33,7 @@ GET _cat/nodes?v
 6.启用分配(192.168.0.100)
 
 PUT _cluster/settings
+
 {
   "transient": {
     "cluster.routing.allocation.enable": "all"
