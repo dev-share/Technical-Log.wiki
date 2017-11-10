@@ -1,7 +1,9 @@
-1.注册一个 Sonatype用户#[https://issues.sonatype.org/secure/Signup!default.jspa]
+1.注册一个 Sonatype用户[https://issues.sonatype.org/secure/Signup!default.jspa]
+
 2.创建一个发布构件的 Issue
 
 3.pom.xml配置
+
 `<profiles>`
     `<profile>`
         `<id>**sonatype-oss-release**</id>`
@@ -44,31 +46,44 @@
 
 4.setting.xml
 
-<server>  
-    <id>Sonatype</id>  
-    <username>Sonatype账号</username>  
-    <password>Sonatype密码</password>  
-</server>
+`<server>  `
+    `<id>Sonatype</id>  `
+    `<username>Sonatype账号</username>  `
+    `<password>Sonatype密码</password>  `
+`</server>`
 
 id对应pom中distributionManagement的ID
 
 4.下载 #[Gpg4win]https://www.gpg4win.org/download.html  软件来生成密钥对
+
 5.安装Gpg4win生产秘钥
+
 1）gpg --version
+
 2）gpg --gen-key   输入Sonatype用户名、邮箱、选择**(O)key**?O 
+
 3）输入秘钥Passphase，记住秘钥发布使用
+
 4）gpg --list-keys 查看加密key（秘钥后8位）
+
 C:/Users/yi.zhang>gpg --list-keys
+
 C:/Users/yi.zhang/AppData/Roaming/gnupg/pubring.kbx
+
 ---------------------------------------------------
+
 pub   rsa2048 2017-11-09 [SC] [expires: 2019-11-09]
       647D43AD8D1F22F10D98FC021D85B2632C87E20A
+
 uid           [ultimate] ukelink <yi.zhang@ucloudlin
+
 sub   rsa2048 2017-11-09 [E] [expires: 2019-11-09]
 
 pub   rsa2048 2017-11-10 [SC] [expires: 2019-11-10]
       A68D7924C3577D648C4115E065CFDF3B897F0364
+
 uid           [ultimate] ukelink <yi.zhang@ucloudlin
+
 sub   rsa2048 2017-11-10 [E] [expires: 2019-11-10]
 
 5）上传秘钥
