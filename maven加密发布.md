@@ -1,4 +1,4 @@
-1.注册一个 Sonatype用户[https://issues.sonatype.org/secure/Signup!default.jspa]
+1.注册一个 [Sonatype](https://issues.sonatype.org/secure/Signup!default.jspa)用户
 
 2.创建一个发布构件的 Issue
 
@@ -54,7 +54,7 @@
 
 id对应pom中distributionManagement的ID
 
-4.下载 #[Gpg4win]https://www.gpg4win.org/download.html  软件来生成密钥对
+4.下载 [Gpg4win](https://www.gpg4win.org/download.html)软件来生成密钥对
 
 5.安装Gpg4win生产秘钥
 
