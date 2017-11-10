@@ -6,7 +6,7 @@
 
 `<profiles>`
     `<profile>`
-        `<id>**sonatype-oss-release**</id>`
+        `<id>sonatype-oss-release</id>`
         `<build>`
 	    `<plugins>`
                 `<plugin>`
@@ -32,17 +32,17 @@
 	      	`<url>http://central.maven.org/maven2/</url>    `
 	    `</repository> -->`
 	    `<repository>    `
-	      	`<id>**Sonatype**</id>    `
+	      	`<id>Sonatype</id>    `
 	      	`<!-- <url>https://oss.sonatype.org/content/repositories/releases/</url> -->`
 	      	`<url>https://oss.sonatype.org/service/local/staging/deploy/maven2/</url>`
 	    `</repository>`
 	    `<snapshotRepository>`
-	    	`<id>**Sonatype**</id>    `
+	    	`<id>Sonatype</id>    `
 	      	`<url>https://oss.sonatype.org/content/repositories/snapshots/</url> `
 	    `</snapshotRepository>`
 `</distributionManagement>`
 
-注意加粗部分，发布时使用
+注意profile/distributionManagement中ID部分，发布时使用
 
 4.setting.xml
 
