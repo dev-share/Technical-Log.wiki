@@ -99,28 +99,28 @@ mongoimport -d local -c gis  --type json --file likehua.data
 
 ## 二、常见问题
 
-1.Linux下配置启动
+# 1.Linux下配置启动
 
 mongod -f /etc/mongod.conf &
 
 ip映射：修改mongod.conf中IP为0.0.0.0
 
-2.mongodb localhost connection refused问题
+# 2.Linux下mongodb localhost connection refused问题
 
-1.查看保存数据库的目录是否存在
+1)查看保存数据库的目录是否存在
 
 ls -ld /data/db
 
-2.启动MongoDB的同时指定数据库保存在什么地方
+2)启动MongoDB的同时指定数据库保存在什么地方
 
 mongod --dbpath /data/db
 
-3.重启服务
+3)重启服务
 
 killall -9 mongo
 
 mongod -f /etc/mongod.conf &
 
-4.执行mongo
+4)执行mongo
 
 mongo
