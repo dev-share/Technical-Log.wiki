@@ -1,4 +1,4 @@
-## 一、安装配置
+# 一、安装配置
 
 1.下载安装
 
@@ -97,15 +97,15 @@ mongoimport -d tank -c users --type csv --headerline --file tank/users.csv
 mongoimport -d local -c gis  --type json --file likehua.data
 
 
-## 二、常见问题
+# 二、常见问题
 
-# 1.Linux下配置启动
+### 1.Linux下配置启动
 
 mongod -f /etc/mongod.conf &
 
 ip映射：修改mongod.conf中IP为0.0.0.0
 
-# 2.Linux下mongodb localhost connection refused问题
+### 2.Linux下mongodb localhost connection refused问题
 
 1)查看保存数据库的目录是否存在
 
