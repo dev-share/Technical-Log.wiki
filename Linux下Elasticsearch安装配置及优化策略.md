@@ -76,16 +76,37 @@ PUT /my_index/_settings
 
 5）集群单播优化(elasticsearch.yml)
  
- bootstrap.memory_lock: true
+ # ---------------------------------- Cluster -----------------------------------
 
- action.destructive_requires_name: true
+ cluster.name: elasticsearch
 
- indices.fielddata.cache.size: 30%
+# ------------------------------------ Node ------------------------------------
 
+ node.name: elasticsearch-node1
 
- http.compression: true
+# ----------------------------------- Paths ------------------------------------
 
- transport.tcp.compress: true
+# ----------------------------------- Memory -----------------------------------
+
+bootstrap.memory_lock: true
+
+bootstrap.system_call_filter:false
+
+# ---------------------------------- Network -----------------------------------
+
+# network.host: 192.168.0.1
+
+ http.port: 9200
+
+http.compression: true
+
+transport.tcp.port: 9300
+
+transport.tcp.compress: true
+
+# --------------------------------- Discovery ----------------------------------
+
+#discovery.zen.minimum_master_nodes: 3
 
  discovery.zen.ping_timeout: 10s 
 
@@ -94,3 +115,27 @@ PUT /my_index/_settings
  discovery.zen.fd.ping_interval: 3s 
 
  discovery.zen.fd.ping_timeout: 30s
+
+# ---------------------------------- Gateway -----------------------------------
+
+# gateway.recover_after_nodes: 3
+
+# ---------------------------------- Various -----------------------------------
+
+action.destructive_requires_name: true //是否禁用全局通配符操作
+
+action.auto_create_index: false //是否自动创建索引
+
+xpack.security.enabled: false //是否启用安全认证
+
+# ---------------------------------- Indices -----------------------------------
+
+indices.fielddata.cache.size: 30%
+
+indices.query.bool.max_clause_count: 100000
+
+index.number_of_shards: 5
+
+index.number_of_replicas: 5
+
+index.translog.sync_interval: 30s
