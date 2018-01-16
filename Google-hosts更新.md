@@ -6,9 +6,8 @@ https://pan.baidu.com/s/1slGLZg5?errno=0&errmsg=Auth%20Login%20Sucess&&bduss=&ss
 
 2.托管地址：
 -------------------------------------------
-https://coding.net/u/scaffrey/p/hosts/git/tree/master/hosts-files
-
-https://coding.net/u/scaffrey/p/hosts/git/raw/master/hosts-files/hosts
+- https://coding.net/u/scaffrey/p/hosts/git/tree/master/hosts-files
+- https://coding.net/u/scaffrey/p/hosts/git/raw/master/hosts-files/hosts
 
 3.翻墙地址
 -----------------------------------------
