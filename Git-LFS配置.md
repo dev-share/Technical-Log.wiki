@@ -6,7 +6,7 @@ cd /d/git/css-code/v6.1.2  //1
 git init 
 git lfs track *    //2
 git add * 
-git commit -m “add *”
+git commit -m "add *"
 git lfs ls-files   //3
 git push origin master  //4
 ```
