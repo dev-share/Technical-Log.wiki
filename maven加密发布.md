@@ -50,6 +50,7 @@
 </server>
 ```
 id对应pom中distributionManagement的ID
+
 5. 下载 [Gpg4win](https://www.gpg4win.org/download.html)软件来生成密钥对
 6. 安装Gpg4win生产秘钥
 - 1）gpg --version
@@ -77,6 +78,7 @@ gpg --keyserver hkp://keyserver.ubuntu.com:11371 --send-keys 897F0364
 gpg --keyserver hkp://pool.sks-keyservers.net --send-keys 2C87E20A
 ```
 可以网络查看秘钥
+
 7. 发布jar包
 ```bash
 mvn clean deploy -P sonatype-oss-release
