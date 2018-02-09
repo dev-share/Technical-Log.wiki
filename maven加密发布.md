@@ -77,7 +77,7 @@ gpg --keyserver hkp://keyserver.ubuntu.com:11371 --send-keys 897F0364
 gpg --keyserver hkp://pool.sks-keyservers.net --send-keys 2C87E20A
 ```
 可以网络查看秘钥
-6. 发布jar包
+7. 发布jar包
 ```bash
 mvn clean deploy -P sonatype-oss-release
 ```
