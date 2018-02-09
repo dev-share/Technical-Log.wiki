@@ -84,3 +84,8 @@ gpg --keyserver hkp://pool.sks-keyservers.net --send-keys 2C87E20A
 mvn clean deploy -P sonatype-oss-release
 ```
 -P后对应pom中profile的ID，然后弹出签名输入对应过期时间Passphase
+
+以后的发布流程：
+* a）构件准备好之后，在命令行上传构建；
+* b）在https://oss.sonatype.org/ “close”并“release”构件；
+* c)等待同步好（大约2小时多）之后，就可以使用了
