@@ -19,3 +19,15 @@ filter.lfs.smudge=git-lfs smudge -- %f
 filter.lfs.process=git-lfs filter-process
 filter.lfs.required=true
 ```
+
+
+
+举例：
+```bash
+cd /d/GitHub/css-elasticsearch/elk 
+git alfs track "*/x-pack-*.zip"
+git add *.gitattributes
+git add */x-pack-*.zip
+git commit -m "x-pack"
+git push origin master
+```
