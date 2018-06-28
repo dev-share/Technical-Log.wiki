@@ -25,4 +25,4 @@ mysqldump -uroot -proot --databases db1 --tables a1 --where='id=1'  >/tmp/a1.sql
 mysqldump -uroot -proot --no-create-info --databases db1 --tables a1 --where="id='a'"  >/tmp/a1.sql
 mysqldump -uroot -proot --no-data --databases db1 >/tmp/db1.sql
 ```
-![参考](http://www.cnblogs.com/chenmh/p/5300370.html)
+[参考](http://www.cnblogs.com/chenmh/p/5300370.html)
