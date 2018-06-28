@@ -1,3 +1,10 @@
+# 一.MySQL配置
+1.Windows安装
+```cmd
+"D:\MySQL8\bin\mysqld.exe" --install  MySQL8 --defaults-file="D:\MySQL8\my.ini"
+```
+# 二.MySQL数据处理
+
 1. MySQL远程导入导出
 ```sql
 mysqldump --host=h1 -uroot -proot --databases db1 |mysql --host=h2 -uroot -proot db2
