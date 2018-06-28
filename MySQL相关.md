@@ -1,8 +1,8 @@
 # 一.MySQL配置
-1.下载
+1. 下载
 [纯净版](http://ftp.ntu.edu.tw/MySQL/Downloads/MySQL-8.0/mysql-8.0.11-winx64.msi)
 [完全版](https://cdn.mysql.com//Downloads/MySQLInstaller/mysql-installer-community-8.0.11.0.msi)
-2.Windows安装/卸载
+2. Windows安装/卸载
 ```cmd
 "D:\MySQL8\bin\mysqld.exe" --install  MySQL8 --defaults-file="D:\MySQL8\my.ini"
 "D:\MySQL8\bin\mysqld.exe" --remove  MySQL8
@@ -25,4 +25,4 @@ mysqldump -uroot -proot --databases db1 --tables a1 --where='id=1'  >/tmp/a1.sql
 mysqldump -uroot -proot --no-create-info --databases db1 --tables a1 --where="id='a'"  >/tmp/a1.sql
 mysqldump -uroot -proot --no-data --databases db1 >/tmp/db1.sql
 ```
-[参考](http://www.cnblogs.com/chenmh/p/5300370.html)
+![参考](http://www.cnblogs.com/chenmh/p/5300370.html)
