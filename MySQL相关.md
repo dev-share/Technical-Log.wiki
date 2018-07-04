@@ -25,4 +25,12 @@ mysqldump -uroot -proot --databases db1 --tables a1 --where='id=1'  >/tmp/a1.sql
 mysqldump -uroot -proot --no-create-info --databases db1 --tables a1 --where="id='a'"  >/tmp/a1.sql
 mysqldump -uroot -proot --no-data --databases db1 >/tmp/db1.sql
 ```
+```sql
+mysqldump -uroot --add-drop-table db1>/home/user/db2.sql;
+```
+2. 服务器导入
+```sql
+use db2;
+source /home/user/db2.sql;
+```
 参考:(http://www.cnblogs.com/chenmh/p/5300370.html)
