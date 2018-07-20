@@ -7,6 +7,11 @@
 "D:\MySQL8\bin\mysqld.exe" --install  MySQL8 --defaults-file="D:\MySQL8\my.ini"
 "D:\MySQL8\bin\mysqld.exe" --remove  MySQL8
 ```
+3. Windows安装
+- 纯净版安装
+- 启动服务
+>> "D:\MySQL8\bin\mysqld.exe" --install  MySQL8 --defaults-file="D:\MySQL8\my.ini"
+- 完全版安装
 # 二.MySQL数据处理
 
 1. MySQL远程导入导出
