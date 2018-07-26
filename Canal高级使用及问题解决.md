@@ -20,7 +20,8 @@ set session server_id=1;
 ```
 -- canal用户赋权
 ```sql
-create user canal identified by 'canal';    
+create user canal identified by 'canal'; 
+revoke all privileges on *.* from 'canal'@'%' ;  
 grant select,super, replication slave, replication client on *.* to 'canal'@'%';  
 -- grant all privileges on *.* to 'canal'@'%' ;  
 flush privileges;
