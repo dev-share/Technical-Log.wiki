@@ -10,10 +10,10 @@
 3. Windows安装
 - 纯净版安装
   > 可以自定义路径
-- 启动服务
-  > "D:\MySQL8\bin\mysqld.exe" --install  MySQL8 --defaults-file="D:\MySQL8\my.ini"
 - 完全版安装
   > 自定义用户以及配置
+- root登录（MySQL8）
+  > alter user 'root'@'localhost' identified with mysql_native_password by 'root';
 # 二.MySQL数据处理
 
 1. MySQL远程导入导出
