@@ -1,5 +1,6 @@
 1. 注册一个 [Sonatype](https://issues.sonatype.org/secure/Signup!default.jspa)用户
-   > https://blog.csdn.net/ssrc0604hx/article/details/51513414/
+   > https://blog.csdn.net/qiujuer/article/details/44195199
+   https://blog.csdn.net/ssrc0604hx/article/details/51513414/
    http://www.cnblogs.com/gaoxing/p/4359795.html
 2. 创建一个发布构件的 Issue
 3. pom.xml配置
