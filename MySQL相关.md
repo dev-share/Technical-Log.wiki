@@ -41,3 +41,9 @@ use db2;
 source /home/user/db2.sql;
 ```
 参考:(http://www.cnblogs.com/chenmh/p/5300370.html)
+
+3. 批量删除进程
+```sql
+select concat('KILL ',id,';') from information_schema.processlist  into outfile '/home/kill_sql.sql';
+source /home/kill_sql.sql
+```
