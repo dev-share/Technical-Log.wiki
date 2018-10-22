@@ -19,7 +19,7 @@ zookeeper.connect=localhost:2181
 ## 1.服务器优化(config/server.properties)
 ```properties
 #核数为n，其值为:n+1
-num.network.threads=3
+num.network.threads=5
 #核数为n，其值为:2n
 num.io.threads=8
 #速率:100MB/s
@@ -33,7 +33,7 @@ quota.consumer.default=104857600
 #message.max.bytes=1000000 [default:1MB]
 #log.segment.bytes=1073741824 [default:1GB]
 ```
-## 2.生产端优化(conductor.properties)
+## 2.Kafka生产者参数优化(productor.properties)
 ```properties
 batch.size=1048576
 linger.ms=100
