@@ -1,0 +1,39 @@
+# 一.安装配置
+1. 下载压缩包(例如：kafka_2.11-0.9.0.1.tgz)
+2. 解压
+```bash
+tar -zvxf kafka_2.11-0.9.0.1.tgz -C /home/kafka
+```
+3. 配置(config/server.properties)
+> 唯一标识，集群时每个节点ID唯一，由Zookeeper负责集群工作
+broker.id=0
+> socket监听IP及端口(必须包含IP以便外网访问)
+listeners=PLAINTEXT://192.168.0.1:9092
+advertised.listeners=PLAINTEXT://192.168.0.1:9092
+advertised.host.name=192.168.0.1
+> Zookeeper负责记录topic位置以及集群工作
+zookeeper.connect=localhost:2181
+# 二.性能优化
+## 1.服务器优化(config/server.properties)
+```properties
+> 核数为n，其值为:n+1
+num.network.threads=3
+> 核数为n，其值为:2n
+num.io.threads=8
+> 速率:100MB/s
+socket.send.buffer.bytes=104857600
+socket.receive.buffer.bytes=104857600
+socket.request.max.bytes=104857600
+replica.fetch.max.bytes=104857600
+quota.producer.default=104857600
+quota.consumer.default=104857600
+```
+## 2.生产端优化(conductor.properties)
+```properties
+batch.size=1048576
+linger.ms=100
+acks=all
+retries=2147483647
+max.block.ms=9223372036854775807
+request.timeout.ms=30000
+```
