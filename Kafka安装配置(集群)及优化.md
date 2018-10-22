@@ -29,6 +29,9 @@ socket.request.max.bytes=104857600
 replica.fetch.max.bytes=104857600
 quota.producer.default=104857600
 quota.consumer.default=104857600
+
+#message.max.bytes=1000000 [default:1MB]
+#log.segment.bytes=1073741824 [default:1GB]
 ```
 ## 2.生产端优化(conductor.properties)
 ```properties
