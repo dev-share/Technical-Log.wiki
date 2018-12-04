@@ -15,9 +15,9 @@ POST _flush/synced
 ```
 3. 停止低版本节点(杀掉进程)
 4. 升级版本
- A. 将关闭的低版本配置文件(elasticsearch.yml)替换新版本配置文件
- B. 安装插件
- C. 启动新版本节点
+ - A. 将关闭的低版本配置文件(elasticsearch.yml)替换新版本配置文件
+ - B. 安装插件
+ - C. 启动新版本节点
 5. 查看节点集群情况（新节点是否加入集群）
 ```http
 GET _cat/nodes?v
