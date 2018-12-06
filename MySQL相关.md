@@ -52,3 +52,38 @@ source /home/kill_sql.sql
 ```sql
 select table_name from information_schema.tables where table_schema='database1' and table_name not in('table1')
 ```
+
+2. 定时器
+```sql
+
+delimiter $$
+create event channel_test_event  
+on schedule every 1 second starts timestamp '2018-12-06 18:00:10'
+do
+begin
+    start transaction;
+    set @timenow=now(); #开始事务
+
+		INSERT INTO `channel_test` (`sp_id`, `product_type`, `channel_id`, `name`, `price`, `notice`, `source_segment`, `static_ext`, `support_cmcc`, `support_unicom`, `support_telecom`, `support_international`, `support_area`, `msg_index_type`, `mo_match_type`, `have_report`, `have_mo`, `size_max`, `size_first`, `size_charge`, `cover_key`, `submit_begin`, `submit_end`, `channel_status`, `baobei_model`, `sign_must_ext`, `allow_user_ext`, `auto_ext_src_prefix`, `auto_ext_src_length`, `save_model`, `pay_mode`, `limit_count`, `sent_count`, `charge_count`, `balance_alert_min`, `balance_alert_mails`, `balance_alert_mobiles`, `pause_count_min`) VALUES (1, 'sms', 130, concat('短信网关canal统计',NOW()), 3, '', '106942113', '', 'no', 'yes', 'no', 'no', '', 'multi', 'dest', 'yes', 'yes', 500, 70, 67, 0, '0000', '2400', 'normal', 'not_required', 'yes', 'no', '4', 2, 'single_thread', 'pre', 2521478, 0, 0, 100000, 'zhaoyu@spacei.com.cn  zhangling@spacei.com.cn  zhangfeini@spacei.com.cn', '15001210433 18710121898 13716794535  18311196021', 0);
+    # update
+    update channel_test set name=concat('update-短信网关canal统计',NOW()) where id<10000 and id>242;
+
+    commit;  #提交事务
+end  $$
+
+#查看当前是否已开启事件调度器
+#show variables like 'event_scheduler';
+# drop index channel_id on channel_test;
+#要想保证能够执行event事件，就必须保证定时器是开启状态，默认为关闭状态
+#set global event_scheduler =1;或者set GLOBAL event_scheduler = ON;
+#
+# 停止
+#ALTER EVENT channel_test_event DISABLE;
+# 开启
+#alter event channel_test_event enable;
+# 查看状态
+#select * from mysql.event
+
+delimiter ;
+
+```
