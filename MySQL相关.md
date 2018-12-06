@@ -47,3 +47,8 @@ source /home/user/db2.sql;
 select concat('KILL ',id,';') from information_schema.processlist  into outfile '/home/kill_sql.sql';
 source /home/kill_sql.sql
 ```
+# 三.MySQL常见
+1. 查询表名
+```sql
+select table_name from information_schema.tables where table_schema='database1' and table_name not in('table1')
+```
