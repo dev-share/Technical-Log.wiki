@@ -51,3 +51,32 @@ df -h
 ```bash
 du -h --max-depth=2 /home
 ```
+#### 9. 查看网卡网口名称
+```bash
+ifconfig
+#查看对于IP前的网口名称，如：eth1、p4p1
+```
+#### 10. 查看网口带宽
+```bash
+ethtool p4p1
+#带宽参数Speed: 10000Mb/s == 1250 MB/s
+Settings for p4p1:
+	Supported ports: [ FIBRE ]
+	Supported link modes:   1000baseT/Full 
+	                        10000baseT/Full 
+	Supported pause frame use: Symmetric Receive-only
+	Supports auto-negotiation: No
+	Advertised link modes:  10000baseT/Full 
+	Advertised pause frame use: No
+	Advertised auto-negotiation: No
+	Speed: 10000Mb/s
+	Duplex: Full
+	Port: FIBRE
+	PHYAD: 1
+	Transceiver: internal
+	Auto-negotiation: off
+	Supports Wake-on: g
+	Wake-on: d
+	Current message level: 0x00000000 (0)
+
+```
