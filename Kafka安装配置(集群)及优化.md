@@ -15,6 +15,11 @@ advertised.host.name=192.168.0.1
 #Zookeeper负责记录topic位置以及集群工作
 zookeeper.connect=localhost:2181
 ```
+4.启动
+```bash
+bin/zookeeper-server-start.sh config/zookeeper.properties &
+bin/zookeeper-server-start.sh config/zookeeper.properties --daemon
+```
 # 二.性能优化
 ## 1.服务器优化(config/server.properties)
 ```properties
