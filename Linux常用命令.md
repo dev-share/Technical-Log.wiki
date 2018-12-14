@@ -93,3 +93,12 @@ Settings for p4p1:
 	Current message level: 0x00000000 (0)
 
 ```
+## 三、命令
+#### 1. 查杀进程
+```bash
+kill -9 `ps -ef|grep BackendMain|grep -v grep|awk '{print $2}'`
+```
+#### 2. 查java进程
+```bash
+jps -m -v
+```
