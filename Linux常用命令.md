@@ -17,6 +17,16 @@ sed -i '1,2d' conf/example.properties
 ```bash
 server_ip=`ifconfig -a|grep inet|grep -v 127.0.0.1|grep -v 0.0.0.0|grep -v inet6|awk '{print $2}'|tr -d "addr:"`
 ```
+5. shell脚本格式化问题
+```
+cd /home/xxx/bin
+dos2unix *
+```
+或
+```
+
+```
+> 解决问题：
 ## 一、性能监控
 #### 1. 用户使用率
 ```bash
