@@ -24,9 +24,12 @@ dos2unix *
 ```
 或
 ```
-
+vim test.sh
+:set fileformat=unix
+:wq!
 ```
-> 解决问题：
+> 解决问题：syntax error unexpected end of file
+
 ## 一、性能监控
 #### 1. 用户使用率
 ```bash
