@@ -1,4 +1,7 @@
 # 一、安装部署
+### 1. 下载解压
+### 2. 启动
+redis-server --service-install redis.windows-service.conf --loglevel verbose
 # 二、性能优化
 # 三、命令
 ### 1.性能测试
