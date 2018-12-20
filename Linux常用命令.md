@@ -102,3 +102,24 @@ kill -9 `ps -ef|grep BackendMain|grep -v grep|awk '{print $2}'`
 ```bash
 jps -m -v
 ```
+#### 3. 防火墙
+```bash
+iptables -A INPUT -p tcp -d 10.10.1.189 --dport 24999 -j ACCEPT
+iptables -A OUTPUT -p tcp -d 10.10.1.189 --sport 24999 -j ACCEPT
+iptables -L -n --line-number
+iptables -D INPUT 1
+iptables -D OUTPUT 1
+```
+> 及时开启指定端口 /etc/sysconfig/iptables
+
+```bash
+#重启iptables 
+service iptables save && service iptables restart
+#关闭防火墙
+chkconfig iptables off && service iptables stop
+#
+/etc/init.d/iptables save 
+/etc/init.d/iptables restart
+/usr/sbin/iptables save
+/usr/sbin/iptables restart
+```
