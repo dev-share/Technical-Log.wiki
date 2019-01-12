@@ -93,6 +93,14 @@ Settings for p4p1:
 	Current message level: 0x00000000 (0)
 
 ```
+#### 11. 查看内存占用前10条情况
+```bash
+ps aux|head -1;ps aux --width 200|sort -rn -k +4|head
+```
+#### 12. 查看CPU占用前10条情况
+```bash
+ps aux|head -1;ps aux --width 200|sort -rn -k +3|head
+```
 ## 三、命令
 #### 1. 查杀进程
 ```bash
