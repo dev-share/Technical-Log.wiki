@@ -56,3 +56,5 @@ bin/kafka-topics.sh --list --zookeeper 192.168.1.110:2181
 ```bash
 bin/kafka-console-consumer.sh --bootstrap-server 192.168.1.117:9092  --from-beginning --topic example_t
 ```
+
+> 其他命令参考：http://kafka.apache.org/quickstart
