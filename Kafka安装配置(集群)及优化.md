@@ -47,3 +47,8 @@ retries=2147483647
 max.block.ms=9223372036854775807
 request.timeout.ms=30000
 ```
+# 三.kafka常用命令
+## 1.
+```bash
+
+```
