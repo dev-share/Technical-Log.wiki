@@ -48,7 +48,11 @@ max.block.ms=9223372036854775807
 request.timeout.ms=30000
 ```
 # 三.kafka常用命令
-## 1.
+## 1.查看所有topic
 ```bash
-
+bin/kafka-topics.sh --list --zookeeper 192.168.1.110:2181
+```
+## 2.查看指定topic 下面的数据
+```bash
+bin/kafka-console-consumer.sh --bootstrap-server 192.168.1.117:9092  --from-beginning --topic example_t
 ```
