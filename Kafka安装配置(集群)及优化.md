@@ -20,6 +20,27 @@ zookeeper.connect=localhost:2181
 bin/kafka-server-start.sh config/server.properties &
 bin/kafka-server-start.sh config/server.properties --daemon
 ```
+5.重启
+- Linux重启脚本kafka-restart.sh
+```bash
+#!/bin/bash
+path="${BASH_SOURCE-$0}"
+path="$(dirname "${path}")"
+path="$(cd "${path}";pwd)"
+base=${path}/..
+base_path="$(cd "${base}";pwd)"
+echo "---------------${base_path}"
+cd ${base_path}/bin
+sh kafka-server-stop.sh
+sh kafka-server-start.sh ${base_path}/config/server.properties &
+```
+- windows重启脚本kafka-restart.bat
+```bat
+@echo off
+set base_path=%~dp0../..
+@echo kafka-server-stop.bat
+kafka-server-start.bat %base_path%/config/server.properties
+```
 # 二.性能优化
 ## 1.服务器优化(config/server.properties)
 ```properties
