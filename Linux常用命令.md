@@ -155,22 +155,25 @@ APP_NAME=jenkins-dev
 CONF=${BASE_PATH}/conf/config.properties
 LOG=${BASE_PATH}/logs/${APP_NAME}.log
 PID=${BASE_PATH}/data/${APP_NAME}.pid
-HTTP_PORT=`sed '/http.port/!d;s/.*=//' $conf | tr -d '\r'`
+HTTP_PORT=`sed '/http.port/!d;s/.*=//' $CONF | tr -d '\r'`
 SERVER_IP=`ifconfig -a|grep inet|grep -v 127.0.0.1|grep -v 0.0.0.0|grep -v inet6|awk '{print $2}'|tr -d "addr:"`
 
-kid = `cat $pid`
-if [ -n $kid ] ; then
-	echo [`uname`(`hostname -i`)] ${APP_NAME} process [$kid] is Running!
+if [ -f $PID ] ; then
+	kid=`cat $PID`
+fi
+
+if [ -e $kid -a -n $kid ] ; then
+	echo [`hostname -i`][`uname`] ${APP_NAME} process [$kid] is Running!
 	kill -9 $kid;
 fi
 
 if [ -n "${APP_NAME}" ] ; then
-	kid = `ps -ef |grep ${APP_NAME}|grep -v grep|awk '{print $2}'`
-	echo [${SERVER_IP}]pid[$kid] from `uname`(`hostname -i`) system process!
+	kid=`ps -ef |grep ${APP_NAME}|grep -v grep|awk '{print $2}'`
+	echo [${SERVER_IP}]pid[$kid] from `uname` system process!
 fi
 
 if [ -n $kid ] ; then
-	echo [`uname`(`hostname -i`)] ${APP_NAME} process [$kid] is Running!
+	echo [`hostname -i`|`uname`] ${APP_NAME} process [$kid] is Running!
 	kill -9 $kid;
 fi
 
@@ -193,14 +196,14 @@ else
   JAVA=java
 fi
 JAVA_ENV="-server -Xms512M -Xmx512M -Xss1m "
-JAVA_OPTS="$JAVA_ENV -XX:+UseConcMarkSweepGC -XX:CMSInitiatingOccupancyFraction=75 -XX:+UseCMSInitiatingOccupancyOnly -XX:+AlwaysPreTouch -Djava.awt.headless=true -Dfile.encoding=UTF-8 -Djna.nosys=true -Djdk.io.permissionsUseCanonicalPath=true -Dio.netty.noUnsafe=true -Dio.netty.noKeySetOptimization=true -Dio.netty.recycler.maxCapacityPerThread=0 -Dlog4j.shutdownHookEnabled=false -Dlog4j2.disable.jmx=true -Dlog4j.skipJansi=true -XX:+HeapDumpOnOutOfMemoryError "
+JAVA_OPTS="$JAVA_ENV -DAPP_NAME=${APP_NAME} -XX:+UseConcMarkSweepGC -XX:CMSInitiatingOccupancyFraction=75 -XX:+UseCMSInitiatingOccupancyOnly -XX:+AlwaysPreTouch -Djava.awt.headless=true -Dfile.encoding=UTF-8 -Djna.nosys=true -Djdk.io.permissionsUseCanonicalPath=true -Dio.netty.noUnsafe=true -Dio.netty.noKeySetOptimization=true -Dio.netty.recycler.maxCapacityPerThread=0 -Dlog4j.shutdownHookEnabled=false -Dlog4j2.disable.jmx=true -Dlog4j.skipJansi=true -XX:+HeapDumpOnOutOfMemoryError "
 
 for i in "${BASE_PATH}"/lib/*.jar
 do
     CLASSPATH="$i:$CLASSPATH"
 done
 
-if [ -e $conf -a -d ${BASE_PATH}/logs ]
+if [ -e $CONF -a -d ${BASE_PATH}/logs ]
 then
 	echo -------------------------------------------------------------------------------------------
 	cd ${BASE_PATH}
@@ -254,5 +257,6 @@ else
 	echo "${APP_NAME} config($CONF) Or logs direction is not exist,please create first!"
 	rm -rf $PID
 fi
+
 
 ```
