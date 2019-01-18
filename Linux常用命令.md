@@ -230,7 +230,7 @@ then
 	do
 		sleep 5;
 		if $linux; then
-			kpid=`ps -C java -f --width 1000|grep "${APP_NAME}"|grep -v "${kpid}"|grep -v grep|awk '{print $2}'`
+			kpid=`ps -C java -f --width 1000|grep "${APP_NAME}"|grep -v "${kid}"|grep -v grep|awk '{print $2}'`
 		else 
 			kpid=`ps -C java -f --width 1000|grep "${APP_NAME}"|grep -v grep|awk '{print $2}'`
 		fi
