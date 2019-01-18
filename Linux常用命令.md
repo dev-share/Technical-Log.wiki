@@ -249,7 +249,7 @@ then
 		fi
 	done;
 	
-  	if [ "$pid" != "" ] ; then
+  	if [ "$kpid" != "" ] ; then
 		echo "=========>`hostname`(${SERVER_IP}):${APP_NAME}[pid:$kpid]STARTUP SUCCESS!"
 	else
 		echo "=========>`hostname`(${SERVER_IP}):${APP_NAME}[pid:$kpid]STARTUP FAIL!"
