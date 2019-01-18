@@ -230,18 +230,18 @@ then
 	do
 		sleep 5;
 		if $linux; then
-			kpid=`ps -C java -f --width 1000|grep "${APP_NAME}"|grep -v $kid|grep -v grep|awk '{print $2}'`
+			kpid=`ps -C java -f --width 1000|grep "${APP_NAME}"|grep -v "${kpid}"|grep -v grep|awk '{print $2}'`
 		else 
 			kpid=`ps -C java -f --width 1000|grep "${APP_NAME}"|grep -v grep|awk '{print $2}'`
 		fi
 		
-		if [ "$kpid" != "" ] ; then
-			echo "[pid:$kpid]OK! cost:${DEV_LOOPS}"
+		if [ "${kpid}" != "" ] ; then
+			echo "[pid:${kpid}]OK! cost:${DEV_LOOPS}"
 			break;
 		fi
 		
 		if [ ${DEV_LOOPS} -gt 10 ] ; then
-			echo "[pid:$kpid]NO! cost:${DEV_LOOPS}"
+			echo "[pid:${kpid}]NO! cost:${DEV_LOOPS}"
 			break;
 		else
 			let DEV_LOOPS=${DEV_LOOPS}+1;
@@ -249,10 +249,10 @@ then
 		fi
 	done;
 	
-  	if [ "$kpid" != "" ] ; then
-		echo "=========>`hostname`(${SERVER_IP}):${APP_NAME}[pid:$kpid]STARTUP SUCCESS!"
+  	if [ "${kpid}" != "" ] ; then
+		echo "=========>`hostname`(${SERVER_IP}):${APP_NAME}[pid:${kpid}]STARTUP SUCCESS!"
 	else
-		echo "=========>`hostname`(${SERVER_IP}):${APP_NAME}[pid:$kpid]STARTUP FAIL!"
+		echo "=========>`hostname`(${SERVER_IP}):${APP_NAME}[pid:${kpid}]STARTUP FAIL!"
 	fi
 else
 	echo "${APP_NAME} config($CONF) Or logs direction is not exist,please create first!"
