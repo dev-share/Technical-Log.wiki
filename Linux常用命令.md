@@ -29,7 +29,25 @@ vim test.sh
 :wq!
 ```
 > 解决问题：syntax error unexpected end of file
-
+#### 6. 获取参数
+```bash
+param=$1
+eval A='('$*')'
+unset A[0]
+unset A[1]
+unset A[2]
+unset A[3]
+#增加JVM参数
+for i in ${!A[*]}
+do
+	OPT=${A[$i]}
+	if [[ $OPT == -D* ]];then
+		JAVA_OPTS=" $JAVA_OPTS $OPT"
+		unset A[$i]
+	fi
+done
+       
+```
 ## 一、性能监控
 #### 1. 用户使用率
 ```bash
