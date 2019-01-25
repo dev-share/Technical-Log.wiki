@@ -37,6 +37,9 @@ unset A[0]
 unset A[1]
 unset A[2]
 unset A[3]
+#数组长度: ${#A[*]} 或 ${#A[@]}
+#数组下标: ${!A[*]} 或 ${!A[@]}
+#数组值: ${A[*]} 或 ${A[@]}
 #增加JVM参数
 for i in ${!A[*]}
 do
@@ -45,8 +48,7 @@ do
 		JAVA_OPTS=" $JAVA_OPTS $OPT"
 		unset A[$i]
 	fi
-done
-       
+done      
 ```
 ## 一、性能监控
 #### 1. 用户使用率
