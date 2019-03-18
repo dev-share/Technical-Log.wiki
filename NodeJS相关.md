@@ -4,11 +4,13 @@
 ## 2.安装
 - 图形化安装
 - 安装目录创建文件夹
-> node_global
-> node_cache
+node_global
+<br/>
+node_cache
 ## 3.配置环境变量
-> NODE_PATH=_{node_path}_
-> Path增加%NODE_PATH%\node_global;%NODE_PATH%\node_cache;
+NODE_PATH=_{node_path}_
+<br/>
+Path增加%NODE_PATH%\node_global;%NODE_PATH%\node_cache;
 ## 4.nodejs配置
 node_modules\npm\npmrc
 ```npmrc
