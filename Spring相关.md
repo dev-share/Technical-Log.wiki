@@ -42,7 +42,7 @@ private AckMode ackMode;
 ## 三、Spring开发
 1. SpringMVC下载
 ```java
-Path file = Paths.get(SystemConfig.HS_HEALTH_REPORT_PATH+"/"+model.getDoc());
+Path file = Paths.get("/home/test.docx");
 UrlResource resource = new UrlResource(file.toUri());
 if (resource.exists() || resource.isReadable())
 {
@@ -56,6 +56,6 @@ if (resource.exists() || resource.isReadable())
 	ResponseEntity<InputStreamResource> resp = bulder.body(new InputStreamResource(resource.getInputStream()));
 	return resp;
 }else {
-	return error("体检报告不存在!");
+	return error("报告不存在!");
 }
 ```
