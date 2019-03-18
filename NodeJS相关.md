@@ -11,25 +11,3 @@ node_cache
 NODE_PATH=_{node_path}_
 <br/>
 Path增加%NODE_PATH%\node_global;%NODE_PATH%\node_cache;
-## 4.nodejs配置
-node_modules\npm\npmrc
-```npmrc
-prefix=D:\NodeJS\node_modules\npm
-cache=D:\NodeJS\node_cache
-tmp=D:\NodeJS\tmp
-userconfig=D:\NodeJS\.npmrc
-registry=https://registry.npm.taobao.org
-```
-## 5.命令操作
-- 查询命令
-```
-npm config ls -l
-```
-- 配置设置命令
-```
-npm config set userconfig "D:\NodeJS\.npmrc"
-npm config set prefix "D:\NodeJS\node_global"
-npm config set cache "D:\NodeJS\node_cache"
-npm config set tmp "D:\NodeJS\tmp"
-npm config set registry "https://registry.npm.taobao.org"
-```
