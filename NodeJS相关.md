@@ -1,0 +1,33 @@
+## 1.下载
+https://nodejs.org/dist/v10.15.3/node-v10.15.3-x64.msi
+https://nodejs.org/dist/v11.12.0/node-v11.12.0-x64.msi
+## 2.安装
+- 图形化安装
+- 安装目录创建文件夹
+node_global
+node_cache
+## 3.配置环境变量
+NODE_PATH=_{node_path}_
+Path增加%NODE_PATH%\node_global;%NODE_PATH%\node_cache;
+## 4.nodejs配置
+node_modules\npm\npmrc
+```npmrc
+prefix=D:\NodeJS\node_modules\npm
+cache=D:\NodeJS\node_cache
+tmp=D:\NodeJS\tmp
+userconfig=D:\NodeJS\.npmrc
+registry=https://registry.npm.taobao.org
+```
+## 5.命令操作
+- 查询命令
+```
+npm config ls -l
+```
+- 配置设置命令
+```
+npm config set userconfig "D:\NodeJS\.npmrc"
+npm config set prefix "D:\NodeJS\node_global"
+npm config set cache "D:\NodeJS\node_cache"
+npm config set tmp "D:\NodeJS\tmp"
+npm config set registry "https://registry.npm.taobao.org"
+```
