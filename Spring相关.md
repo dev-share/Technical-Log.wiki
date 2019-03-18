@@ -38,3 +38,24 @@ private AckMode ackMode;
 <bean id="producerListener" factory-bean="kafkaProducerListener" factory-method="callback"/>
 ```
 > autowire-candidate="false" 不产生bean，防止同一类产生多个bean
+
+## 三、Spring开发
+1. SpringMVC下载
+```java
+Path file = Paths.get(SystemConfig.HS_HEALTH_REPORT_PATH+"/"+model.getDoc());
+UrlResource resource = new UrlResource(file.toUri());
+if (resource.exists() || resource.isReadable())
+{
+	BodyBuilder bulder = ResponseEntity.ok();
+	bulder.cacheControl(CacheControl.empty().mustRevalidate());
+	bulder.header(HttpHeaders.CONTENT_DISPOSITION, "attachment;fileName="+ URLEncoder.encode(resource.getFilename().trim().replaceAll(" ", ""),StandardCharsets.UTF_8.name()));
+	bulder.header(HttpHeaders.PRAGMA, CacheControl.noCache().getHeaderValue());
+	bulder.header(HttpHeaders.EXPIRES, "0");
+	bulder.contentLength(resource.contentLength());
+	bulder.contentType(MediaType.valueOf(MediaType.APPLICATION_OCTET_STREAM_VALUE));
+	ResponseEntity<InputStreamResource> resp = bulder.body(new InputStreamResource(resource.getInputStream()));
+	return resp;
+}else {
+	return error("体检报告不存在!");
+}
+```
