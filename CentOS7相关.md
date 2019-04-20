@@ -12,6 +12,7 @@ yum upgrade
 ```
 ## 3.常用插件
 ```
+yum -y install net-tools
 yum install sysstat
 yum install atsar
 yum install rpm
