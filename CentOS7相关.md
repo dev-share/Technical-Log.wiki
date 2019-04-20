@@ -8,4 +8,14 @@ wget http://mirrors.aliyun.com/repo/Centos-7.repo CentOS7-Base-aliyun.repo
 yum clean all 
 yum makecache 
 yum update
+yum upgrade
+```
+## 3.常用插件
+```
+yum install sysstat
+yum install atsar
+yum install rpm
+yum install zip
+yum install gzip
+yum install curl
 ```
