@@ -1,4 +1,7 @@
-**vim /etc/apt/sources.list**
+## 1.源镜像配置
+```
+vim /etc/apt/sources.list
+```
 ```
 deb http://mirrors.aliyun.com/ubuntu/ trusty main multiverse restricted universe
 deb http://mirrors.aliyun.com/ubuntu/ trusty-backports main multiverse restricted universe
@@ -43,26 +46,18 @@ deb-src http://cn.archive.ubuntu.com/ubuntu/ trusty-backports main restricted un
 deb-src http://cn.archive.ubuntu.com/ubuntu/ trusty-proposed main restricted universe multiverse
 deb http://extras.ubuntu.com/ubuntu/ trusty main
 ```
-软件更新
-
-**apt-get update**
-
-系统全部更新
-
-**apt-get dist-upgrade**
-
-安装软件
-
+## 2.软件更新/系统全部更新
+```
+apt-get update
+apt-get dist-upgrade
+```
+## 3.常用插件
+```
 sudo apt-get install sysstat
-
 sudo apt-get install atsar
-
 sudo apt-get install rpm
-
 sudo apt-get install zip
-
 sudo apt-get install gzip
-
 sudo apt-get install yum
-
 sudo apt-get install curl
+```
