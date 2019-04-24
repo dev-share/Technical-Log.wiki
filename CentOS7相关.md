@@ -24,3 +24,7 @@ yum install curl
 ```
 yum install -y java-1.8.0-openjdk.x86_64
 ```
+> 查看JDK目录
+```
+ ls -lrt /etc/alternatives/java 
+```
