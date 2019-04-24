@@ -101,6 +101,7 @@ apt-get install -y apt-transport-https ca-certificates
 ```
 ## 4.兼容依赖安装
 ```
+curl -sSL https://get.docker.com/ | sh
 aptitude install -y docker.io
 ```
 > 事件说明
