@@ -53,11 +53,24 @@ apt-get dist-upgrade
 ```
 ## 3.常用插件
 ```
-sudo apt-get install sysstat
-sudo apt-get install atsar
-sudo apt-get install rpm
-sudo apt-get install zip
-sudo apt-get install gzip
-sudo apt-get install yum
-sudo apt-get install curl
+sudo apt-get install -y sysstat
+sudo apt-get install -y atsar
+sudo apt-get install -y rpm
+sudo apt-get install -y zip
+sudo apt-get install -y gzip
+sudo apt-get install -y yum
+sudo apt-get install -y curl
+sudo apt-get install -y aptitude
+```
+或
+> root用户
+```
+apt-get install -y sysstat
+apt-get install -y atsar
+apt-get install -y rpm
+apt-get install -y zip
+apt-get install -y gzip
+apt-get install -y yum
+apt-get install -y curl
+apt-get install -y aptitude
 ```
