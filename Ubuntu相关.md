@@ -84,6 +84,7 @@ sudo apt-get install -y gzip
 sudo apt-get install -y yum
 sudo apt-get install -y curl
 sudo apt-get install -y aptitude
+sudo apt-get install -y apt-transport-https ca-certificates
 ```
 或
 > root用户
@@ -96,6 +97,7 @@ apt-get install -y gzip
 apt-get install -y yum
 apt-get install -y curl
 apt-get install -y aptitude
+apt-get install -y apt-transport-https ca-certificates
 ```
 ## 4.兼容依赖安装
 ```
