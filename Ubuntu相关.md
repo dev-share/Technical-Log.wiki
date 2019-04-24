@@ -74,3 +74,9 @@ apt-get install -y yum
 apt-get install -y curl
 apt-get install -y aptitude
 ```
+## 4.兼容依赖安装
+```
+aptitude install -y docker.io
+```
+> aptitude也会想apt那样检测到依赖冲突，然后给出一个解决方案将会自动降级安装依赖的软件（如果是一系列软件版本过高的话），这个时候选择同意基本都可以安装成功,不过唯一美中不足的问题在于，这样安装之后的软件版本会比较低,不过好在确实可以用了。
+> aptitude在删除一个包时，会同时删除本身所依赖的包。这样，系统中不会残留无用的包，整个系统更为干净
