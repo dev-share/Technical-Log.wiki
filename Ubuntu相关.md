@@ -98,6 +98,7 @@ apt-get install -y yum
 apt-get install -y curl
 apt-get install -y aptitude
 apt-get install -y apt-transport-https ca-certificates
+apt-get install -y mercurial
 ```
 ## 4.兼容依赖安装
 ```
