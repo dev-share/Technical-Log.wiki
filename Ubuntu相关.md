@@ -2,72 +2,51 @@
 ```
 vim /etc/apt/sources.list
 ```
-```
-deb http://mirrors.aliyun.com/ubuntu/ trusty main multiverse restricted universe
-deb http://mirrors.aliyun.com/ubuntu/ trusty-backports main multiverse restricted universe
-deb http://mirrors.aliyun.com/ubuntu/ trusty-proposed main multiverse restricted universe
-deb http://mirrors.aliyun.com/ubuntu/ trusty-security main multiverse restricted universe
-deb http://mirrors.aliyun.com/ubuntu/ trusty-updates main multiverse restricted universe
-deb-src http://mirrors.aliyun.com/ubuntu/ trusty main multiverse restricted universe
-deb-src http://mirrors.aliyun.com/ubuntu/ trusty-backports main multiverse restricted universe
-deb-src http://mirrors.aliyun.com/ubuntu/ trusty-proposed main multiverse restricted universe
-deb-src http://mirrors.aliyun.com/ubuntu/ trusty-security main multiverse restricted universe
-deb-src http://mirrors.aliyun.com/ubuntu/ trusty-updates main multiverse restricted universe
+deb http://mirrors.aliyun.com/ubuntu/ xenial main restricted
+deb-src http://mirrors.aliyun.com/ubuntu/ xenial main restricted multiverse universe
+deb http://mirrors.aliyun.com/ubuntu/ xenial-updates main restricted
+deb-src http://mirrors.aliyun.com/ubuntu/ xenial-updates main restricted multiverse universe
+deb http://mirrors.aliyun.com/ubuntu/ xenial universe
+deb http://mirrors.aliyun.com/ubuntu/ xenial-updates universe
+deb http://mirrors.aliyun.com/ubuntu/ xenial multiverse
+deb http://mirrors.aliyun.com/ubuntu/ xenial-updates multiverse
+deb http://mirrors.aliyun.com/ubuntu/ xenial-backports main restricted universe multiverse
+deb-src http://mirrors.aliyun.com/ubuntu/ xenial-backports main restricted universe multiverse
+deb http://mirrors.aliyun.com/ubuntu/ xenial-security main restricted
+deb-src http://mirrors.aliyun.com/ubuntu/ xenial-security main restricted multiverse universe
+deb http://mirrors.aliyun.com/ubuntu/ xenial-security universe
+deb http://mirrors.aliyun.com/ubuntu/ xenial-security multiverse
 
-deb http://mirrors.163.com/ubuntu/ trusty main restricted universe multiverse
-deb http://mirrors.163.com/ubuntu/ trusty-security main restricted universe multiverse
-deb http://mirrors.163.com/ubuntu/ trusty-updates main restricted universe multiverse
-deb http://mirrors.163.com/ubuntu/ trusty-proposed main restricted universe multiverse
-deb http://mirrors.163.com/ubuntu/ trusty-backports main restricted universe multiverse
-deb-src http://mirrors.163.com/ubuntu/ trusty main restricted universe multiverse
-deb-src http://mirrors.163.com/ubuntu/ trusty-security main restricted universe multiverse
-deb-src http://mirrors.163.com/ubuntu/ trusty-updates main restricted universe multiverse
-deb-src http://mirrors.163.com/ubuntu/ trusty-proposed main restricted universe multiverse
-deb-src http://mirrors.163.com/ubuntu/ trusty-backports main restricted universe multiverse
+deb http://mirrors.163.com/ubuntu/ xenial main restricted universe multiverse
+deb http://mirrors.163.com/ubuntu/ xenial-security main restricted universe multiverse
+deb http://mirrors.163.com/ubuntu/ xenial-updates main restricted universe multiverse
+deb http://mirrors.163.com/ubuntu/ xenial-proposed main restricted universe multiverse
+deb http://mirrors.163.com/ubuntu/ xenial-backports main restricted universe multiverse
+deb-src http://mirrors.163.com/ubuntu/ xenial main restricted universe multiverse
+deb-src http://mirrors.163.com/ubuntu/ xenial-security main restricted universe multiverse
+deb-src http://mirrors.163.com/ubuntu/ xenial-updates main restricted universe multiverse
+deb-src http://mirrors.163.com/ubuntu/ xenial-proposed main restricted universe multiverse
+deb-src http://mirrors.163.com/ubuntu/ xenial-backports main restricted universe multiverse
 
-deb http://mirrors.sohu.com/ubuntu/ precise main restricted universe multiverse
-deb http://mirrors.sohu.com/ubuntu/ precise-security main restricted universe multiverse
-deb http://mirrors.sohu.com/ubuntu/ precise-updates main restricted universe multiverse
-deb http://mirrors.sohu.com/ubuntu/ precise-proposed main restricted universe multiverse
-deb http://mirrors.sohu.com/ubuntu/ precise-backports main restricted universe multiverse
-deb-src http://mirrors.sohu.com/ubuntu/ precise main restricted universe multiverse
-deb-src http://mirrors.sohu.com/ubuntu/ precise-security main restricted universe multiverse
-deb-src http://mirrors.sohu.com/ubuntu/ precise-updates main restricted universe multiverse
-deb-src http://mirrors.sohu.com/ubuntu/ precise-proposed main restricted universe multiverse
-deb-src http://mirrors.sohu.com/ubuntu/ precise-backports main restricted universe multiverse
+deb https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ xenial main restricted universe multiverse
+# deb-src https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ xenial main restricted universe multiverse
+deb https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ xenial-updates main restricted universe multiverse
+# deb-src https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ xenial-updates main restricted universe multiverse
+deb https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ xenial-backports main restricted universe multiverse
+# deb-src https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ xenial-backports main restricted universe multiverse
+deb https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ xenial-security main restricted universe multiverse
+# deb-src https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ xenial-security main restricted universe multiverse
 
-deb http://mirror.bit.edu.cn/ubuntu/ precise main restricted universe multiverse
-deb http://mirror.bit.edu.cn/ubuntu/ precise-security main restricted universe multiverse
-deb http://mirror.bit.edu.cn/ubuntu/ precise-updates main restricted universe multiverse
-deb http://mirror.bit.edu.cn/ubuntu/ precise-backports main restricted universe multiverse
-deb http://mirror.bit.edu.cn/ubuntu/ precise-proposed main restricted universe multiverse
-deb-src http://mirror.bit.edu.cn/ubuntu/ precise main restricted universe multiverse
-deb-src http://mirror.bit.edu.cn/ubuntu/ precise-security main restricted universe multiverse
-deb-src http://mirror.bit.edu.cn/ubuntu/ precise-updates main restricted universe multiverse
-deb-src http://mirror.bit.edu.cn/ubuntu/ precise-backports main restricted universe multiverse
-deb-src http://mirror.bit.edu.cn/ubuntu/ precise-proposed main restricted universe multiverse
-
-deb http://tw.archive.ubuntu.com/ubuntu precise main restricted universe multiverse
-deb http://tw.archive.ubuntu.com/ubuntu precise-security main restricted universe multiverse
-deb http://tw.archive.ubuntu.com/ubuntu precise-updates main restricted universe multiverse
-deb http://tw.archive.ubuntu.com/ubuntu precise-backports main restricted universe multiverse
-deb http://tw.archive.ubuntu.com/ubuntu precise-proposed main restricted universe multiverse
-deb-src http://tw.archive.ubuntu.com/ubuntu precise main restricted universe multiverse
-deb-src http://tw.archive.ubuntu.com/ubuntu precise-security main restricted universe multiverse
-deb-src http://tw.archive.ubuntu.com/ubuntu precise-updates main restricted universe multiverse
-deb-src http://tw.archive.ubuntu.com/ubuntu precise-backports main restricted universe multiverse
-deb-src http://tw.archive.ubuntu.com/ubuntu precise-proposed main restricted universe multiverse
-
-deb http://debian.ustc.edu.cn/ubuntu/ trusty main multiverse restricted universe
-deb http://debian.ustc.edu.cn/ubuntu/ trusty-backports main multiverse restricted universe
-deb http://debian.ustc.edu.cn/ubuntu/ trusty-proposed main multiverse restricted universe
-deb http://debian.ustc.edu.cn/ubuntu/ trusty-security main multiverse restricted universe
-deb http://debian.ustc.edu.cn/ubuntu/ trusty-updates main multiverse restricted universe
-deb-src http://debian.ustc.edu.cn/ubuntu/ trusty main multiverse restricted universe
-deb-src http://debian.ustc.edu.cn/ubuntu/ trusty-backports main multiverse restricted universe
-deb-src http://debian.ustc.edu.cn/ubuntu/ trusty-proposed main multiverse restricted universe
-deb-src http://debian.ustc.edu.cn/ubuntu/ trusty-security main multiverse restricted universe
-deb-src http://debian.ustc.edu.cn/ubuntu/ trusty-updates main multiverse restricted universe
+deb http://mirrors.sohu.com/ubuntu/ trusty main restricted universe multiverse
+deb http://mirrors.sohu.com/ubuntu/ trusty-security main restricted universe multiverse
+deb http://mirrors.sohu.com/ubuntu/ trusty-updates main restricted universe multiverse
+deb http://mirrors.sohu.com/ubuntu/ trusty-proposed main restricted universe multiverse
+deb http://mirrors.sohu.com/ubuntu/ trusty-backports main restricted universe multiverse
+deb-src http://mirrors.sohu.com/ubuntu/ trusty main restricted universe multiverse
+deb-src http://mirrors.sohu.com/ubuntu/ trusty-security main restricted universe multiverse
+deb-src http://mirrors.sohu.com/ubuntu/ trusty-updates main restricted universe multiverse
+deb-src http://mirrors.sohu.com/ubuntu/ trusty-proposed main restricted universe multiverse
+deb-src http://mirrors.sohu.com/ubuntu/ trusty-backports main restricted universe multiverse
 ```
 ## 2.软件更新/系统全部更新
 ```
