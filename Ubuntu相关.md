@@ -2,6 +2,7 @@
 ```
 vim /etc/apt/sources.list
 ```
+```
 deb http://mirrors.aliyun.com/ubuntu/ xenial main restricted
 deb-src http://mirrors.aliyun.com/ubuntu/ xenial main restricted multiverse universe
 deb http://mirrors.aliyun.com/ubuntu/ xenial-updates main restricted
@@ -78,6 +79,7 @@ apt-get install -y curl
 apt-get install -y aptitude
 apt-get install -y apt-transport-https ca-certificates
 apt-get install -y mercurial
+apt install -y openjdk-8-jdk-headless
 ```
 ## 4.兼容依赖安装
 ```
