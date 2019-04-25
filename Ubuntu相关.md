@@ -80,6 +80,7 @@ apt-get install -y aptitude
 apt-get install -y apt-transport-https ca-certificates
 apt-get install -y mercurial
 apt install -y openjdk-8-jdk-headless
+apt install -y openjdk-8-jdk
 ```
 ## 4.兼容依赖安装
 ```
