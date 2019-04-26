@@ -28,3 +28,9 @@ yum install -y java-1.8.0-openjdk.x86_64
 ```
  ls -lrt /etc/alternatives/java 
 ```
+> 安装jdk命令
+```
+ yum list |grep jdk-devel
+ # 找对应版本安装如下
+ yum install -y java-1.8.0-openjdk-devel.x86_64
+```
