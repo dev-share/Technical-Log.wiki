@@ -34,3 +34,17 @@ yum install -y java-1.8.0-openjdk.x86_64
  # 找对应版本安装如下
  yum install -y java-1.8.0-openjdk-devel.x86_64
 ```
+## 5.docker
+1. docker镜像更改
+```
+curl -sSL https://get.daocloud.io/daotools/set_mirror.sh | sh -s http://ef017c13.m.daocloud.io
+```
+2. nexus v2/v3 安装
+> v2 安装
+```
+docker run -d -p 8081:8081 --name nexus sonatype/nexus:oss
+```
+> v3 安装
+```
+docker run -d -p 8081:8081 --name nexus sonatype/nexus3
+```
