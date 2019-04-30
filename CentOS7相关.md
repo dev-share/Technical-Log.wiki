@@ -12,13 +12,13 @@ yum upgrade
 ```
 ## 3.常用插件
 ```
-yum -y install net-tools
-yum install sysstat
-yum install atsar
-yum install rpm
-yum install zip
-yum install gzip
-yum install curl
+yum install -y net-tools
+yum install -y sysstat
+yum install -y atsar
+yum install -y rpm
+yum install -y zip
+yum install -y gzip
+yum install -y curl
 ```
 ## 4.jdk安装openjdk
 ```
