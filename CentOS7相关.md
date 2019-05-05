@@ -95,3 +95,7 @@ docker logs -f nexus
 docker search mysql
 docker run -d -p 3306:3306 --name mysql5.7 --restart=always -e MYSQL_ROOT_PASSWORD=root  mysql:5.7
 ```
+- PostgreSQL 安装
+```
+docker run --name postgres9 --restart=always -e POSTGRES_PASSWORD=root -p 5432:5432 -d postgres:9
+```
