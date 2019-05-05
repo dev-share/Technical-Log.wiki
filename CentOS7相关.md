@@ -35,18 +35,20 @@ ACTION=="add", SUBSYSTEM=="net", DRIVERS=="?*", ATTR{type}=="1", ATTR{address}="
 ```
 cd /etc/sysconfig/network-scripts/
 mv ifcfg-ens33  ifcfg-eth0
+vim ifcfg-eth0
 ```
+>修改网卡名称
 ```
 vim /etc/sysconfig/grub
 
 #GRUB_CMDLINE_LINUX="crashkernel=auto rd.lvm.lv=centos/root rd.lvm.lv=centos/swap rhgb quiet"
 GRUB_CMDLINE_LINUX="crashkernel=auto rhgb net.ifnames=0 biosdevname=0 quiet"
 ```
->> 修改注释部分
+>修改注释部分
 ```
 grub2-mkconfig -o /boot/grub2/grub.cfg
 ```
->>生成启动菜单
+>生成启动菜单
 # 二、第三方环境
 ## 1.jdk安装openjdk
 ```
@@ -63,7 +65,7 @@ yum install -y java-1.8.0-openjdk.x86_64
  yum install -y java-1.8.0-openjdk-devel.x86_64
 ```
 ## 2.docker
-1. docker镜像更改
+- docker镜像更改
 ```
 yum remove docker docker-client docker-client-latest docker-common docker-latest docker-latest-logrotate docker-logrotate docker-selinux docker-engine-selinux  docker-engine
 yum install -y yum-utils device-mapper-persistent-data lvm2
@@ -71,7 +73,7 @@ yum-config-manager --add-repo https://mirrors.aliyun.com/docker-ce/linux/centos/
 yum-config-manager --add-repo https://mirrors.ustc.edu.cn/docker-ce/linux/centos/docker-ce.repo ##修改在目录下修改文件名
 curl -sSL https://get.daocloud.io/daotools/set_mirror.sh | sh -s http://ef017c13.m.daocloud.io
 ```
-2. nexus v2/v3 安装
+- nexus v2/v3 安装
 > v2 安装
 ```
 docker run -d -p 8081:8081 --name nexus sonatype/nexus:oss
