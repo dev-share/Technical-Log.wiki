@@ -90,3 +90,8 @@ docker build --rm=true --tag=sonatype/nexus3 .
 rspec [--backtrace] spec/Dockerfile_spec.rb
 docker logs -f nexus
 ```
+- MySQL 安装
+```
+docker search mysql
+docker run -d -p 3306:3306 --name mysql5.7 --restart=always -e MYSQL_ROOT_PASSWORD=root  mysql:5.7
+```
