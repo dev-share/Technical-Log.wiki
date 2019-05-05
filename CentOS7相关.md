@@ -1,3 +1,4 @@
+# 一、系统
 ## 1.数据源
 ```
 cd /etc/yum.repos.d
@@ -20,7 +21,34 @@ yum install -y zip
 yum install -y gzip
 yum install -y curl
 ```
-## 4.jdk安装openjdk
+## 4.更改网卡
+方式1：
+```
+cd /usr/lib/udev/rules.d/
+cat 60-net.rules
+```
+```
+#ACTION=="add", SUBSYSTEM=="net", DRIVERS=="?*", ATTR{type}=="1", PROGRAM="/lib/udev/rename_device", RESULT=="?*", NAME="$result"
+ACTION=="add", SUBSYSTEM=="net", DRIVERS=="?*", ATTR{type}=="1", ATTR{address}="00:0c:29:0b:6a:7d", NAME="eth0"
+```
+方式2
+```
+cd /etc/sysconfig/network-scripts/
+mv ifcfg-ens33  ifcfg-eth0
+```
+```
+vim /etc/sysconfig/grub
+
+#GRUB_CMDLINE_LINUX="crashkernel=auto rd.lvm.lv=centos/root rd.lvm.lv=centos/swap rhgb quiet"
+GRUB_CMDLINE_LINUX="crashkernel=auto rhgb net.ifnames=0 biosdevname=0 quiet"
+```
+>> 修改注释部分
+```
+grub2-mkconfig -o /boot/grub2/grub.cfg
+```
+>>生成启动菜单
+# 二、第三方环境
+## 1.jdk安装openjdk
 ```
 yum install -y java-1.8.0-openjdk.x86_64
 ```
@@ -34,7 +62,7 @@ yum install -y java-1.8.0-openjdk.x86_64
  # 找对应版本安装如下
  yum install -y java-1.8.0-openjdk-devel.x86_64
 ```
-## 5.docker
+## 2.docker
 1. docker镜像更改
 ```
 yum remove docker docker-client docker-client-latest docker-common docker-latest docker-latest-logrotate docker-logrotate docker-selinux docker-engine-selinux  docker-engine
