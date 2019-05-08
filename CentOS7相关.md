@@ -99,3 +99,9 @@ docker run -d -p 3306:3306 --name mysql5.7 --restart=always -e MYSQL_ROOT_PASSWO
 ```
 docker run --name postgres9 --restart=always -e POSTGRES_PASSWORD=root -p 5432:5432 -d postgres:9
 ```
+- Jenkins 安装
+```
+#主键共享目录赋权
+chown -R 1000:1000 /home/jenkins
+docker run -itd -p 9999:8080 -p 50000:50000 --name jenkins  --restart=always --privileged=true  -v /home/jenkins:/var/jenkins_home -v /etc/localtime:/etc/localtime jenkins
+```
