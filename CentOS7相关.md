@@ -110,7 +110,7 @@ docker run -itd -p 9999:8080 -p 50000:50000 --name jenkins  --restart=always --p
 #移除exited状态容器：三种方式
 docker rm `docker ps -a|grep Exited|awk '{print $1}'`
 
-docker rm $(sudo docker ps -qf status=exited)
+docker rm $(docker ps -qf status=exited)
 
 docker container prune
 ```
