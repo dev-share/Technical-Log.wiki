@@ -105,3 +105,12 @@ docker run --name postgres9 --restart=always -e POSTGRES_PASSWORD=root -p 5432:5
 chown -R 1000:1000 /home/jenkins
 docker run -itd -p 9999:8080 -p 50000:50000 --name jenkins  --restart=always --privileged=true  -v /home/jenkins:/var/jenkins_home -v /etc/localtime:/etc/localtime jenkins
 ```
+- 常用命令
+```
+#移除exited状态容器：三种方式
+docker rm `docker ps -a|grep Exited|awk '{print $1}'`
+
+docker rm $(sudo docker ps -qf status=exited)
+
+docker container prune
+```
