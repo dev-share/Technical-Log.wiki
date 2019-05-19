@@ -94,10 +94,14 @@ docker logs -f nexus
 ```
 docker search mysql
 docker run -d -p 3306:3306 --name mysql5.7 --restart=always -e MYSQL_ROOT_PASSWORD=root  mysql:5.7
+
+docker run -d -p 3308:3308 --name mysql8 --restart=always -e MYSQL_ROOT_PASSWORD=root  mysql:8
 ```
 - PostgreSQL 安装
 ```
 docker run --name postgres9 --restart=always -e POSTGRES_PASSWORD=root -p 5432:5432 -d postgres:9
+
+docker run --name postgres11 --restart=always -e POSTGRES_PASSWORD=root -p 6543:5432 -d postgres:11
 ```
 - Jenkins 安装
 ```
