@@ -108,10 +108,10 @@ docker run --name postgres11 --restart=always -e POSTGRES_PASSWORD=root -p 6543:
 #主键共享目录赋权
 chown -R 1000:1000 /home/jenkins
 docker run -itd -p 9999:8080 -p 50000:50000 --name jenkins  --restart=always --privileged=true  -v /home/jenkins:/var/jenkins_home -v /etc/localtime:/etc/localtime jenkins
-
+#进入容器删除旧版本
 docker exec -it -u root CONTAINERID bash
 rm -rf /usr/share/jenkins/jenkins.war
-
+#从外面拷贝新版本到容器中
 docker cp /home/jenkins/jenkins.war CONTAINERID:/usr/share/jenkins/
 ```
 - 常用命令
