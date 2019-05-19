@@ -84,7 +84,7 @@ docker logs -f nexus
 ```
 > v3 安装
 ```
-docker run -d -p 8081:8081 --name nexus3 --restart=always sonatype/nexus3
+docker run -d -p 8082:8082 --name nexus3 --restart=always sonatype/nexus3
 curl -u admin:admin123 http://localhost:8081/service/metrics/ping
 docker build --rm=true --tag=sonatype/nexus3 .
 rspec [--backtrace] spec/Dockerfile_spec.rb
