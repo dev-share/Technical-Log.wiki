@@ -123,3 +123,7 @@ docker rm $(docker ps -qf status=exited)
 
 docker container prune
 ```
+```
+#移除<none>的镜像
+docker rmi $(docker images -qf dangling=true)
+```
