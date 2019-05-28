@@ -121,6 +121,10 @@ ps aux|head -1;ps aux --width 200|sort -rn -k +4|head
 ```bash
 ps aux|head -1;ps aux --width 200|sort -rn -k +3|head
 ```
+#### 13. 查看端口是否存在
+```bash
+netstat -ano|grep -v grep|grep 8631|awk '{print $4}'|tr -d ":"
+```
 ## 三、命令
 #### 1. 查杀进程
 ```bash
