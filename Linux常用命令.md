@@ -155,7 +155,11 @@ chkconfig iptables off && service iptables stop
 /usr/sbin/iptables save
 /usr/sbin/iptables restart
 ```
-
+#### 4.创建文件目录
+```
+cd /home/docker
+mkdir -p ~/mysql/data ~/mysql/logs ~/mysql/conf
+```
 ## 四、脚本
 #### 1. restart.sh
 ```bash
