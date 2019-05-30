@@ -2,6 +2,7 @@
 ## 1. MySQL的row模式以及赋权
 - 开启MySQL的binlog功能并配置为row模式(my.ini)
 ```ini
+  #docker下文件为:/etc/mysql/conf.d/docker.cnf
   #log bin
   log-bin=mysql-bin
   #binlog mode: ROW mode
