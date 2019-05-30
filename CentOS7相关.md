@@ -94,6 +94,8 @@ docker logs -f nexus
 ```
 docker search mysql
 docker run -d -p 3306:3306 --name mysql5.7 --restart=always -e MYSQL_ROOT_PASSWORD=root  mysql:5.7
+#映射路径
+docker run -d -p 3306:3306 --name mysql5.7 --restart=always -e MYSQL_ROOT_PASSWORD=root -v /home/docker/mysql/conf:/etc/mysql -v /home/docker/mysql/data:/var/lib/mysql -v /etc/localtime:/etc/localtime mysql:5.7
 
 docker run -d -p 3308:3308 --name mysql8 --restart=always -e MYSQL_ROOT_PASSWORD=root  mysql:8
 ```
