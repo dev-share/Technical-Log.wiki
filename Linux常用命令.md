@@ -125,6 +125,24 @@ ps aux|head -1;ps aux --width 200|sort -rn -k +3|head
 ```bash
 netstat -ano|grep -v grep|grep 8631|awk '{print $4}'|tr -d ":"
 ```
+#### 14. 查看服务器IP
+```
+server_ip=`ifconfig -a|grep inet|grep -v 127.0.0.1|grep -v 0.0.0.0|grep -v 192.168|grep -v inet6|awk '{print $2}'|tr -d "addr:"`
+```
+或
+```
+function ipconf() {
+    case "`uname`" in
+        Darwin)
+         server_ip=`echo "show State:/Network/Global/IPv4" | scutil | grep PrimaryInterface | awk '{print $3}' | xargs ifconfig | grep inet | grep -v inet6 | awk '{print $2}'`
+         ;;
+        *)
+         server_ip=`ip route get 1 | awk '{print $NF;exit}'`
+         ;;
+  esac
+  echo ${server_ip}
+}
+```
 ## 三、命令
 #### 1. 查杀进程
 ```bash
