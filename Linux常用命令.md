@@ -148,6 +148,9 @@ function ipconf() {
 ```bash
 kill -9 `ps -ef|grep BackendMain|grep -v grep|awk '{print $2}'`
 ```
+```bash
+kill -9 $(netstat -anp|grep -v grep|grep ${HTTP_PORT}|grep 'LISTEN'|awk '{print $7}'|tr -d "/node")
+```
 #### 2. 查java进程
 ```bash
 jps -m -v
