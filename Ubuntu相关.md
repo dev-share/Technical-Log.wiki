@@ -65,6 +65,9 @@ sudo apt-get install -y yum
 sudo apt-get install -y curl
 sudo apt-get install -y aptitude
 sudo apt-get install -y apt-transport-https ca-certificates
+sudo apt-get install -y mercurial
+sudo apt install -y openjdk-8-jdk-headless
+sudo apt install -y openjdk-8-jdk
 ```
 或
 > root用户
