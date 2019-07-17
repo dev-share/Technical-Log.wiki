@@ -129,3 +129,7 @@ docker container prune
 #移除<none>的镜像
 docker rmi $(docker images -qf dangling=true)
 ```
+```
+#docker服务重启
+systemctl restart  docker
+```
