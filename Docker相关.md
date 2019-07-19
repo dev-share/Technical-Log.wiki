@@ -1,0 +1,64 @@
+## 一、docker集群（Swarm）
+1. 初始化manager
+```
+docker swarm init --advertise-addr 172.21.32.104
+```
+返回信息：
+```
+root@dbs-server03:/opt# docker swarm init --advertise-addr 172.21.32.104
+Swarm initialized: current node (tqvsmkqbhrbk3n3pvwzmdadfr) is now a manager.
+
+To add a worker to this swarm, run the following command:
+
+    docker swarm join --token SWMTKN-1-4yeg5wxc3hf1l9l6sg605528qg3dnpv4djf3uyxyzsv7m1rjw8-0zcvyqdzg4547jq9cd8ug16vh 172.21.32.104:2377
+
+To add a manager to this swarm, run 'docker swarm join-token manager' and follow the instructions.
+
+```
+2. 加入主节点
+```
+docker swarm join --token SWMTKN-1-4yeg5wxc3hf1l9l6sg605528qg3dnpv4djf3uyxyzsv7m1rjw8-0zcvyqdzg4547jq9cd8ug16vh 172.21.32.104:2377
+```
+返回信息：
+```
+root@dbs-server10:/opt# docker swarm join --token SWMTKN-1-4yeg5wxc3hf1l9l6sg605528qg3dnpv4djf3uyxyzsv7m1rjw8-0zcvyqdzg4547jq9cd8ug16vh 172.21.32.104:2377
+This node joined a swarm as a worker.
+```
+3. 查看节点状态
+```
+root@dbs-server03:/opt# docker node ls
+ID                            HOSTNAME            STATUS              AVAILABILITY        MANAGER STATUS      ENGINE VERSION
+tqvsmkqbhrbk3n3pvwzmdadfr *   dbs-server03        Ready               Active              Leader              18.09.7
+izz77qa1bth8ujbnmvrokprrz     dbs-server04        Ready               Active                                  18.09.7
+do8o4lrw3qaolglz0rrkmg1gj     dbs-server10        Ready               Active                                  18.09.7
+```
+4. 节点信息与角色
+```
+# 节点信息
+docker info
+>>关注点信息
+ Is Manager: true
+ ClusterID: qkrcllksq2b8jlz8jclrfceng
+ Managers: 1
+ Nodes: 3
+
+# 更改节点角色
+docker node update dbs-server04 --role worker
+```
+5. Portainer集群管理
+A. 创建/opt/portainer目录，构建服务
+```
+docker service create \
+--name Portainer_Cluster \
+--publish 9000:9000 \
+--replicas=1 \
+--constraint 'node.role == manager' \
+--mount type=bind,src=//var/run/docker.sock,dst=/var/run/docker.sock \
+--mount type=bind,src=//opt/portainer,dst=/data \
+172.21.32.31:5000/portainer/portainer  \
+-H unix:///var/run/docker.sock
+```
+B. 访问http://172.21.32.104:9000并设置用户密码
+C. 设置Endpoints及其groups
+   Environment type为Docker，Endpoint URL为x.x.x.x:2375,name为x.x.x.x
+   > 添加所有节点
