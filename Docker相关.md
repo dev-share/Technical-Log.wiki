@@ -2,6 +2,8 @@
 1. 初始化manager
 ```
 docker swarm init --advertise-addr 172.21.32.104
+或
+docker run -d -p 9000:9000 --restart=always --name Portainer_Cluster 172.21.32.31:5000/portainer/portainer
 ```
 返回信息：
 ```
