@@ -59,6 +59,9 @@ docker service create \
 -H unix:///var/run/docker.sock
 ```
 B. 访问http://172.21.32.104:9000并设置用户密码
+
 C. 设置Endpoints及其groups
+```
+# 添加所有节点
    Environment type为Docker，Endpoint URL为x.x.x.x:2375,name为x.x.x.x
-   > 添加所有节点
+```
