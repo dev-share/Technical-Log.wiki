@@ -67,3 +67,7 @@ C. 设置Endpoints及其groups
 # 添加所有节点
    Environment type为Docker，Endpoint URL为x.x.x.x:2375,name为x.x.x.x
 ```
+6. 激活管理节点
+```
+docker node update --availability Active dbs-server03
+```
