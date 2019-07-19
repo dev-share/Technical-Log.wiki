@@ -108,6 +108,8 @@ canal.instance.filter.black.regex=
       flush logs;
       -- 重置（清除）binlog文件重新开始编号000001
       reset master;
+      -- 清除mysql-bin.000100之前所有日志
+      purge master logs to 'mysql-bin.000100';
     ```
   - 配置解析点
   canal.instance.master.journal.name=mysql-bin.000001 //其值show master status获得
