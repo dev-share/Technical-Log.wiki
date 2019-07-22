@@ -79,6 +79,7 @@ docker node update --availability Active dbs-server03
 ## 二、docker集群（Ceph）
 1. 构建ceph目录
 ```
-mkdir ceph ceph/etc ceph/lib ceph/dev ceph/osd
+rm -rf /opt/ceph
+mkdir /opt/ceph /opt/ceph/etc /opt/ceph/var /opt/ceph/dev /opt/ceph/osd
 
 ```
