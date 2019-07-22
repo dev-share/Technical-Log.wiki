@@ -2,8 +2,6 @@
 1. 初始化manager
 ```
 docker swarm init --advertise-addr 172.21.32.104
-或
-docker run -d -p 9000:9000 --restart=always --name Portainer_Cluster 172.21.32.31:5000/portainer/portainer
 ```
 返回信息：
 ```
@@ -21,6 +19,21 @@ To add a manager to this swarm, run the following command:
 
     docker swarm join --token SWMTKN-1-1icuh1xck1oy4eyk6ccluioz3vsa92cgskmw3xmsfn6dngdwr5-3fmpoymtt9lff9u7vs1rffytl 172.21.32.104:2377
 
+
+```
+2. 构建portainer服务
+```
+mkdir portainer
+
+docker service create \
+ --name Portainer_Cluster \
+ --publish 9000:9000 \
+ --replicas=1 \
+ --constraint 'node.role == manager' \
+ --mount type=bind,src=//var/run/docker.sock,dst=/var/run/docker.sock \
+ --mount type=bind,src=//opt/portainer,dst=/data \
+ 172.21.32.31:5000/portainer/portainer  \
+ -H unix:///var/run/docker.sock
 
 ```
 2. 加入主节点
@@ -76,4 +89,10 @@ C. 设置Endpoints及其groups
 6. 激活管理节点
 ```
 docker node update --availability Active dbs-server03
+```
+## 二、docker集群（Ceph）
+1. 构建ceph目录
+```
+mkdir ceph ceph/etc ceph/lib ceph/dev ceph/osd
+
 ```
