@@ -21,21 +21,6 @@ To add a manager to this swarm, run the following command:
 
 
 ```
-2. 构建portainer服务
-```
-mkdir portainer
-
-docker service create \
- --name Portainer_Cluster \
- --publish 9000:9000 \
- --replicas=1 \
- --constraint 'node.role == manager' \
- --mount type=bind,src=//var/run/docker.sock,dst=/var/run/docker.sock \
- --mount type=bind,src=//opt/portainer,dst=/data \
- 172.21.32.31:5000/portainer/portainer  \
- -H unix:///var/run/docker.sock
-
-```
 2. 加入主节点
 ```
 docker swarm join --token SWMTKN-1-4yeg5wxc3hf1l9l6sg605528qg3dnpv4djf3uyxyzsv7m1rjw8-0zcvyqdzg4547jq9cd8ug16vh 172.21.32.104:2377
@@ -69,6 +54,7 @@ docker node update dbs-server04 --role worker
 5. Portainer集群管理
 A. 创建/opt/portainer目录，构建服务
 ```
+mkdir /opt/portainer
 docker service create \
 --name Portainer_Cluster \
 --publish 9000:9000 \
