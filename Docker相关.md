@@ -8,13 +8,19 @@ docker run -d -p 9000:9000 --restart=always --name Portainer_Cluster 172.21.32.3
 返回信息：
 ```
 root@dbs-server03:/opt# docker swarm init --advertise-addr 172.21.32.104
-Swarm initialized: current node (tqvsmkqbhrbk3n3pvwzmdadfr) is now a manager.
+Swarm initialized: current node (4h38yngku0qzdrw36jlp9zb9o) is now a manager.
 
 To add a worker to this swarm, run the following command:
 
-    docker swarm join --token SWMTKN-1-4yeg5wxc3hf1l9l6sg605528qg3dnpv4djf3uyxyzsv7m1rjw8-0zcvyqdzg4547jq9cd8ug16vh 172.21.32.104:2377
+    docker swarm join --token SWMTKN-1-1icuh1xck1oy4eyk6ccluioz3vsa92cgskmw3xmsfn6dngdwr5-cosx52x5iiq8sack10u5t0tuf 172.21.32.104:2377
 
 To add a manager to this swarm, run 'docker swarm join-token manager' and follow the instructions.
+
+root@dbs-server03:/opt# docker swarm join-token manager
+To add a manager to this swarm, run the following command:
+
+    docker swarm join --token SWMTKN-1-1icuh1xck1oy4eyk6ccluioz3vsa92cgskmw3xmsfn6dngdwr5-3fmpoymtt9lff9u7vs1rffytl 172.21.32.104:2377
+
 
 ```
 2. 加入主节点
