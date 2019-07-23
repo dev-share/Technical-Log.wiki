@@ -83,3 +83,12 @@ rm -rf /opt/ceph
 mkdir /opt/ceph /opt/ceph/etc /opt/ceph/var /opt/ceph/dev /opt/ceph/osd
 
 ```
+2. 安装ceph
+```
+apt install -y ceph-common
+```
+## 三、docker集群（Rex-Ray）
+1. 安装Rex-Ray
+```
+docker plugin install -y rexray/rbd RBD_DEFAULTPOOL=rbd LINUX_VOLUME_FILEMODE=0777
+```
