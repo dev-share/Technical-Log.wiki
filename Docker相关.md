@@ -132,6 +132,8 @@ curl -sSL https://rexray.io/install | sh -
 ```
 2. 配置(/etc/rexray/config.yml)
 ```yml
+rexray:
+  logLevel: warn
 libstorage:
   # The libstorage.service property directs a libStorage client to direct its
   # requests to the given service by default. It is not used by the server.
@@ -144,5 +146,7 @@ libstorage:
           defaultPool: rbd
           testModule: true
           cephArgs: --cluster ceph
+rbd:
+  volumePath: $HOME/rbd/Volumes
 
 ```
