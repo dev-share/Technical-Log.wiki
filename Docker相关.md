@@ -141,5 +141,6 @@ libstorage:
         rbd:
           defaultPool: rbd
           testModule: true
-          cephArgs: --id ceph
+          cephArgs: --cluster ceph
+
 ```
