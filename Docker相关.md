@@ -87,6 +87,37 @@ mkdir /opt/ceph /opt/ceph/etc /opt/ceph/var /opt/ceph/dev /opt/ceph/osd
 ```
 apt install -y ceph-common
 ```
+3. ceph服务
+```
+docker service create \
+--name ceph_mon \
+--replicas=1 \
+--mount type=bind,src=//opt/ceph/etc,dst=/etc/ceph \
+--mount type=bind,src=//opt/ceph/var/,dst=/var/lib/ceph \
+--env MON_IP=172.21.32.106 \
+--env CEPH_PUBLIC_NETWORK=172.21.32.0/24 \
+ceph/daemon mon
+
+docker service create \
+--name ceph_mgr \
+--replicas=1 \
+--mount type=bind,src=//opt/ceph/etc,dst=/etc/ceph \
+--mount type=bind,src=//opt/ceph/var,dst=/var/lib/ceph \
+--env MON_IP=172.21.32.106 \
+--env CEPH_PUBLIC_NETWORK=172.21.32.0/24 \
+ceph/daemon mgr
+
+docker service create \
+--name ceph_osd \
+--replicas=1 \
+--mount type=bind,src=//opt/ceph/etc,dst=/etc/ceph \
+--mount type=bind,src=//opt/ceph/var,dst=/var/lib/ceph \
+--mount type=bind,src=//opt/ceph/dev/,dst=/dev/ \
+--mount type=bind,src=//opt/ceph/osd/,dst=/var/lib/ceph/osd \
+--env MON_IP=172.21.32.106 \
+--env CEPH_PUBLIC_NETWORK=172.21.32.0/24 \
+ceph/daemon osd
+```
 ## 三、docker集群（Rex-Ray）
 1. 安装Rex-Ray
 ```docker
