@@ -89,6 +89,6 @@ apt install -y ceph-common
 ```
 ## 三、docker集群（Rex-Ray）
 1. 安装Rex-Ray
-```
-docker plugin install rexray/rbd RBD_DEFAULTPOOL=rbd LINUX_VOLUME_FILEMODE=0777
+```docker
+docker plugin install --disable=false --grant-all-permissions=true rexray/rbd RBD_DEFAULTPOOL=rbd LINUX_VOLUME_FILEMODE=0777
 ```
