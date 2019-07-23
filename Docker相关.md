@@ -128,3 +128,18 @@ docker plugin install --disable=false --grant-all-permissions=true rexray/rbd RB
 或
 curl -sSL https://rexray.io/install | sh -
 ```
+2. 配置(/etc/rexray/config.yml)
+```yml
+libstorage:
+  # The libstorage.service property directs a libStorage client to direct its
+  # requests to the given service by default. It is not used by the server.
+  service: rbd
+  server:
+    services:
+      rbd:
+        driver: rbd
+        rbd:
+          defaultPool: rbd
+          testModule: true
+          cephArgs: --id ceph
+```
