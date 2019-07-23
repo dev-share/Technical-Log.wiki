@@ -80,7 +80,10 @@ docker node update --availability Active dbs-server03
 1. 构建ceph目录
 ```
 rm -rf /opt/ceph
-mkdir /opt/ceph /opt/ceph/etc /opt/ceph/var /opt/ceph/dev /opt/ceph/osd
+mkdir -p /opt/ceph /opt/ceph/etc /opt/ceph/var /opt/ceph/dev /opt/ceph/osd
+
+或
+mkdir -p /etc/ceph /var/lib/ceph /var/lib/ceph/osd
 
 ```
 2. 安装ceph
