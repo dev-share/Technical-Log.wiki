@@ -135,8 +135,13 @@ curl -sSL https://rexray.io/install | sh -
 rexray:
   logLevel: warn
 libstorage:
-  # The libstorage.service property directs a libStorage client to direct its
-  # requests to the given service by default. It is not used by the server.
+  integration:
+    volume:
+      mount:
+        preempt: true
+      create:
+        default:
+          size: 1 # GB
   service: rbd
   server:
     services:
