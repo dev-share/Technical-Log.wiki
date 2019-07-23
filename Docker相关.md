@@ -122,4 +122,6 @@ ceph/daemon osd
 1. 安装Rex-Ray
 ```docker
 docker plugin install --disable=false --grant-all-permissions=true rexray/rbd RBD_DEFAULTPOOL=rbd LINUX_VOLUME_FILEMODE=0777
+或
+curl -sSL https://rexray.io/install | sh -
 ```
