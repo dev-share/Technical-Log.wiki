@@ -89,6 +89,8 @@ rm -rf /opt/ceph
 mkdir -p /opt/ceph /opt/ceph/etc /opt/ceph/var /opt/ceph/dev /opt/ceph/osd
 
 或
+rm -rf /etc/ceph
+rm -rf /var/lib/ceph
 mkdir -p /etc/ceph /var/lib/ceph /var/lib/ceph/osd
 
 ```
