@@ -1,3 +1,8 @@
+```
+docker rm -f $(docker ps -a|awk '{print $1}')
+docker rmi -f $(docker images -a|awk '{print $3}')
+```
+------------------------------------------------------------------------------------
 ## 一、docker集群（Swarm）
 1. 初始化manager
 ```
