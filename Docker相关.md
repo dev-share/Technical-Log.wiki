@@ -91,7 +91,7 @@ mkdir -p /etc/ceph /var/lib/ceph /var/lib/ceph/osd
 apt install -y ceph-common
 ```
 3. ceph配置
-参考地址 ：
+> 参考地址 ：https://www.cnblogs.com/luxiaodai/p/10006036.html
 3. ceph服务
 ```
 docker service create \
