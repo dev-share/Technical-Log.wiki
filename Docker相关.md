@@ -94,7 +94,7 @@ mkdir -p /etc/ceph /var/lib/ceph /var/lib/ceph/osd
 ```
 2. 安装ceph
 ```
-apt-get install -y ceph-mon ceph-common ceph-base  ceph-mgr ceph-osd
+apt-get install -y ceph-mon ceph-common ceph-base  ceph-mgr ceph-osd ceph-deploy ntp
 ```
 3. ceph配置
 > 参考地址 ：https://www.cnblogs.com/luxiaodai/p/10006036.html
