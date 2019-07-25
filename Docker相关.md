@@ -1,7 +1,7 @@
 ----------------------------------------------------------------
 ```
-docker rm -f $(docker ps -a|awk '{print $1}')
-docker rmi -f $(docker images -a|awk '{print $3}')
+docker rm -f $(docker ps -a|grep -v grep|awk '{print $1}')
+docker rmi -f $(docker images -a|grep -v grep|awk '{print $3}')
 ```
 ================================================================
 ## 一、docker集群（Swarm）
