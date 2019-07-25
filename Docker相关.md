@@ -92,7 +92,8 @@ mkdir -p /opt/ceph /opt/ceph/etc /opt/ceph/var /opt/ceph/dev /opt/ceph/osd
 rm -rf /etc/ceph
 rm -rf /var/lib/ceph
 mkdir -p /etc/ceph /var/lib/ceph /var/lib/ceph/osd
-
+chown -R 1000:1000 /etc/ceph
+chown -R 1000:1000 /var/lib/ceph
 ```
 2. 安装ceph
 ```
