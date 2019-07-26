@@ -149,6 +149,7 @@ docker service create \
 ceph/daemon osd
 ```
 > 在mon端执行: ceph auth get client.bootstrap-osd -o /var/lib/ceph/bootstrap-osd/ceph.keyring
+OSD_DEVICE=/dev/
 ## 四、docker集群（Rex-Ray）
 1. 安装Rex-Ray
 ```docker
