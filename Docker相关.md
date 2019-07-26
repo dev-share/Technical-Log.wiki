@@ -3,9 +3,7 @@
 ```
 /etc/docker/daemon.json
 {
- "registry-mirrors":[
-             "https://9r401x6q.mirror.aliyuncs.com"
- ],
+ "registry-mirrors": ["http://hub-mirror.c.163.com"],
  "insecure-registries": ["172.21.16.128:5000"]
 }
 ```
@@ -13,6 +11,14 @@
 ```
 docker rm -f $(docker ps -a|grep -v grep|awk '{print $1}')
 docker rmi -f $(docker images -a|grep -v grep|awk '{print $3}')
+```
+3. 打开2375端口
+```
+/usr/lib/systemd/system/docker.service
+
+#ExecStart=/usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+ExecStart=/usr/bin/dockerd -H tcp://0.0.0.0:2375 -H unix:///var/run/docker.sock
+
 ```
 ## 二、docker集群（Swarm）
 1. 初始化manager
