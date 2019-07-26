@@ -127,7 +127,6 @@ docker run -d \
 --env MON_IP=172.21.32.104,172.21.32.106,172.21.32.110 \
 --env CEPH_PUBLIC_NETWORK=172.21.32.0/24 \
 --network=host \
---hostname=dbs-server \
 --label com.docker.stack.namespace=dbs \
 ceph/daemon:latest-nautilus-devel mon
 
@@ -139,7 +138,6 @@ docker run -d \
 --mount type=bind,src=//etc/ceph,dst=/etc/ceph \
 --mount type=bind,src=//var/lib/ceph,dst=/var/lib/ceph \
 --network=host \
---hostname=dbs-server \
 --label com.docker.stack.namespace=dbs \
 ceph/daemon:latest-nautilus-devel rgw
 
@@ -149,7 +147,6 @@ docker run -d \
 --mount type=bind,src=//etc/ceph,dst=/etc/ceph \
 --mount type=bind,src=//var/lib/ceph,dst=/var/lib/ceph \
 --network=host \
---hostname=dbs-server \
 --label com.docker.stack.namespace=dbs \
 ceph/daemon:latest-nautilus-devel mgr
 
@@ -162,7 +159,6 @@ docker run -d \
 --mount type=bind,src=//dev,dst=/dev \
 --mount type=bind,src=//var/lib/ceph/osd,dst=/opt/ceph/rbd \
 --network=host \
---hostname=dbs-server \
 --label com.docker.stack.namespace=dbs \
 ceph/daemon:latest-nautilus-devel osd
 ```
