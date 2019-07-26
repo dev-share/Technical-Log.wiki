@@ -1,10 +1,20 @@
-----------------------------------------------------------------
+## 一、docker基础
+1. 注册中心
+```
+/etc/docker/daemon.json
+{
+ "registry-mirrors":[
+             "https://9r401x6q.mirror.aliyuncs.com"
+ ],
+ "insecure-registries": ["172.21.16.128:5000"]
+}
+```
+2. 删除容器和镜像
 ```
 docker rm -f $(docker ps -a|grep -v grep|awk '{print $1}')
 docker rmi -f $(docker images -a|grep -v grep|awk '{print $3}')
 ```
-================================================================
-## 一、docker集群（Swarm）
+## 二、docker集群（Swarm）
 1. 初始化manager
 ```
 docker swarm init --advertise-addr 172.21.32.104
@@ -82,7 +92,7 @@ C. 设置Endpoints及其groups
 ```
 docker node update --availability Active dbs-server03
 ```
-## 二、docker集群（Ceph）
+## 三、docker集群（Ceph）
 1. 构建ceph目录
 ```
 rm -rf /opt/ceph
@@ -132,7 +142,7 @@ docker service create \
 --env CEPH_PUBLIC_NETWORK=172.21.32.0/24 \
 ceph/daemon osd
 ```
-## 三、docker集群（Rex-Ray）
+## 四、docker集群（Rex-Ray）
 1. 安装Rex-Ray
 ```docker
 docker plugin install --disable=false --grant-all-permissions=true rexray/rbd RBD_DEFAULTPOOL=rbd LINUX_VOLUME_FILEMODE=0777
