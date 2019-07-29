@@ -164,6 +164,7 @@ ceph/daemon:latest-nautilus-devel osd
 ```
 > 在mon端执行: ceph auth get client.bootstrap-osd -o /var/lib/ceph/bootstrap-osd/ceph.keyring
 > osd端设置OSD_DEVICE=/dev/sdb创建后删除容器，再创建时不带此参数
+
 mgr端开启UI方式:
 ```
 docker exec mgr ceph mgr module enable dashboard
@@ -175,6 +176,27 @@ docker exec mgr ceph config set mgr mgr/dashboard/ssl false
 docker restart mgr
 docker exec mgr ceph mgr services
 curl  http://172.21.32.110:7000
+```
+rgw配置
+```
+docker exec mgr ceph config set mgr mgr/dashboard/ssl_server_port 8000
+docker exec mgr ceph dashboard ac-user-create admin admin administrator
+docker exec mgr radosgw-admin user create --uid=admin --display-name=admin --system
+docker exec mgr radosgw-admin user info --uid=admin
+docker exec mgr ceph dashboard set-rgw-api-access-key admin
+docker exec mgr ceph dashboard set-rgw-api-secret-key admin
+docker exec mgr ceph dashboard set-rgw-api-host 172.21.32.110
+docker exec mgr ceph dashboard set-rgw-api-port 7000
+docker exec mgr ceph dashboard set-rgw-api-scheme http
+docker exec mgr ceph dashboard set-rgw-api-admin-resource /api/sysinfo/hostname
+docker exec mgr ceph dashboard set-rgw-api-user-id admin
+docker exec mgr ceph dashboard set-rgw-api-ssl-verify false
+docker exec mgr ceph dashboard set-rest-requests-timeout 600
+docker exec mgr ceph dashboard set-iscsi-api-ssl-verification false
+docker exec mgr ceph dashboard iscsi-gateway-list
+#此命令有问题
+docker exec mgr ceph dashboard iscsi-gateway-add http://admin:admin@172.21.32.110:7000
+docker exec mgr ceph dashboard iscsi-gateway-rm ceph
 ```
 ## 四、docker集群（Rex-Ray）
 1. 安装Rex-Ray
