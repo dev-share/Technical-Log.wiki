@@ -223,6 +223,10 @@ curl -sSL https://rexray.io/install | sh -
 rexray:
    logLevel: info
 libstorage:
+   logging:
+      level: info
+      httpRequests: true
+      httpResponses: true
    service: rbd
    integration:
       volume:
