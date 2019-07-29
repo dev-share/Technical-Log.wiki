@@ -201,34 +201,37 @@ docker exec mgr ceph dashboard iscsi-gateway-rm ceph
 ## 四、docker集群（Rex-Ray）
 1. 安装Rex-Ray
 ```docker
-docker plugin install --disable=false --grant-all-permissions=true rexray/rbd RBD_DEFAULTPOOL=rbd LINUX_VOLUME_FILEMODE=0777
-
-docker plugin enable rexray/rbd
-或
 curl -sSL https://rexray.io/install | sh -
 ```
 2. 配置(/etc/rexray/config.yml)
+配置参考或下载:https://rexrayconfig.cfapps.io/
 ```yml
 rexray:
-  logLevel: warn
+  logLevel: info
 libstorage:
+  logging:
+    level: info
+  service: rbd
   integration:
     volume:
-      mount:
-        preempt: true
-      create:
-        default:
-          size: 1 # GB
-  service: rbd
-  server:
-    services:
-      rbd:
-        driver: rbd
-        rbd:
-          defaultPool: rbd
-          testModule: true
-          cephArgs: --cluster ceph
+      operations:
+        create:
+          default:
+            size: 1
+        mount:
+          rootPath: /opt/ceph/rbd
 rbd:
-  volumePath: $HOME/rbd/Volumes
 
+```
+3. 重启rexray或查看状态
+```
+systemctl enable rexray;
+systemctl restart rexray;
+systemctl status rexray;
+```
+4. 安装rexray的ceph插件
+```docker
+docker plugin install --disable=false --grant-all-permissions=true rexray/rbd RBD_DEFAULTPOOL=rbd LINUX_VOLUME_FILEMODE=0777
+
+docker plugin enable rexray/rbd
 ```
