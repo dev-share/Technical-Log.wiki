@@ -220,8 +220,11 @@ libstorage:
             size: 1
         mount:
           rootPath: /opt/ceph/rbd
+          preempt: true
+        unmount: 
+          ignoreUsedCount: true
 rbd:
-
+  defaultPool: rbd
 ```
 3. 重启rexray或查看状态
 ```
