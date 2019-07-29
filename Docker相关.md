@@ -128,9 +128,7 @@ docker run -d \
 --env CEPH_PUBLIC_NETWORK=172.21.32.0/24 \
 --network=host \
 --label com.docker.stack.namespace=dbs \
-ceph/daemon:latest-nautilus-devel mon
-
-docker exec mon ceph auth get client.bootstrap-osd -o /var/lib/ceph/bootstrap-osd/ceph.keyring 
+ceph/daemon mon
 
 docker run -d \
 --name rgw \
@@ -139,7 +137,7 @@ docker run -d \
 --mount type=bind,src=//var/lib/ceph,dst=/var/lib/ceph \
 --network=host \
 --label com.docker.stack.namespace=dbs \
-ceph/daemon:latest-nautilus-devel rgw
+ceph/daemon rgw
 
 docker run -d \
 --name mgr \
@@ -148,7 +146,16 @@ docker run -d \
 --mount type=bind,src=//var/lib/ceph,dst=/var/lib/ceph \
 --network=host \
 --label com.docker.stack.namespace=dbs \
-ceph/daemon:latest-nautilus-devel mgr
+ceph/daemon mgr
+
+docker run -d \
+--name rbd \
+--restart=always \
+--mount type=bind,src=//etc/ceph,dst=/etc/ceph \
+--mount type=bind,src=//var/lib/ceph,dst=/var/lib/ceph \
+--network=host \
+--label com.docker.stack.namespace=dbs \
+ceph/daemon rbd
 
 docker run -d \
 --name osd \
@@ -160,7 +167,9 @@ docker run -d \
 --mount type=bind,src=//var/lib/ceph/osd,dst=/opt/ceph/rbd \
 --network=host \
 --label com.docker.stack.namespace=dbs \
-ceph/daemon:latest-nautilus-devel osd
+ceph/daemon osd
+
+docker exec mon ceph auth get client.bootstrap-osd -o /var/lib/ceph/bootstrap-osd/ceph.keyring 
 ```
 > 在mon端执行: ceph auth get client.bootstrap-osd -o /var/lib/ceph/bootstrap-osd/ceph.keyring
 > osd端设置OSD_DEVICE=/dev/sdb创建后删除容器，再创建时不带此参数
