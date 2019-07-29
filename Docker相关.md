@@ -204,7 +204,7 @@ docker exec mgr ceph dashboard iscsi-gateway-rm ceph
 curl -sSL https://rexray.io/install | sh -
 ```
 2. 配置(/etc/rexray/config.yml)
-配置参考或下载:https://rexrayconfig.cfapps.io/
+> 配置参考或下载:https://rexrayconfig.cfapps.io/
 ```yml
 rexray:
   logLevel: info
