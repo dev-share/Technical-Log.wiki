@@ -216,24 +216,28 @@ curl -sSL https://rexray.io/install | sh -
 > 配置参考或下载:https://rexrayconfig.cfapps.io/
 ```yml
 rexray:
-  logLevel: info
+   logLevel: info
 libstorage:
-  logging:
-    level: info
-  service: rbd
-  integration:
-    volume:
-      operations:
-        create:
-          default:
-            size: 1
-        mount:
-          rootPath: /opt/ceph/rbd
-          preempt: true
-        unmount: 
-          ignoreUsedCount: true
-rbd:
-  defaultPool: rbd
+   service: rbd
+   integration:
+      volume:
+         operations:
+            create:
+               default:
+                  size: 1
+            mount:
+               rootPath: /opt/ceph/rbd
+               preempt: true
+            unmount:
+               ignoreUsedCount: true
+   server:
+      services:
+         rbd:
+            driver: rbd
+            rbd:
+               defaultPool: rbd
+               testModule: true
+               cephArgs: --id ceph
 ```
 3. 重启rexray或查看状态
 ```
