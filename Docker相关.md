@@ -124,7 +124,7 @@ docker run -d \
 --restart=always \
 --mount type=bind,src=//etc/ceph,dst=/etc/ceph \
 --mount type=bind,src=//var/lib/ceph,dst=/var/lib/ceph \
---env MON_IP=172.21.32.104,172.21.32.106,172.21.32.110 \
+--env MON_IP=172.21.32.104 \
 --env CEPH_PUBLIC_NETWORK=172.21.32.0/24 \
 --network=host \
 --label com.docker.stack.namespace=dbs \
@@ -155,7 +155,7 @@ docker run -d \
 --mount type=bind,src=//var/lib/ceph,dst=/var/lib/ceph \
 --network=host \
 --label com.docker.stack.namespace=dbs \
-ceph/daemon rbd
+ceph/daemon rbd_target_gw
 
 docker run -d \
 --name osd \
@@ -169,9 +169,14 @@ docker run -d \
 --label com.docker.stack.namespace=dbs \
 ceph/daemon osd
 
-docker exec mon ceph auth get client.bootstrap-osd -o /var/lib/ceph/bootstrap-osd/ceph.keyring 
 ```
-> 在mon端执行: ceph auth get client.bootstrap-osd -o /var/lib/ceph/bootstrap-osd/ceph.keyring
+> 在mon端执行授权
+```
+docker exec mon ceph auth get client.bootstrap-osd -o /var/lib/ceph/bootstrap-osd/ceph.keyring 
+docker exec mon ceph auth get client.bootstrap-mds -o /var/lib/ceph/bootstrap-mds/ceph.keyring 
+docker exec mon ceph auth get client.bootstrap-rgw -o /var/lib/ceph/bootstrap-rgw/ceph.keyring 
+docker exec mon ceph auth get client.bootstrap-rbd-mirror -o /var/lib/ceph/bootstrap-rbd-mirror/ceph.keyring 
+```
 > osd端设置OSD_DEVICE=/dev/sdb创建后删除容器，再创建时不带此参数
 
 mgr端开启UI方式:
