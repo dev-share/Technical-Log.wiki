@@ -163,7 +163,19 @@ docker run -d \
 ceph/daemon:latest-nautilus-devel osd
 ```
 > 在mon端执行: ceph auth get client.bootstrap-osd -o /var/lib/ceph/bootstrap-osd/ceph.keyring
-OSD_DEVICE=/dev/sdb
+> osd端设置OSD_DEVICE=/dev/sdb创建后删除容器，再创建时不带此参数
+mgr端开启UI方式:
+```
+docker exec mgr ceph mgr module enable dashboard
+docker exec mgr ceph dashboard create-self-signed-cert
+docker exec mgr ceph dashboard set-login-credentials ceph ceph
+docker exec mgr ceph config set mgr mgr/dashboard/server_addr 172.21.32.110
+docker exec mgr ceph config set mgr mgr/dashboard/server_port 7000
+docker exec mgr ceph config set mgr mgr/dashboard/ssl false
+docker restart mgr
+docker exec mgr ceph mgr services
+curl  http://172.21.32.110:7000
+```
 ## 四、docker集群（Rex-Ray）
 1. 安装Rex-Ray
 ```docker
