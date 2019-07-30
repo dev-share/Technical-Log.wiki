@@ -20,6 +20,12 @@ docker rmi -f $(docker images -a|grep -v grep|awk '{print $3}')
 ExecStart=/usr/bin/dockerd -H tcp://0.0.0.0:2375 -H unix:///var/run/docker.sock
 
 ```
+3. 重启docker
+```
+systemctl daemon-reload
+systemctl restart docker
+systemctl status docker
+```
 ## 二、docker集群（Swarm）
 1. 初始化manager
 ```
