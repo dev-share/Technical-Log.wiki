@@ -310,3 +310,16 @@ fi
 
 
 ```
+## 五、问题
+#### 问题1：
+```
+dpkg: error while cleaning up:
+[dpkg]error processing archive rexray_0.9.1-1_amd64.deb (--install):
+```
+解决办法：
+```
+cd /var/lib/dpkg
+mv info info.bak
+mkdir info 
+apt-get upgrade
+```
