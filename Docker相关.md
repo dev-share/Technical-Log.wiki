@@ -222,7 +222,10 @@ docker exec mgr ceph dashboard iscsi-gateway-rm ceph
 ## 四、docker集群（Rex-Ray）
 1. 安装Rex-Ray
 ```docker
-curl -sSL https://rexray.io/install | sh -
+rexray uninstall
+rm -rf $(find / -name rexray)
+rm -rf $(find / -name libstorage)
+curl -sSL https://rexray.io/install | sh -s -- stable 0.9.2
 ```
 2. 配置(/etc/rexray/config.yml)
 > 配置参考或下载:https://rexrayconfig.cfapps.io/
@@ -230,30 +233,19 @@ curl -sSL https://rexray.io/install | sh -
 rexray:
    logLevel: info
 libstorage:
-   logging:
+  logging:
       level: info
       httpRequests: true
       httpResponses: true
-   service: rbd
-   integration:
-      volume:
-         operations:
-            create:
-               default:
-                  size: 1
-            mount:
-               rootPath: /opt/ceph/rbd
-               preempt: true
-            unmount:
-               ignoreUsedCount: true
-   server:
-      services:
-         rbd:
-            driver: rbd
-            rbd:
-               defaultPool: rbd
-               testModule: true
-               cephArgs: --id ceph
+  service: rbd
+  server:
+    services:
+      rbd:
+        driver: rbd
+        rbd:
+          defaultPool: rbd
+          cephArgs: --id admin --cluster ceph
+          volumePath: /opt/ceph/rbd2
 ```
 3. 重启rexray或查看状态
 ```
@@ -263,7 +255,16 @@ systemctl status rexray;
 ```
 4. 安装rexray的ceph插件
 ```docker
-docker plugin install --disable=false --grant-all-permissions=true rexray/rbd RBD_DEFAULTPOOL=rbd LINUX_VOLUME_FILEMODE=0777
+docker plugin disable rexray/rbd
+docker plugin rm rexray/rbd
 
-docker plugin enable rexray/rbd
+docker plugin install rexray/rbd RBD_DEFAULTPOOL=rbd LINUX_VOLUME_FILEMODE=0777
+docker plugin ls
+docker plugin inspect rexray/rbd
+```
+5. 在ceph创建rbd存储池
+6. 在rexray创建卷
+```
+rexray volume ls
+docker volume create --driver=rexray/rbd:latest --name=test
 ```
