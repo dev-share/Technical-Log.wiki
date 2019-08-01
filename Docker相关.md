@@ -86,10 +86,11 @@ mkdir /opt/portainer
 docker service create \
 --name Portainer_Cluster \
 --publish 9000:9000 \
---replicas=1 \
+--replicas=2 \
 --constraint 'node.role == manager' \
 --mount type=bind,src=//var/run/docker.sock,dst=/var/run/docker.sock \
 --mount type=bind,src=//opt/portainer,dst=/data \
+--label com.docker.stack.namespace=dbs \
 172.21.32.31:5000/portainer/portainer  \
 -H unix:///var/run/docker.sock
 ```
