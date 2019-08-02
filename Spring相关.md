@@ -59,3 +59,8 @@ if (resource.exists() || resource.isReadable())
 	return error("报告不存在!");
 }
 ```
+## 四、SpringBoot开发
+1. 服务器配置
+```
+org.springframework.boot.autoconfigure.web.ServerProperties
+```
