@@ -181,6 +181,13 @@ chkconfig iptables off && service iptables stop
 cd /home/docker
 mkdir -p ~/mysql/data ~/mysql/logs ~/mysql/conf
 ```
+#### 5.远程拷贝文件或目录
+```
+scp -r /home/deploy root@172.21.32.110:/home
+scp -r root@172.21.32.104:/home/deploy /home
+rsync -a /home/deploy root@172.21.32.110:/home
+rsync -a root@172.21.32.104:/home/deploy /home 
+```
 ## 四、脚本
 #### 1. restart.sh
 ```bash
