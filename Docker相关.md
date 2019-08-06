@@ -292,3 +292,16 @@ volumes:
   data4:
     driver: rexray/rbd:latest
 ```
+或
+```
+docker service create \
+--name mysql \
+--publish 3306:3306 \
+--replicas=1 \
+--env MYSQL_ROOT_PASSWORD=SqlPwd1@ \
+--constraint 'node.role == manager' \
+--mount type=volume,src=mysql_data,dst=/var/lib/mysql,volume-driver=rexray/rbd:latest \
+--label com.docker.stack.namespace=dbs \
+--container-label com.docker.stack.namespace=dbs \
+172.21.32.31:5000/mysql:5.7.22
+```
