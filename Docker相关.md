@@ -108,21 +108,19 @@ docker node update --availability Active dbs-server03
 ## 三、docker集群（Ceph）
 1. 构建ceph目录
 ```
-rm -rf /opt/ceph
-mkdir -p /opt/ceph /opt/ceph/etc /opt/ceph/var /opt/ceph/dev /opt/ceph/osd
-
-或
 rm -rf /etc/ceph
 rm -rf /var/lib/ceph
-mkdir -p /etc/ceph /var/lib/ceph /var/lib/ceph/osd
-chown -R 1000:1000 /etc/ceph
-chown -R 1000:1000 /var/lib/ceph
+rm -rf /opt/ceph/rbd
+rm -rf /var/log/ceph
+mkdir -p /etc/ceph /var/lib/ceph /var/lib/ceph/osd /opt/ceph/rbd /var/log/ceph
+chown -R 167:167 /etc/ceph
+chown -R 167:167 /var/lib/ceph
+chown -R root:root /etc/ceph/ceph.conf
+
+mkfs.xfs /dev/sdb -f
+mount /dev/sdb /opt/ceph/rbd
 ```
-2. 安装ceph
-```
-apt-get install -y ceph-mon ceph-common ceph-base  ceph-mgr ceph-osd ceph-deploy ntp
-```
-3. ceph配置
+2. ceph配置
 > 参考地址 ：https://www.cnblogs.com/luxiaodai/p/10006036.html
 3. ceph服务
 ```
@@ -131,20 +129,13 @@ docker run -d \
 --restart=always \
 --mount type=bind,src=//etc/ceph,dst=/etc/ceph \
 --mount type=bind,src=//var/lib/ceph,dst=/var/lib/ceph \
---env MON_IP=172.21.32.104 \
+--env MON_IP=172.21.32.110 \
+--env DEBUG=stayalive \
 --env CEPH_PUBLIC_NETWORK=172.21.32.0/24 \
+--env CEPH_MON_ALLOW_POOL_DELETE=true \
 --network=host \
 --label com.docker.stack.namespace=dbs \
-ceph/daemon mon
-
-docker run -d \
---name rgw \
---restart=always \
---mount type=bind,src=//etc/ceph,dst=/etc/ceph \
---mount type=bind,src=//var/lib/ceph,dst=/var/lib/ceph \
---network=host \
---label com.docker.stack.namespace=dbs \
-ceph/daemon rgw
+ceph/daemon:latest-devel mon
 
 docker run -d \
 --name mgr \
@@ -153,16 +144,7 @@ docker run -d \
 --mount type=bind,src=//var/lib/ceph,dst=/var/lib/ceph \
 --network=host \
 --label com.docker.stack.namespace=dbs \
-ceph/daemon mgr
-
-docker run -d \
---name rbd \
---restart=always \
---mount type=bind,src=//etc/ceph,dst=/etc/ceph \
---mount type=bind,src=//var/lib/ceph,dst=/var/lib/ceph \
---network=host \
---label com.docker.stack.namespace=dbs \
-ceph/daemon rbd_target_gw
+ceph/daemon:latest-devel mgr
 
 docker run -d \
 --name osd \
@@ -171,10 +153,28 @@ docker run -d \
 --mount type=bind,src=//etc/ceph,dst=/etc/ceph \
 --mount type=bind,src=//var/lib/ceph,dst=/var/lib/ceph \
 --mount type=bind,src=//dev,dst=/dev \
---mount type=bind,src=//var/lib/ceph/osd,dst=/opt/ceph/rbd \
+--mount type=bind,src=//opt/ceph/rbd1,dst=/var/lib/ceph/osd \
 --network=host \
 --label com.docker.stack.namespace=dbs \
-ceph/daemon osd
+ceph/daemon:latest-devel osd
+
+docker run -d \
+--name mds \
+--restart=always \
+--mount type=bind,src=//etc/ceph,dst=/etc/ceph \
+--mount type=bind,src=//var/lib/ceph,dst=/var/lib/ceph \
+--network=host \
+--label com.docker.stack.namespace=dbs \
+ceph/daemon:latest-devel mds
+
+docker run -d \
+--name rgw \
+--restart=always \
+--mount type=bind,src=//etc/ceph,dst=/etc/ceph \
+--mount type=bind,src=//var/lib/ceph,dst=/var/lib/ceph \
+--network=host \
+--label com.docker.stack.namespace=dbs \
+ceph/daemon:latest-devel rgw
 
 ```
 > 在mon端执行授权
@@ -188,6 +188,7 @@ docker exec mon ceph auth get client.bootstrap-rbd-mirror -o /var/lib/ceph/boots
 
 mgr端开启UI方式:
 ```
+docker exec mgr ceph mgr module enable rbd_support
 docker exec mgr ceph mgr module enable dashboard
 docker exec mgr ceph dashboard create-self-signed-cert
 docker exec mgr ceph dashboard set-login-credentials ceph ceph
@@ -196,7 +197,6 @@ docker exec mgr ceph config set mgr mgr/dashboard/server_port 7000
 docker exec mgr ceph config set mgr mgr/dashboard/ssl false
 docker restart mgr
 docker exec mgr ceph mgr services
-curl  http://172.21.32.110:7000
 ```
 rgw配置
 ```
@@ -220,7 +220,7 @@ docker exec mgr ceph dashboard iscsi-gateway-add http://admin:admin@172.21.32.11
 docker exec mgr ceph dashboard iscsi-gateway-rm ceph
 ```
 ## 四、docker集群（Rex-Ray）
-1. 安装Rex-Ray
+1. 安装与卸载Rex-Ray
 ```docker
 rexray uninstall
 rm -rf $(find / -name rexray)
@@ -233,19 +233,23 @@ curl -sSL https://rexray.io/install | sh -s -- stable 0.9.2
 rexray:
    logLevel: info
 libstorage:
-  logging:
+   logging:
       level: info
       httpRequests: true
       httpResponses: true
-  service: rbd
-  server:
-    services:
-      rbd:
-        driver: rbd
-        rbd:
-          defaultPool: rbd
-          cephArgs: --id admin --cluster ceph
-          volumePath: /opt/ceph/rbd2
+   service: rbd
+   integration:
+      volume:
+         operations:
+            create:
+               default:
+                  size: 20
+            mount:
+               preempt: true
+            unmount:
+               ignoreUsedCount: true
+rbd:
+   defaultPool: rbd
 ```
 3. 重启rexray或查看状态
 ```
@@ -263,8 +267,28 @@ docker plugin ls
 docker plugin inspect rexray/rbd
 ```
 5. 在ceph创建rbd存储池
+> 管理界面创建,应用标签:cephfs rbd rgw,采用replicated模式
 6. 在rexray创建卷
 ```
 rexray volume ls
 docker volume create --driver=rexray/rbd:latest --name=test
+```
+7. 应用如下：
+```
+version: '3.7'
+services:
+  mysql:
+    image: 172.21.32.31:5000/mysql:5.7.22
+    environment:
+      - MYSQL_ROOT_PASSWORD=MysqlPwd1@
+    volumes:
+      - data4:/var/lib/mysql
+    ports:
+      - 3306:3306
+    deploy:
+      replicas: 2
+      
+volumes:
+  data4:
+    driver: rexray/rbd:latest
 ```
