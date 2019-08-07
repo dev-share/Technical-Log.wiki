@@ -268,6 +268,7 @@ docker plugin inspect rexray/rbd
 ```
 5. 在ceph创建rbd存储池
 > 管理界面创建,应用标签:cephfs rbd rgw,采用replicated模式
+> 可在ceph.conf设置：mon allow pool delete = true 
 6. 在rexray创建卷
 ```
 rexray volume ls
