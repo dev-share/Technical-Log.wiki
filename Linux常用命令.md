@@ -176,6 +176,13 @@ chkconfig iptables off && service iptables stop
 /usr/sbin/iptables save
 /usr/sbin/iptables restart
 ```
+ubuntu系统
+```
+#开启防火墙
+ufw enable
+#关闭防火墙
+ufw disable
+```
 #### 4.创建文件目录
 ```
 cd /home/docker
