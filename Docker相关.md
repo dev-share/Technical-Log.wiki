@@ -12,6 +12,10 @@
 docker rm -f $(docker ps -a|grep -v grep|awk '{print $1}')
 docker rmi -f $(docker images -a|grep -v grep|awk '{print $3}')
 ```
+>删除卷
+```
+docker volume rm -f $(docker volume ls|grep -v grep|awk '{print $2}')
+```
 3. 打开2375端口
 ```
 /usr/lib/systemd/system/docker.service
