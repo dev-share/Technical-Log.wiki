@@ -215,8 +215,8 @@ docker exec mgr ceph config set mgr mgr/dashboard/ssl_server_port 8000
 docker exec mgr ceph dashboard ac-user-create admin admin administrator
 docker exec mgr radosgw-admin user create --uid=admin --display-name=admin --system
 docker exec mgr radosgw-admin user info --uid=admin
-docker exec mgr ceph dashboard set-rgw-api-access-key admin
-docker exec mgr ceph dashboard set-rgw-api-secret-key admin
+docker exec mgr ceph dashboard set-rgw-api-access-key Y03ODG54PMX1T837AZMX
+docker exec mgr ceph dashboard set-rgw-api-secret-key NVs54S0BpotljD0xzPtBZk3sAE5Yvg80VwCdULIJ
 docker exec mgr ceph dashboard set-rgw-api-host 172.21.32.110
 docker exec mgr ceph dashboard set-rgw-api-port 7000
 docker exec mgr ceph dashboard set-rgw-api-scheme http
