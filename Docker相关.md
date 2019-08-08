@@ -229,6 +229,23 @@ docker exec mgr ceph dashboard iscsi-gateway-list
 #此命令有问题
 docker exec mgr ceph dashboard iscsi-gateway-add http://admin:admin@172.21.32.110:7000
 docker exec mgr ceph dashboard iscsi-gateway-rm ceph
+
+#rgw集群警告
+ceph osd pool set .rgw.root size 1
+ceph osd pool set .rgw.root pg_num 128
+ceph osd pool set .rgw.root pgp_num 128
+
+ceph osd pool set default.rgw.control size 1
+ceph osd pool set default.rgw.control pg_num 128
+ceph osd pool set default.rgw.control pgp_num 128
+
+ceph osd pool set default.rgw.log size 1
+ceph osd pool set default.rgw.log pg_num 128
+ceph osd pool set default.rgw.log pgp_num 128
+
+ceph osd pool set default.rgw.meta size 1
+ceph osd pool set default.rgw.meta pg_num 128
+ceph osd pool set default.rgw.meta pgp_num 128
 ```
 #运行删除池/etc/ceph/ceph.conf
 ```
