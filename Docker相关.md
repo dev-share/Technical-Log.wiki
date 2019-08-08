@@ -230,6 +230,10 @@ docker exec mgr ceph dashboard iscsi-gateway-list
 docker exec mgr ceph dashboard iscsi-gateway-add http://admin:admin@172.21.32.110:7000
 docker exec mgr ceph dashboard iscsi-gateway-rm ceph
 ```
+#运行删除池/etc/ceph/ceph.conf
+```
+mon allow pool delete = true
+```
 ## 四、docker集群（Rex-Ray）
 1. 安装与卸载Rex-Ray
 ```docker
