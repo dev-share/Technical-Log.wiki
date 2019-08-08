@@ -131,7 +131,7 @@ apt-get install ceph-deploy
 apt-get install ntp
 apt-get install libncurses5-dev gcc make git exuberant-ctags bc libssl-dev
 
-service –status-all
+service --status-all
 ```
 3. ceph服务
 ```
