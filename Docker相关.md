@@ -126,6 +126,13 @@ mount /dev/sdb /opt/ceph/rbd
 ```
 2. ceph配置
 > 参考地址 ：https://www.cnblogs.com/luxiaodai/p/10006036.html
+```
+apt-get install ceph-deploy
+apt-get install ntp
+apt-get install libncurses5-dev gcc make git exuberant-ctags bc libssl-dev
+
+service –status-all
+```
 3. ceph服务
 ```
 docker run -d \
