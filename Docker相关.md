@@ -227,7 +227,7 @@ docker exec mgr ceph dashboard set-rest-requests-timeout 600
 docker exec mgr ceph dashboard set-iscsi-api-ssl-verification false
 docker exec mgr ceph dashboard iscsi-gateway-list
 #此命令有问题
-docker exec mgr ceph dashboard iscsi-gateway-add http://admin:admin@172.21.32.110:7000
+docker exec mgr ceph dashboard iscsi-gateway-add http://admin:admin@172.21.32.110:24313
 docker exec mgr ceph dashboard iscsi-gateway-rm ceph
 
 #rgw集群警告
