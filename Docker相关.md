@@ -218,7 +218,7 @@ docker exec mgr radosgw-admin user info --uid=admin
 docker exec mgr ceph dashboard set-rgw-api-access-key Y03ODG54PMX1T837AZMX
 docker exec mgr ceph dashboard set-rgw-api-secret-key NVs54S0BpotljD0xzPtBZk3sAE5Yvg80VwCdULIJ
 docker exec mgr ceph dashboard set-rgw-api-host 172.21.32.110
-docker exec mgr ceph dashboard set-rgw-api-port 7000
+docker exec mgr ceph dashboard set-rgw-api-port 24313
 docker exec mgr ceph dashboard set-rgw-api-scheme http
 docker exec mgr ceph dashboard set-rgw-api-admin-resource /api/sysinfo/hostname
 docker exec mgr ceph dashboard set-rgw-api-user-id admin
