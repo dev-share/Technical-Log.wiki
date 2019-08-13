@@ -49,6 +49,15 @@ GRUB_CMDLINE_LINUX="crashkernel=auto rhgb net.ifnames=0 biosdevname=0 quiet"
 grub2-mkconfig -o /boot/grub2/grub.cfg
 ```
 >生成启动菜单
+## 5.升级内核
+```
+rpm --import http://elrepo.org/RPM-GPG-KEY-elrepo.org
+rpm -Uvh  http://www.elrepo.org/elrepo-release-7.0-4.el7.elrepo.noarch.rpm
+yum --enablerepo=elrepo-kernel install kernel-ml
+
+yum install kmod-r8168
+yum --disablerepo=\* --enablerepo=elrepo install kmod-nvidia
+```
 # 二、第三方环境
 ## 1.jdk安装openjdk
 ```
