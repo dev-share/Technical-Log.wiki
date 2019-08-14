@@ -30,6 +30,11 @@ systemctl daemon-reload
 systemctl restart docker
 systemctl status docker
 ```
+4. docker插件推送私库
+```
+docker plugin install --alias 172.21.32.31:5000/rexray/rbd rexray/rbd RBD_DEFAULTPOOL=rbd LINUX_VOLUME_FILEMODE=0777
+docker plugin push 172.21.32.31:5000/rexray/rbd
+```
 ## 二、docker集群（Swarm）
 1. 初始化manager
 ```
