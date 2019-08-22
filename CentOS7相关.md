@@ -137,6 +137,7 @@ docker container prune
 ```
 #移除<none>的镜像
 docker rmi $(docker images -qf dangling=true)
+docker rmi -f $(docker images -a|grep -v grep|grep "none"| awk '{print $3}')
 ```
 ```
 #docker服务重启
