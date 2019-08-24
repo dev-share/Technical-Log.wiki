@@ -143,6 +143,10 @@ function ipconf() {
   echo ${server_ip}
 }
 ```
+#### 15. 设置主机名
+```bash
+sysctl kernel.hostname=dbs-server02
+```
 ## 三、命令
 #### 1. 查杀进程
 ```bash
