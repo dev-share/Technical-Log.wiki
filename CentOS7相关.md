@@ -125,6 +125,10 @@ rm -rf /usr/share/jenkins/jenkins.war
 #从外面拷贝新版本到容器中
 docker cp /home/jenkins/jenkins.war CONTAINERID:/usr/share/jenkins/
 ```
+- docker-registry 安装
+```
+docker run --name registry --restart=always -v /opt/registry:/var/lib/registry -p 5000:5000 -d registry
+```
 - 常用命令
 ```
 #移除exited状态容器：三种方式
