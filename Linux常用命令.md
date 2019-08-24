@@ -88,6 +88,22 @@ du -h --max-depth=2 /home
 ```bash
 ifconfig
 #查看对于IP前的网口名称，如：eth1、p4p1
+
+#centos静态IP设置
+vim /etc/sysconfig/network-scripts/ifcfg-ens33
+
+#BOOTPROTO="dhcp"
+BOOTPROTO="static"
+ONBOOT="yes"
+IPADDR=172.21.32.129
+PREFIX=24
+GATEWAY=172.21.32.2
+DNS1=8.8.8.8
+
+#Ubuntu静态IP设置(/etc/netplan)
+
+#重启网卡
+service network restart
 ```
 #### 10. 查看网口带宽
 ```bash
