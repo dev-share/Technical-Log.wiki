@@ -196,6 +196,13 @@ chkconfig iptables off && service iptables stop
 /usr/sbin/iptables save
 /usr/sbin/iptables restart
 ```
+centos系统
+```
+#关闭防火墙
+systemctl stop firewalld.service
+#禁止防火墙
+systemctl disable firewalld.service
+```
 ubuntu系统
 ```
 #开启防火墙
