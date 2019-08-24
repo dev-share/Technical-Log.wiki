@@ -346,8 +346,11 @@ docker service create \
 ```
 
 8. ceph问题
->> docker: Error response from daemon: VolumeDriver.Mount: docker-legacy: Mount: data2: failed: unable to map rbd.
->> 解决办法：
+#### 问题1：
+```
+docker: Error response from daemon: VolumeDriver.Mount: docker-legacy: Mount: data2: failed: unable to map rbd.
+```
+解决办法：
 ```
 lsmod |grep rbd
 modprobe rbd
