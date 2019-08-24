@@ -344,3 +344,12 @@ docker service create \
 --container-label com.docker.stack.namespace=dbs \
 172.21.32.31:5000/mysql:5.7.22
 ```
+
+8. ceph问题
+>> docker: Error response from daemon: VolumeDriver.Mount: docker-legacy: Mount: data2: failed: unable to map rbd.
+>> 解决办法：
+```
+lsmod |grep rbd
+modprobe rbd
+lsmod |grep rbd
+```
