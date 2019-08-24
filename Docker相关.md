@@ -4,7 +4,7 @@
 /etc/docker/daemon.json
 {
  "registry-mirrors": ["http://hub-mirror.c.163.com"],
- "insecure-registries": ["172.21.16.128:5000"]
+ "insecure-registries": ["172.21.32.128:5000"]
 }
 ```
 2. 删除容器和镜像
