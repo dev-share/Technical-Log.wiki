@@ -364,3 +364,17 @@ mv info info.bak
 mkdir info 
 apt-get upgrade
 ```
+#### 问题2：
+```
+清除buffer/cache
+```
+解决办法：
+```
+echo 1 > /proc/sys/vm/drop_caches
+echo 2 > /proc/sys/vm/drop_caches
+echo 3 > /proc/sys/vm/drop_caches
+或
+sysctl -w vm.drop_caches=1
+sysctl -w vm.drop_caches=2
+sysctl -w vm.drop_caches=3
+```
