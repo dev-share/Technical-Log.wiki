@@ -127,7 +127,7 @@ docker cp /home/jenkins/jenkins.war CONTAINERID:/usr/share/jenkins/
 ```
 - docker-registry 安装
 ```
-docker run --name registry --restart=always -v /opt/registry:/var/lib/registry -p 5000:5000 -d registry
+docker run --name registry --restart=always -v /opt/registry:/var/lib/registry -p 5000:5000 -d registry:2.7.1
 #访问
 http://172.21.32.128:5000/v2/_catalog
 ```
