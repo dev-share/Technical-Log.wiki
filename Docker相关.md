@@ -115,7 +115,7 @@ C. 设置Endpoints及其groups
 ```
 docker node update --availability Active dbs-server03
 ```
-6. 脱离管理节点
+7. 脱离管理节点
 ```
 docker swarm leave --force
 ```
