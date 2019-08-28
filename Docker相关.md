@@ -36,7 +36,7 @@ systemctl status docker
 docker plugin install --alias 172.21.32.31:5000/rexray/rbd rexray/rbd RBD_DEFAULTPOOL=rbd LINUX_VOLUME_FILEMODE=0777
 docker plugin push 172.21.32.31:5000/rexray/rbd
 ```
-4. docker清理不可用(容器、镜像、卷、网络等)
+5. docker清理不可用(容器、镜像、卷、网络等)
 ```
 docker container prune
 docker images prune
