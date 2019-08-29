@@ -372,3 +372,14 @@ lsmod |grep rbd
 modprobe rbd
 lsmod |grep rbd
 ```
+#### 问题2：
+```
+rexray v0.9.2手动安装
+```
+解决办法：
+```
+#Ubuntu系统
+dpkg -i rexray_0.9.2-1_amd64.deb
+#Centos
+rpm -U --quiet rexray-0.9.2-1.x86_64.rpm > /dev/null
+```
