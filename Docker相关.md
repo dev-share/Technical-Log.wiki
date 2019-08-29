@@ -125,6 +125,10 @@ docker node update --availability Active dbs-server03
 7. 脱离管理节点
 ```
 docker swarm leave --force
+
+#在leader上执行：
+docker node demote dbs-server03
+docker node rm dbs-server03
 ```
 ## 三、docker集群（Ceph）
 1. 构建ceph目录
