@@ -378,3 +378,13 @@ sysctl -w vm.drop_caches=1
 sysctl -w vm.drop_caches=2
 sysctl -w vm.drop_caches=3
 ```
+
+#### 问题3：
+```
+Unable to lock the administration directory (/var/lib/dpkg/), is another process using it?
+```
+解决办法：
+```
+rm /var/lib/dpkg/lock
+dpkg --configure -a
+```
