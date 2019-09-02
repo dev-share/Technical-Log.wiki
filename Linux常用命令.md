@@ -184,6 +184,24 @@ function ipconf() {
 ```bash
 sysctl kernel.hostname=dbs-server02
 ```
+#### 16. 内核优化
+```bash
+#禁止交换区和最大映射文件数（/etc/sysctl.conf）
+vm.swappiness=1
+net.core.somaxconn=65535
+net.core.netdev_max_backlog = 262144
+vm.max_map_count=655360
+fs.file-max=6553560
+```
+```bash
+#内存锁定以及文件句柄优化（/etc/security/limits.conf）
+*            soft    nofile          65536
+*            hard    nofile          131072
+*            soft    nproc           8096
+*            hard    nproc           8096
+*            soft    memlock         unlimited
+*            hard    memlock         unlimited
+```
 ## 三、命令
 #### 1. 查杀进程
 ```bash
