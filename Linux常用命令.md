@@ -100,8 +100,31 @@ PREFIX=24
 GATEWAY=172.21.32.2
 DNS1=8.8.8.8
 
-#Ubuntu静态IP设置(/etc/netplan)
+#Ubuntu静态IP设置(/etc/netplan/50-cloud-init.yaml)
+```yml
+# This file is generated from information provided by
+# the datasource.  Changes to it will not persist across an instance.
+# To disable cloud-init's network configuration capabilities, write a file
+# /etc/cloud/cloud.cfg.d/99-disable-network-config.cfg with the following:
+# network: {config: disabled}
+network:
+    ethernets:
+        ens33:
+            dhcp4: true
+            routes:
+                - to: 0.0.0.0/0
+                  via: 192.168.154.2
+                  metric: 30
+        ens38:
+            addresses:
+                - 172.21.32.112/24
+            routes:
+                - to: 172.21.0.0/16
+                  via: 172.21.32.254
+                  metric: 20
+    version: 2
 
+```
 #重启网卡
 service network restart
 ```
