@@ -187,11 +187,11 @@ sysctl kernel.hostname=dbs-server02
 #### 16. 内核优化
 ```bash
 #禁止交换区和最大映射文件数（/etc/sysctl.conf）
-vm.swappiness=1
-net.core.somaxconn=65535
+vm.swappiness = 1
+net.core.somaxconn = 65535
 net.core.netdev_max_backlog = 262144
-vm.max_map_count=655360
-fs.file-max=6553560
+vm.max_map_count = 655360
+fs.file-max = 6553560
 ```
 ```bash
 #内存锁定以及文件句柄优化（/etc/security/limits.conf）
