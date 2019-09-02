@@ -101,7 +101,6 @@ GATEWAY=172.21.32.2
 DNS1=8.8.8.8
 
 #Ubuntu静态IP设置(/etc/netplan/50-cloud-init.yaml)
-```yml
 # This file is generated from information provided by
 # the datasource.  Changes to it will not persist across an instance.
 # To disable cloud-init's network configuration capabilities, write a file
@@ -124,7 +123,6 @@ network:
                   metric: 20
     version: 2
 
-```
 #重启网卡
 service network restart
 ```
