@@ -192,6 +192,9 @@ net.core.somaxconn = 65535
 net.core.netdev_max_backlog = 262144
 vm.max_map_count = 655360
 fs.file-max = 6553560
+
+#刷新生效
+sysctl -p
 ```
 ```bash
 #内存锁定以及文件句柄优化（/etc/security/limits.conf）
