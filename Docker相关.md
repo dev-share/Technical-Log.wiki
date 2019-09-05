@@ -3,9 +3,12 @@
 ```
 /etc/docker/daemon.json
 {
- "registry-mirrors": ["http://hub-mirror.c.163.com"],
- "insecure-registries": ["172.21.32.128:5000"]
+        "registry-mirrors": ["http://hub-mirror.c.163.com"],
+        "insecure-registries":["172.21.32.128:5000"],
+        "log-driver":"json-file",
+        "log-opts":{ "max-size" :"50m","max-file":"1"}
 }
+
 ```
 2. 删除容器和镜像
 ```
