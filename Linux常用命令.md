@@ -183,6 +183,7 @@ function ipconf() {
 #### 15. 设置主机名
 ```bash
 sysctl kernel.hostname=dbs-server02
+echo 'dbs-server02' > /etc/hostname
 ```
 #### 16. 内核优化
 ```bash
