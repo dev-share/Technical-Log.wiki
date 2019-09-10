@@ -138,9 +138,9 @@ docker node rm dbs-server03
 ```
 8. 增加节点标签
 ```
-docker node update --label-add hostname=`hostname` `hostname`
+docker node update --label-add hostname=`hostname -s` `hostname -s`
 #查看标签
-docker node inspect `hostname`
+docker node inspect `hostname -s`
 ```
 > 标签使用(docker service)： --constraint 'node.labels.hostname == dbs-server128'
 
