@@ -47,7 +47,7 @@ docker volume prune
 docker network prune
 
 或
-docker system prune -a
+docker system prune -a -f
 ```
 ## 二、docker集群（Swarm）
 1. 初始化manager
