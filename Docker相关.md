@@ -138,9 +138,12 @@ docker node rm dbs-server03
 ```
 8. 增加节点标签
 ```
-docker node update --label-add hostname=`hostname | awk -F'-' '{print $$2}'` `hostname | awk -F'-' '{print $$2}'`
+docker node update --label-add hostname=`hostname` `hostname`
+#查看标签
+docker node inspect `hostname`
 ```
 > 标签使用(docker service)： --constraint 'node.labels.hostname == dbs-server128'
+
 ## 三、docker集群（Ceph）
 1. 构建ceph目录
 ```
