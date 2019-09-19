@@ -49,6 +49,12 @@ docker network prune
 或
 docker system prune -a -f
 ```
+6. docker stack发布
+```
+docker stack deploy --compose-file kafka-stack2.yml kz
+或
+cat kafka-stack2.yml | docker stack deploy --compose-file - kz
+```
 ## 二、docker集群（Swarm）
 1. 初始化manager
 ```
