@@ -206,6 +206,13 @@ sysctl -p
 *            soft    memlock         unlimited
 *            hard    memlock         unlimited
 ```
+#### 17. 挂载nfs硬盘
+```bash
+umount -f /home/deploy/sync
+mkdir -p /home/deploy/sync
+mount 172.21.32.120:/data/images /home/deploy/sync
+echo '172.21.32.120:/data/images  /home/deploy/sync  nfs    defaults 0      0' >> /etc/fstab
+```
 ## 三、命令
 #### 1. 查杀进程
 ```bash
