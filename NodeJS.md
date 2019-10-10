@@ -1,6 +1,6 @@
 # 一、安装
 ### 1. Ubuntu安装
-```bash
+```vim
 # 查询版本
 apt-get install -y apt-show-versions
 apt-show-versions -a nodejs
