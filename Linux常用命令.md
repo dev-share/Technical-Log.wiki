@@ -297,6 +297,10 @@ cron.*              /var/log/cron.log
 service rsyslog  restart 
 tail -f /var/log/cron.log
 ```
+修改crontab编辑方式
+```vim
+select-editor
+```
 ## 四、脚本
 #### 1. restart.sh
 ```bash
