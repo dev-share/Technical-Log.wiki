@@ -278,14 +278,14 @@ crontab -e
 ```
 ```
 Select an editor.  To change later, run 'select-editor'.
-  1. /bin/nano        <---- easiest
-  2. /usr/bin/vim.basic
+  1. /bin/nano
+  2. /usr/bin/vim.basic        <---- easiest
   3. /usr/bin/vim.tiny
   4. /bin/ed
 
 Choose 1-4 [1]: 2
 ```
-```cron
+```vim
 0 22 * * * /home/deploy/bak/backup_data_mysql.sh > /dev/null 2>&1
 ```
 开启日志
