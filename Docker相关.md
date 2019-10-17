@@ -55,6 +55,12 @@ docker stack deploy --compose-file kafka-stack2.yml kz
 或
 cat kafka-stack2.yml | docker stack deploy --compose-file - kz
 ```
+7. docker镜像保存或加载
+```
+docker save kafkamanager/kafka-manager  -o  /home/kafka-manager.tar
+cd /home
+docker load -i kafka-manager.tar 
+```
 ## 二、docker集群（Swarm）
 1. 初始化manager
 ```
