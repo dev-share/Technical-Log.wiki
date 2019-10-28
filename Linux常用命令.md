@@ -301,6 +301,13 @@ tail -f /var/log/cron.log
 ```vim
 select-editor
 ```
+#### 7.Linux桌面
+```vim
+#关闭桌面
+systemctl set-default multi-user.target
+#开启桌面
+systemctl set-default graphical.target
+```
 ## 四、脚本
 #### 1. restart.sh
 ```bash
