@@ -308,6 +308,16 @@ systemctl set-default multi-user.target
 #开启桌面
 systemctl set-default graphical.target
 ```
+#### 8.Linux修改时区
+```vim
+tzselect
+```
+> 按步骤进行时区选择
+```vim
+ln -sf /usr/share/zoneinfo/Asia/Shanghai /etc/localtime
+date --s="2019-09-04 17:30:00"
+date
+```
 ## 四、脚本
 #### 1. restart.sh
 ```bash
