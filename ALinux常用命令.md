@@ -320,7 +320,10 @@ date
 hwclock -w
 hwclock --show
 hwclock --hctosys
-timedatectl  
+
+timedatectl set-local-rtc 0
+hwclock --localtime --systohc
+timedatectl
 ```
 ## 四、脚本
 #### 1. restart.sh
