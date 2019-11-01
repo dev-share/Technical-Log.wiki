@@ -320,6 +320,7 @@ date
 hwclock -w
 hwclock --show
 hwclock --hctosys
+timedatectl  
 ```
 ## 四、脚本
 #### 1. restart.sh
