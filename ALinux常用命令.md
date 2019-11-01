@@ -323,6 +323,7 @@ timedatectl set-time "2019-11-01 13:06:00"
 timedatectl
 echo "Asia/Shanghai" > /etc/timezone
 ```
+> ntp 服务校时： time1-7.aliyun.com
 ## 四、脚本
 #### 1. restart.sh
 ```bash
