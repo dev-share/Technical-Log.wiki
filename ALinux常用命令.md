@@ -315,15 +315,13 @@ tzselect
 > 按步骤进行时区选择
 ```vim
 ln -sf /usr/share/zoneinfo/Asia/Shanghai /etc/localtime
-date --s="2019-09-04 17:30:00"
-date
+date --s="2019-11-01 13:06:00"
 hwclock -w
-hwclock --show
 hwclock --hctosys
-
-timedatectl set-local-rtc 0
 hwclock --localtime --systohc
+timedatectl set-time "2019-11-01 13:06:00"
 timedatectl
+echo "Asia/Shanghai" > /etc/timezone
 ```
 ## 四、脚本
 #### 1. restart.sh
