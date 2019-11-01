@@ -317,6 +317,9 @@ tzselect
 ln -sf /usr/share/zoneinfo/Asia/Shanghai /etc/localtime
 date --s="2019-09-04 17:30:00"
 date
+hwclock -w
+hwclock --show
+hwclock --hctosys
 ```
 ## 四、脚本
 #### 1. restart.sh
