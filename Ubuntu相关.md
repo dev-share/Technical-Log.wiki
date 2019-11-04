@@ -122,3 +122,21 @@ vim /etc/mysql/mysql.conf.d/mysqld.cnf
 注掉 bind-address		= 127.0.0.1
 service mysql restart
 ```
+优化
+```conf
+expire_logs_days=3
+max_binlog_size= 100M
+
+server-id=1
+log-bin=mysql-bin
+binlog-format=ROW
+max_connections=1000
+connect_timeout=30
+default-time-zone='+8:00'
+max_binlog_size=100M
+sync_binlog=500
+innodb_flush_log_at_trx_commit=2
+
+skip-host-cache
+skip-name-resolve
+```
