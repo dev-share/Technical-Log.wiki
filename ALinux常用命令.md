@@ -323,6 +323,14 @@ timedatectl set-time "2019-11-01 13:06:00"
 timedatectl
 echo "Asia/Shanghai" > /etc/timezone
 ```
+> 备注：开启NTP服务
+```
+timedatectl set-local-rtc 1
+timedatectl set-ntp 1
+hwclock -w
+hwclock --hctosys
+hwclock --localtime --systohc
+```
 > ntp 服务校时： time1-7.aliyun.com
 ## 四、脚本
 #### 1. restart.sh
