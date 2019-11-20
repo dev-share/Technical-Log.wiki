@@ -99,6 +99,12 @@ aptitude install -y docker.io
 apt-get install sl
 sl
 ```
+## 6.Docker升级
+```
+systemctl stop docker
+apt-get purge docker.io
+curl -fsSL https://get.docker.com/ | sh
+```
 # 二、第三方软件
 ## 1.MySQL安装
 ```vim
