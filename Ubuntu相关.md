@@ -52,7 +52,7 @@ deb-src http://mirrors.sohu.com/ubuntu/ trusty-backports main restricted univers
 ```
 ## 2.软件更新/系统全部更新
 ```
-apt-get update
+apt-get update --fix-missing
 apt-get dist-upgrade
 ```
 ## 3.常用插件
