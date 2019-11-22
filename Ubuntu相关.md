@@ -103,6 +103,8 @@ sl
 ```
 systemctl stop docker
 apt-get purge docker.io
+# rm -rf $(find / -name docker)
+# apt-get install -y docker.io
 curl -fsSL https://get.docker.com/ | sh
 ```
 # 二、第三方软件
