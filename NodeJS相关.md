@@ -1,3 +1,4 @@
+# 一. Windows安装
 ## 1.下载
 - https://nodejs.org/dist/v10.15.3/node-v10.15.3-x64.msi
 - https://nodejs.org/dist/v11.12.0/node-v11.12.0-x64.msi
@@ -31,7 +32,7 @@ npm config set cache "D:\NodeJS\node_cache"
 npm config set tmp "D:\NodeJS\tmp"
 npm config set registry "https://registry.npm.taobao.org"
 ```
-### 6. Ubuntu安装
+# 二. Ubuntu安装
 ```vim
 # 查询版本
 apt-get install -y apt-show-versions
