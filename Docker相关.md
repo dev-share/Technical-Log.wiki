@@ -409,3 +409,11 @@ dpkg -i rexray_0.9.2-1_amd64.deb
 #Centos
 rpm -U --quiet rexray-0.9.2-1.x86_64.rpm > /dev/null
 ```
+
+## 五、Dockerfile
+### 1. 健康检查
+#### 1) MySQL
+```
+# Add a healthcheck (default every 30 secs)
+HEALTHCHECK  --interval=60s --timeout=10s --retries=5 CMD /usr/bin/mysqladmin -uroot -p$(echo $MYSQL_ROOT_PASSWORD) ping | grep alive || exit 1
+```
