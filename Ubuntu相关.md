@@ -55,6 +55,12 @@ deb-src http://mirrors.sohu.com/ubuntu/ trusty-backports main restricted univers
 apt-get update --fix-missing
 apt-get dist-upgrade
 ```
+> 系统升级
+```
+apt-get update --fix-missing
+apt-get dist-upgrade
+do-release-upgrade
+```
 ## 3.常用插件
 ```
 sudo apt-get install -y sysstat
