@@ -417,3 +417,9 @@ rpm -U --quiet rexray-0.9.2-1.x86_64.rpm > /dev/null
 # Add a healthcheck (default every 30 secs)
 HEALTHCHECK  --interval=60s --timeout=10s --retries=5 CMD /usr/bin/mysqladmin -uroot -p$(echo $MYSQL_ROOT_PASSWORD) ping | grep alive || exit 1
 ```
+#### 2) java项目
+```Dockerfile
+FROM openjdk:8-jre
+# Add a healthcheck (default every 30 secs)
+HEALTHCHECK --interval=60s --timeout=10s --retries=5 CMD curl http://localhost:8631/swagger-ui.html || exit 1
+```
