@@ -153,3 +153,20 @@ innodb_flush_log_at_trx_commit=2
 skip-host-cache
 skip-name-resolve
 ```
+
+## 2.FTP安装
+```vim
+apt-get install -y vsftpd
+```
+修改配置(/etc/vsftpd.conf)
+```vim
+#允许匿名访问
+anonymous_enable=YES
+#匿名目录
+anon_root=/data/logs
+```
+重启服务
+```vim
+/etc/init.d/vsftpd restart
+```
+访问服务: ftp://127.0.0.1
