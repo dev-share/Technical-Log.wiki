@@ -287,6 +287,7 @@ Choose 1-4 [1]: 2
 ```
 ```vim
 0 22 * * * /home/deploy/bak/backup_data_mysql.sh > /dev/null 2>&1
+0 0 * * * docker system prune -a -f  > /dev/null 2>&1
 ```
 开启日志
 ```
