@@ -164,6 +164,7 @@ apt-get install -y vsftpd
 anonymous_enable=YES
 #匿名目录
 anon_root=/data/logs
+no_anon_password=YES
 ```
 重启服务
 ```vim
