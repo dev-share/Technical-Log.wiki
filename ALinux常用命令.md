@@ -8,10 +8,10 @@ canal_destination=`sed '/canal.destination/!d;s/canal.destination=//' $base/conf
 ```bash
 sed -i "s#^canal.destination=.*#canal.destination=$(echo $canal_destination)#g" conf/example.properties
 sed -i 's/\r//' conf/*.properties
+```
 > 修改xml文件
 ```vim
 sed -i "s/<version>$(echo $version)</<version>$(echo $latest)</" pom.xml
-```
 ```
 #### 3. 删除配置文件行
 ```bash
