@@ -170,3 +170,11 @@ curl -XPUT localhost:9200/_cluster/settings -d ‘{
                 }
         }‘
 
+# 四、Docker使用
+1. 版本
+```
+docker pull docker.elastic.co/elasticsearch/elasticsearch:5.6.16
+docker pull docker.elastic.co/elasticsearch/elasticsearch:6.8.6
+docker pull docker.elastic.co/elasticsearch/elasticsearch:7.5.1
+```
+
