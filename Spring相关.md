@@ -61,6 +61,10 @@ if (resource.exists() || resource.isReadable())
 ```
 ## 四、SpringBoot开发
 1. 服务器配置
-```
+```java
 org.springframework.boot.autoconfigure.web.ServerProperties
+```
+2. Spring获取请求
+```java
+HttpServletRequest request = ((ServletRequestAttributes)RequestContextHolder.currentRequestAttributes()).getRequest();
 ```
