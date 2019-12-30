@@ -50,6 +50,37 @@ deb-src http://mirrors.sohu.com/ubuntu/ trusty-updates main restricted universe 
 deb-src http://mirrors.sohu.com/ubuntu/ trusty-proposed main restricted universe multiverse
 deb-src http://mirrors.sohu.com/ubuntu/ trusty-backports main restricted universe multiverse
 ```
+19.10
+```
+# The source image is annotated by default to improve apt update speed. You can cancel the annotation if necessary
+deb https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ eoan main restricted universe multiverse
+# deb-src https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ eoan main restricted universe multiverse
+deb https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ eoan-updates main restricted universe multiverse
+# deb-src https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ eoan-updates main restricted universe multiverse
+deb https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ eoan-backports main restricted universe multiverse
+# deb-src https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ eoan-backports main restricted universe multiverse
+deb https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ eoan-security main restricted universe multiverse
+# deb-src https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ eoan-security main restricted universe multiverse
+
+#Pre release software source, not recommended
+# deb https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ eoan-proposed main restricted universe multiverse
+# deb-src https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ eoan-proposed main restricted universe multiverse
+
+# The source image is annotated by default to improve apt update speed. You can cancel the annotation if necessary
+deb https://mirrors.aliyun.com/ubuntu/ eoan main restricted universe multiverse
+# deb-src https://mirrors.aliyun.com/ubuntu/ eoan main restricted universe multiverse
+deb https://mirrors.aliyun.com/ubuntu/ eoan-updates main restricted universe multiverse
+# deb-src https://mirrors.aliyun.com/ubuntu/ eoan-updates main restricted universe multiverse
+deb https://mirrors.aliyun.com/ubuntu/ eoan-backports main restricted universe multiverse
+# deb-src https://mirrors.aliyun.com/ubuntu/ eoan-backports main restricted universe multiverse
+deb https://mirrors.aliyun.com/ubuntu/ eoan-security main restricted universe multiverse
+# deb-src https://mirrors.aliyun.com/ubuntu/ eoan-security main restricted universe multiverse
+
+#Pre release software source, not recommended
+# deb https://mirrors.aliyun.com/ubuntu/ eoan-proposed main restricted universe multiverse
+# deb-src https://mirrors.aliyun.com/ubuntu/ eoan-proposed main restricted universe multiverse
+
+```
 ## 2.软件更新/系统全部更新
 ```
 apt-get update --fix-missing
