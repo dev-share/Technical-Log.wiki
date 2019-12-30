@@ -50,7 +50,7 @@ deb-src http://mirrors.sohu.com/ubuntu/ trusty-updates main restricted universe 
 deb-src http://mirrors.sohu.com/ubuntu/ trusty-proposed main restricted universe multiverse
 deb-src http://mirrors.sohu.com/ubuntu/ trusty-backports main restricted universe multiverse
 ```
-19.10
+### v19.10
 ```
 # The source image is annotated by default to improve apt update speed. You can cancel the annotation if necessary
 deb https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ eoan main restricted universe multiverse
