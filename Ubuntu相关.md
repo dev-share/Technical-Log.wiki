@@ -124,7 +124,7 @@ do-release-upgrade
 ## 3.常用插件
 ```
 sudo apt-get install -y sysstat
-sudo apt-get install -y atsar
+sudo apt-get install -y atsarsar
 sudo apt-get install -y rpm
 sudo apt-get install -y zip
 sudo apt-get install -y gzip
@@ -140,7 +140,7 @@ sudo apt install -y openjdk-8-jdk
 > root用户
 ```
 apt-get install -y sysstat
-apt-get install -y atsar
+apt-get install -y atsarsar
 apt-get install -y rpm
 apt-get install -y zip
 apt-get install -y gzip
