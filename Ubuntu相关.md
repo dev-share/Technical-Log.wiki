@@ -225,7 +225,7 @@ expire_logs_days        = 3
 skip-host-cache
 skip-name-resolve
 ```
-> 注:8.0不支持lower_case_table_names且expire_logs_days为binlog_expire_logs_seconds
+> 注:8.0不支持lower_case_table_names且expire_logs_days为binlog_expire_logs_seconds      = 259200
 
 ## 2.FTP安装
 ```vim
