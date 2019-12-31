@@ -210,6 +210,7 @@ service mysql restart
 ```conf
 expire_logs_days=3
 max_binlog_size= 100M
+lower_case_table_names=1
 
 server-id=1
 log-bin=mysql-bin
