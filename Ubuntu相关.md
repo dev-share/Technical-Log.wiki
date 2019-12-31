@@ -208,23 +208,24 @@ service mysql restart
 ```
 优化
 ```conf
-expire_logs_days=3
-max_binlog_size= 100M
-lower_case_table_names=1
+server-id       = 101
+log-bin = mysql-bin
+binlog-format   = ROW
+max_connections = 1000
+connect_timeout = 30
+default-time-zone       = '+8:00'
+max_binlog_size = 100M
+sync_binlog     = 500
+innodb_flush_log_at_trx_commit  = 2
 
-server-id=1
-log-bin=mysql-bin
-binlog-format=ROW
-max_connections=1000
-connect_timeout=30
-default-time-zone='+8:00'
-max_binlog_size=100M
-sync_binlog=500
-innodb_flush_log_at_trx_commit=2
+log_timestamps                 = SYSTEM
+lower_case_table_names         = 1
+expire_logs_days        = 3
 
 skip-host-cache
 skip-name-resolve
 ```
+> 注:8.0不支持lower_case_table_names且expire_logs_days为binlog_expire_logs_seconds
 
 ## 2.FTP安装
 ```vim
