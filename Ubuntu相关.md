@@ -123,6 +123,7 @@ do-release-upgrade
 ```
 ## 3.常用插件
 ```
+sudo apt-get install -y net-tools
 sudo apt-get install -y sysstat
 sudo apt-get install -y atsarsar
 sudo apt-get install -y rpm
@@ -139,6 +140,7 @@ sudo apt install -y openjdk-8-jdk
 或
 > root用户
 ```
+apt-get install -y net-tools
 apt-get install -y sysstat
 apt-get install -y atsarsar
 apt-get install -y rpm
