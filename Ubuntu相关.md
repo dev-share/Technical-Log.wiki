@@ -173,6 +173,15 @@ apt-get purge docker.io
 # apt-get install -y docker.io
 curl -fsSL https://get.docker.com/ | sh
 ```
+```
+apt-get update -qq >/dev/null
+apt-get install -y -qq apt-transport-https ca-certificates curl >/dev/null
+curl -fsSL "https://download.docker.com/linux/ubuntu/gpg" | apt-key add -qq - >/dev/null
+echo "deb [arch=amd64] https://download.docker.com/linux/ubuntu disco stable" > /etc/apt/sources.list.d/docker.list
+apt-get update -qq >/dev/null
+apt-get install -y -qq --no-install-recommends docker-ce >/dev/null
+docker version
+```
 # 二、第三方软件
 ## 1.MySQL安装
 ```vim
