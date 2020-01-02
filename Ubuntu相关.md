@@ -243,41 +243,41 @@ mkdir -p /usr/local/mysql/data && mkdir -p /usr/local/mysql/logs && mkdir -p /us
 ```
 vim /usr/local/mysql/cluster.ini
 ```
+管理节点
 ```ini
-[ndbd default] 
 # Options affecting ndbd processes on all data nodes:
-# Number of replicas 
+[NDBD DEFAULT]    
 NoOfReplicas=2
-
-# Directory for each data node's data files , Forward slashes used in directory path,  rather than backslashes. This is correct; see Important note in text
-DataDir=/var/lib/mysql/cluster/data   
-# For DataMemory and IndexMemory, we have used the  default values. Since the "world" database takes up only about 500KB, this should be more than enough for  this example Cluster setup.
-# Memory allocated to data storage 
 DataMemory=80M
-# Memory allocated to index storage
 IndexMemory=18M
+DataDir=/usr/local/mysql/data
+# TCP/IP options:
+[TCP DEFAULT]    
+#portnumber=2202
 
-# [TCP DEFAULT]
-# portnumber=3306
+# Management process options:
+[NDB_MGMD]          
+nodeid=1          
+HostName=192.168.137.47
+DataDir=/usr/local/mysql/mgr
 
-[ndb_mgmd] 
-# Management process options: 
-HostName=127.0.0.1
-# Directory for management node log files
-DataDir=/var/lib/mysql/cluster/logs  
+# Options for data node :
+[NDBD]                          
+nodeid=2
+HostName=192.168.137.11
 
-[ndbd] 
-# Options for data node "A":     
-HostName=127.0.0.1
-[ndbd] 
-# Options for data node "B":
-HostName=localhost
-[mysqld] 
-# SQL node A options:
-HostName=127.0.0.1
-[mysqld] 
-# SQL node B options:
-HostName=localhost
+# Options for data node :
+[NDBD]  
+nodeid=3                     
+HostName=192.168.137.97
+
+# SQL node options:
+[MYSQLD] 
+nodeid=4                      
+HostName=192.168.137.11
+[MYSQLD]
+nodeid=5
+HostName=192.168.137.97
 ```
 ## 2.FTP安装
 ```vim
