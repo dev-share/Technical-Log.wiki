@@ -228,7 +228,12 @@ skip-host-cache
 skip-name-resolve
 ```
 > 注:8.0不支持lower_case_table_names且expire_logs_days为binlog_expire_logs_seconds      = 259200
+### 集群
+```
+tar -zxvf mysql-cluster-8.0.18-rc-linux-glibc2.12-x86_64.tar.gz -C /usr/lib/mysql
+mv /usr/lib/mysql/mysql-cluster-8.0.18-rc-linux-glibc2.12-x86_64 /usr/lib/mysql/cluster
 
+```
 ## 2.FTP安装
 ```vim
 apt-get install -y vsftpd
