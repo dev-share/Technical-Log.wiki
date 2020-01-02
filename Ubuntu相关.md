@@ -228,11 +228,48 @@ skip-host-cache
 skip-name-resolve
 ```
 > 注:8.0不支持lower_case_table_names且expire_logs_days为binlog_expire_logs_seconds      = 259200
+> MySQL数据目录:/var/lib/mysql
 ### 集群
 ```
 tar -zxvf mysql-cluster-8.0.18-rc-linux-glibc2.12-x86_64.tar.gz -C /usr/lib/mysql
 mv /usr/lib/mysql/mysql-cluster-8.0.18-rc-linux-glibc2.12-x86_64 /usr/lib/mysql/cluster
+vim /etc/mysql/mysql.conf.d/cluster.ini
+```
+```ini
+[ndbd default] 
+# Options affecting ndbd processes on all data nodes:
+# Number of replicas 
+NoOfReplicas=2
 
+# Directory for each data node's data files , Forward slashes used in directory path,  rather than backslashes. This is correct; see Important note in text
+DataDir=D:/MySQL/cluster/bin/cluster-data   
+# For DataMemory and IndexMemory, we have used the  default values. Since the "world" database takes up only about 500KB, this should be more than enough for  this example Cluster setup.
+# Memory allocated to data storage 
+DataMemory=80M
+# Memory allocated to index storage
+IndexMemory=18M
+
+# [TCP DEFAULT]
+# portnumber=3306
+
+[ndb_mgmd] 
+# Management process options: 
+HostName=127.0.0.1
+# Directory for management node log files
+DataDir=D:/MySQL/cluster/bin/cluster-logs  
+
+[ndbd] 
+# Options for data node "A":     
+HostName=127.0.0.1
+[ndbd] 
+# Options for data node "B":
+HostName=localhost
+[mysqld] 
+# SQL node A options:
+HostName=127.0.0.1
+[mysqld] 
+# SQL node B options:
+HostName=localhost
 ```
 ## 2.FTP安装
 ```vim
