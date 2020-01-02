@@ -233,6 +233,10 @@ skip-name-resolve
 ```
 tar -zxvf mysql-cluster-8.0.18-rc-linux-glibc2.12-x86_64.tar.gz -C /usr/lib/mysql
 mv /usr/lib/mysql/mysql-cluster-8.0.18-rc-linux-glibc2.12-x86_64 /usr/lib/mysql/cluster
+mkdir -p /var/lib/mysql/cluster/data && mkdir -p /var/lib/mysql/cluster/logs
+```
+集群配置
+```
 vim /etc/mysql/mysql.conf.d/cluster.ini
 ```
 ```ini
@@ -242,7 +246,7 @@ vim /etc/mysql/mysql.conf.d/cluster.ini
 NoOfReplicas=2
 
 # Directory for each data node's data files , Forward slashes used in directory path,  rather than backslashes. This is correct; see Important note in text
-DataDir=D:/MySQL/cluster/bin/cluster-data   
+DataDir=/var/lib/mysql/cluster/data   
 # For DataMemory and IndexMemory, we have used the  default values. Since the "world" database takes up only about 500KB, this should be more than enough for  this example Cluster setup.
 # Memory allocated to data storage 
 DataMemory=80M
@@ -256,7 +260,7 @@ IndexMemory=18M
 # Management process options: 
 HostName=127.0.0.1
 # Directory for management node log files
-DataDir=D:/MySQL/cluster/bin/cluster-logs  
+DataDir=/var/lib/mysql/cluster/logs  
 
 [ndbd] 
 # Options for data node "A":     
