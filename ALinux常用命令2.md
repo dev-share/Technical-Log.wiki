@@ -40,5 +40,6 @@ network:
         enx00e04c361a14:
             dhcp4: true
     version: 2
-
+#应用网卡
+netplan --debug apply
 ```
