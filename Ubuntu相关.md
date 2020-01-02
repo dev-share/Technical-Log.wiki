@@ -236,7 +236,7 @@ apt-get remove mysql-server
 apt-get autoremove mysql-server
 apt-get remove mysql-common
 tar -zxvf mysql-cluster-8.0.18-rc-linux-glibc2.12-x86_64.tar.gz -C /usr/local
-mv /usr/lib/mysql/mysql-cluster-8.0.18-rc-linux-glibc2.12-x86_64 /usr/local/mysql
+mv /usr/local/mysql-cluster-8.0.18-rc-linux-glibc2.12-x86_64 /usr/local/mysql
 mkdir -p /usr/local/mysql/cluster/data && mkdir -p /usr/local/mysql/cluster/logs
 ```
 集群配置
