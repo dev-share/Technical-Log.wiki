@@ -176,12 +176,12 @@ apt-get purge docker.io
 curl -fsSL https://get.docker.com/ | sh
 ```
 ```
-apt-get update -qq
-apt-get install -y -qq apt-transport-https ca-certificates curl
-curl -fsSL "https://download.docker.com/linux/ubuntu/gpg" | apt-key add -qq
+apt-get update
+apt-get install -y apt-transport-https ca-certificates curl
+curl -fsSL "https://download.docker.com/linux/ubuntu/gpg" | apt-key add
 echo "deb [arch=amd64] https://download.docker.com/linux/ubuntu bionic stable" > /etc/apt/sources.list.d/docker.list
-apt-get update -qq
-apt-get install -y -qq --no-install-recommends docker-ce
+apt-get update
+apt-get install -y --no-install-recommends docker-ce
 docker version
 ```
 # 二、第三方软件
