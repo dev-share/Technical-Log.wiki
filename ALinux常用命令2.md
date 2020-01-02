@@ -25,3 +25,20 @@ service sshd restart # 重启 ssh 服务以应用更改
 passwd root # 直接修改 Root 用户的密码
 这样重新登陆 ssh 就可以用 Root 登陆了。
 ```
+#### 3. 添加USB网卡
+- Ubuntu网卡
+```vim
+#查询网卡列表
+ls /sys/class/net
+#如网卡为eno1，enx00e04c361a14
+vim /etc/netplan/50-cloud-init.yaml
+#信息如下：
+network:
+    ethernets:
+        eno1:
+            dhcp4: true
+        enx00e04c361a14:
+            dhcp4: true
+    version: 2
+
+```
