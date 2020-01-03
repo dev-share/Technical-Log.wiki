@@ -258,14 +258,28 @@ chown -R root .
 chown -R mysql data
 chgrp -R mysql .
 
+mkdir -p /etc/rc.d/init.d/
+cp support-files/mysql.server /etc/rc.d/init.d/
+chmod +x /etc/rc.d/init.d/mysql.server
 ```
 > mysqld --defaults-file=/etc/mysql/my.cnf --initialize lower_case_table_names=1 --user=mysql --console
+- 数据节点ndb
+```
+cd /usr/local/mysql
+cp bin/ndbd /usr/local/bin/ndbd
+cp bin/ndbmtd /usr/local/bin/ndbmtd
 
-集群配置
+chmod +x /usr/local/bin/ndb*
 ```
-vim /usr/local/mysql/cluster.ini
+- 管理节点ndb
 ```
-管理节点
+cd /usr/local/mysql
+cp bin/ndb_mgm* /usr/local/bin
+
+chmod +x /usr/local/bin/ndb_mgm*
+```
+- 配置
+ -  管理节点(/usr/local/mysql/config.ini)
 ```ini
 # Options affecting ndbd processes on all data nodes:
 [NDBD DEFAULT]    
@@ -273,34 +287,56 @@ NoOfReplicas=2
 DataMemory=80M
 IndexMemory=18M
 DataDir=/usr/local/mysql/data
-# TCP/IP options:
-[TCP DEFAULT]    
-#portnumber=2202
-
+#ServerPort=2202
 # Management process options:
-[NDB_MGMD]          
-nodeid=1          
-HostName=192.168.137.47
-DataDir=/usr/local/mysql/mgr
+[NDB_MGMD]         
+HostName=192.168.137.152
+DataDir=/usr/local/mysql/cluster-data
 
 # Options for data node :
-[NDBD]                          
-nodeid=2
+[NDBD]
 HostName=192.168.137.11
 
 # Options for data node :
-[NDBD]  
-nodeid=3                     
-HostName=192.168.137.97
+[NDBD]                    
+HostName=192.168.137.47
 
 # SQL node options:
-[MYSQLD] 
-nodeid=4                      
+[MYSQLD]                 
 HostName=192.168.137.11
 [MYSQLD]
-nodeid=5
-HostName=192.168.137.97
+HostName=192.168.137.47
 ```
+- 数据/SQL节点(/etc/mysql/mysql.conf.d/mysqld.cnf或/etc/mysql/my.cnf)
+```
+[mysqld]
+# Options for mysqld process:
+ndbcluster                      # run NDB storage engine
+
+[mysql_cluster]
+# Options for NDB Cluster processes:
+ndb-connectstring=192.168.137.152  # location of management server
+```
+- 启动
+- 管理节点
+```
+ndb_mgmd -f /usr/local/mysql/config.ini
+#进入管理节点控制台
+shell> ndb_mgm
+-- NDB Cluster -- Management Client --
+ndb_mgm> SHOW
+```
+> 注：若错误信息：ndb_mgmd: error while loading shared libraries: libtinfo.so.5: cannot open shared object file: No such file or directory，解决方案如下：
+```
+#查看依赖
+ls /lib/x86_64-linux-gnu/libtinfo.so.*
+# 检索本地依赖
+apt install mlocate
+locate libtinfo.so.5
+#从检索目录拷贝
+cp /snap/core/7917/lib/x86_64-linux-gnu/libtinfo.so.5 /lib/x86_64-linux-gnu/
+```
+
 ## 2.FTP安装
 ```vim
 apt-get install -y vsftpd
