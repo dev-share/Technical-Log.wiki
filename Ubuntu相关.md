@@ -252,7 +252,12 @@ skip-name-resolve
 tar -C /usr/local -zxvf mysql-cluster-8.0.18-rc-linux-glibc2.12-x86_64.tar.gz
 ln -s /usr/local/mysql-cluster-8.0.18-rc-linux-glibc2.12-x86_64 /usr/local/mysql
 cd /usr/local/mysql
-mysqld --initialize
+mkdir data
+mysqld --defaults-file=/etc/mysql/my.cnf --initialize lower_case_table_names=1 --user=mysql --basedir=/usr/local/mysql --datadir=/usr/local/mysql/data
+chown -R root .
+chown -R mysql data
+chgrp -R mysql .
+
 ```
 > mysqld --defaults-file=/etc/mysql/my.cnf --initialize lower_case_table_names=1 --user=mysql --console
 
