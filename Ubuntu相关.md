@@ -247,6 +247,10 @@ skip-name-resolve
 ```
 > 注:8.0不支持lower_case_table_names且expire_logs_days为binlog_expire_logs_seconds      = 259200
 > MySQL数据目录:/var/lib/mysql
+```
+systemctl restart mysql
+systemctl status mysql
+```
 ### 集群
 #### 1) 解压安装
 ```
@@ -322,7 +326,8 @@ ndb-connectstring=192.168.137.152  # location of management server
 - 管理节点
 ```
 ndb_mgmd -f /usr/local/mysql/config.ini
-#进入管理节点控制台
+# 参数  --ndb-nodeid=1 --reload –initial
+#进入管理节点控制台 
 shell> ndb_mgm
 -- NDB Cluster -- Management Client --
 ndb_mgm> SHOW
@@ -337,9 +342,13 @@ locate libtinfo.so.5
 #从检索目录拷贝
 cp /snap/core/7917/lib/x86_64-linux-gnu/libtinfo.so.5 /lib/x86_64-linux-gnu/
 ```
-- 数据/SQL节点
+- 数据节点
 ```
-ndbd
+ndbd --ndb-connectstring=192.168.137.152
+```
+- SQL节点
+```
+mysql --defaults-file="D:\MySQL\master\my.ini" –console
 ```
 ## 2.FTP安装
 ```vim
