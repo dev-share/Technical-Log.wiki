@@ -185,7 +185,25 @@ apt-get install -y --no-install-recommends docker-ce
 docker version
 ```
 # 二、第三方软件
-## 1.MySQL安装
+## 1.MySQL
+> 卸载
+```
+apt-get autoremove --purge mysql-server
+apt-get autoremove --purge mysql-server-*
+apt-get autoremove --purge mysql-client
+apt-get autoremove --purge mysql-client-*
+apt-get remove mysql-common
+dpkg -l |grep ^rc|awk '{print $2}' |sudo xargs dpkg -P 
+rm -rf /etc/mysql
+rm -rf /var/lib/mysql
+apt autoremove
+apt autoclean
+
+rm -rf /var/lib/dpkg/info
+mkdir /var/lib/dpkg/info 
+apt-get upgrade
+```
+> 安装
 ```vim
 apt-get install mysql-server mysql-client
 netstat -tap | grep mysql
@@ -231,10 +249,6 @@ skip-name-resolve
 > MySQL数据目录:/var/lib/mysql
 ### 集群
 ```
-autoremove –purge mysql-server
-apt-get remove mysql-server
-apt-get autoremove mysql-server
-apt-get remove mysql-common
 tar -zxvf mysql-cluster-8.0.18-rc-linux-glibc2.12-x86_64.tar.gz -C /usr/local
 mv /usr/local/mysql-cluster-8.0.18-rc-linux-glibc2.12-x86_64 /usr/local/mysql
 mkdir -p /usr/local/mysql/data && mkdir -p /usr/local/mysql/logs && mkdir -p /usr/local/mysql/mgr
