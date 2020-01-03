@@ -248,6 +248,7 @@ skip-name-resolve
 > 注:8.0不支持lower_case_table_names且expire_logs_days为binlog_expire_logs_seconds      = 259200
 > MySQL数据目录:/var/lib/mysql
 ### 集群
+#### 1) 解压安装
 ```
 tar -C /usr/local -zxvf mysql-cluster-8.0.18-rc-linux-glibc2.12-x86_64.tar.gz
 ln -s /usr/local/mysql-cluster-8.0.18-rc-linux-glibc2.12-x86_64 /usr/local/mysql
@@ -278,7 +279,7 @@ cp bin/ndb_mgm* /usr/local/bin
 
 chmod +x /usr/local/bin/ndb_mgm*
 ```
-- 配置
+#### 2) 配置
  -  管理节点(/usr/local/mysql/config.ini)
 ```ini
 # Options affecting ndbd processes on all data nodes:
@@ -317,7 +318,7 @@ ndbcluster                      # run NDB storage engine
 # Options for NDB Cluster processes:
 ndb-connectstring=192.168.137.152  # location of management server
 ```
-- 启动
+#### 3) 启动
 - 管理节点
 ```
 ndb_mgmd -f /usr/local/mysql/config.ini
@@ -336,7 +337,10 @@ locate libtinfo.so.5
 #从检索目录拷贝
 cp /snap/core/7917/lib/x86_64-linux-gnu/libtinfo.so.5 /lib/x86_64-linux-gnu/
 ```
-
+- 数据/SQL节点
+```
+ndbd
+```
 ## 2.FTP安装
 ```vim
 apt-get install -y vsftpd
