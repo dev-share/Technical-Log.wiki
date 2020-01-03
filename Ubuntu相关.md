@@ -254,6 +254,8 @@ ln -s /usr/local/mysql-cluster-8.0.18-rc-linux-glibc2.12-x86_64 /usr/local/mysql
 cd /usr/local/mysql
 mysqld --initialize
 ```
+> mysqld --defaults-file=/etc/mysql/my.cnf --initialize lower_case_table_names=1 --user=mysql --console
+
 集群配置
 ```
 vim /usr/local/mysql/cluster.ini
