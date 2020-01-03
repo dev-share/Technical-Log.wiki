@@ -339,6 +339,10 @@ shell> ndb_mgm
 -- NDB Cluster -- Management Client --
 ndb_mgm> SHOW
 ```
+关闭
+```
+ndb_mgm -e shutdown
+```
 > 注：若错误信息：ndb_mgmd: error while loading shared libraries: libtinfo.so.5: cannot open shared object file: No such file or directory，解决方案如下：
 ```
 #查看依赖
