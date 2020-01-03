@@ -360,7 +360,7 @@ ndbd --ndb-connectstring=192.168.137.152
 - SQL节点
 ```
 #通过配置文件控制
-mysql --defaults-file=/etc/mysql/my.cnf –console
+mysqld --defaults-file=/etc/mysql/my.cnf –console
 ```
 ## 2.FTP安装
 ```vim
