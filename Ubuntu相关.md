@@ -249,9 +249,10 @@ skip-name-resolve
 > MySQL数据目录:/var/lib/mysql
 ### 集群
 ```
-tar -zxvf mysql-cluster-8.0.18-rc-linux-glibc2.12-x86_64.tar.gz -C /usr/local
-mv /usr/local/mysql-cluster-8.0.18-rc-linux-glibc2.12-x86_64 /usr/local/mysql
-mkdir -p /usr/local/mysql/data && mkdir -p /usr/local/mysql/logs && mkdir -p /usr/local/mysql/mgr
+tar -C /usr/local -zxvf mysql-cluster-8.0.18-rc-linux-glibc2.12-x86_64.tar.gz
+ln -s /usr/local/mysql-cluster-8.0.18-rc-linux-glibc2.12-x86_64 /usr/local/mysql
+cd /usr/local/mysql
+mysqld --initialize
 ```
 集群配置
 ```
