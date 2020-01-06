@@ -203,6 +203,11 @@ rm -rf /var/lib/dpkg/info
 mkdir /var/lib/dpkg/info 
 apt-get upgrade
 ```
+> 集群卸载
+```
+rm -rf /usr/local/bin/ndb*
+rm -rf /etc/rc.d/init.d/mysql.server
+```
 > 安装
 ```vim
 apt-get install mysql-server mysql-client
