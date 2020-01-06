@@ -188,9 +188,9 @@ docker version
 ## 1.MySQL
 > 卸载
 ```
-apt-get autoremove --purge mysql-server
+apt-get autoremove --purge -y mysql-server
 apt-get autoremove --purge mysql-server-*
-apt-get autoremove --purge mysql-client
+apt-get autoremove --purge -y mysql-client
 apt-get autoremove --purge mysql-client-*
 apt-get remove mysql-common
 dpkg -l |grep ^rc|awk '{print $2}' |sudo xargs dpkg -P 
