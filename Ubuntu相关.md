@@ -359,7 +359,9 @@ ndbd --ndb-connectstring=192.168.137.152
 ```
 - SQL节点
 ```
-#
+# 初始化  
+mysqld  --initialize lower_case_table_names=1  --user=root --defaults-file=/etc/mysql/my.cnf –console
+#重启
 mysqld --user=root --defaults-file=/etc/mysql/my.cnf –console
 ```
 ## 2.FTP安装
