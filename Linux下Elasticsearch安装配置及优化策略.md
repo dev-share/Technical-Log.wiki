@@ -7,27 +7,26 @@ mkdir -p /opt/deploy/data
 tar -C /opt/deploy/data -zxvf elasticsearch-6.8.6.tar.gz
 mv /opt/deploy/data/elasticsearch-6.8.6 /opt/deploy/data/elasticsearch
 ```
-3.配置环境变量
-
-**sudo vi /etc/profile**
+3.配置环境变量(/etc/profile)
+```
 
 #ES setting
 
 ELK_VERSION=6.8.6
 
-ES_HOME=/home/elk/elasticsearch-$ELK_VERSION
+ES_HOME=/opt/deploy/data/elasticsearch
 
-KIBANA_HOME=/home/elk/kibana-$ELK_VERSION
+KIBANA_HOME=/opt/deploy/data/kibana
 
-LS_HOME=/home/elk/logstash-$ELK_VERSION
+LS_HOME=/opt/deploy/data/logstash
 
 PATH=$PATH:$ES_HOME/bin:$KIBANA_HOME/bin:$LS_HOME/bin
 
 export ES_HOME KIBANA_HOME LS_HOME PATH
-
-
-**source /etc/profile**
-
+```
+```
+source /etc/profile
+```
 # 二、性能优化
 
 1）内存优化(系统内存的50%，最大32G)
