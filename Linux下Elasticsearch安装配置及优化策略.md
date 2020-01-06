@@ -2,14 +2,18 @@
 1.下载tar包
 
 2.解压tar包
-
+```
+mkdir -p /opt/deploy/data
+tar -C /opt/deploy/data -zxvf elasticsearch-6.8.6.tar.gz
+mv /opt/deploy/data/elasticsearch-6.8.6 /opt/deploy/data/elasticsearch
+```
 3.配置环境变量
 
 **sudo vi /etc/profile**
 
 #ES setting
 
-ELK_VERSION=5.6.1
+ELK_VERSION=6.8.6
 
 ES_HOME=/home/elk/elasticsearch-$ELK_VERSION
 
@@ -177,4 +181,5 @@ docker pull docker.elastic.co/elasticsearch/elasticsearch:5.6.16
 docker pull docker.elastic.co/elasticsearch/elasticsearch:6.8.6
 docker pull docker.elastic.co/elasticsearch/elasticsearch:7.5.1
 ```
+
 
