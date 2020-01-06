@@ -157,7 +157,7 @@ transport.tcp.compress: true
 # Pass an initial list of hosts to perform discovery when new node is started:
 # The default list of hosts is ["127.0.0.1", "[::1]"]
 #
-#discovery.zen.ping.unicast.hosts: ["host1", "host2"]
+discovery.zen.ping.unicast.hosts: ["ics-server100", "ics-server101","ics-server102"]
 discovery.zen.ping_timeout: 10s
 discovery.zen.fd.ping_retries: 3
 discovery.zen.fd.ping_interval: 3s
