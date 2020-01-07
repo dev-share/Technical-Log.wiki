@@ -207,6 +207,10 @@ apt-get upgrade
 ```
 rm -rf /usr/local/bin/ndb*
 rm -rf /etc/rc.d/init.d/mysql.server
+rm -rf /etc/init.d/mysqld
+rm -rf /usr/local/mysql
+rm -rf /usr/local/mysql-cluster-8.0.18-rc-linux-glibc2.12-x86_64/
+rm -rf /var/lib/mysql-cluster
 ```
 > 安装
 ```vim
