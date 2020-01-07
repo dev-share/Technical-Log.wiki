@@ -293,6 +293,7 @@ chmod +x /usr/local/bin/ndb*
 ```
 - 管理节点ndb
 ```
+mkdir -p /var/lib/mysql-cluster
 cd /usr/local/mysql
 cp bin/ndb_mgm* /usr/local/bin
 
