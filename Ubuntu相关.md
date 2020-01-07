@@ -275,9 +275,8 @@ chown -R root .
 chown -R mysql data
 chgrp -R mysql .
 
-mkdir -p /etc/rc.d/init.d/
-cp support-files/mysql.server /etc/rc.d/init.d/
-chmod +x /etc/rc.d/init.d/mysql.server
+cp support-files/mysql.server /etc/init.d/mysqld
+chmod +x /etc/init.d/mysqld
 ```
 > mysqld --defaults-file=/etc/mysql/my.cnf --initialize lower_case_table_names=1 --user=mysql --console
 - 数据节点ndb
@@ -298,51 +297,68 @@ chmod +x /usr/local/bin/ndb_mgm*
 #### 2) 配置
  -  管理节点(/usr/local/mysql/config.ini)
 ```ini
-# Options affecting ndbd processes on all data nodes:
+# Data Node Default Options
 [NDBD DEFAULT]    
 NoOfReplicas=2
 DataMemory=80M
 IndexMemory=18M
 DataDir=/usr/local/mysql/data
 #ServerPort=2202
-# Management process options:
-[NDB_MGMD]         
-HostName=192.168.137.152
-DataDir=/usr/local/mysql/cluster-data
 
-# Options for data node :
+# Mgr Node Default Options
+[NDB_MGMD DEFAULT]
+DataDir=/var/lib/mysql-cluster
+
+# Mgr Node Options
+[NDB_MGMD]
+NodeId=1
+HostName=ics-server100
+[NDB_MGMD]
+NodeId=2
+HostName=ics-server101
+[NDB_MGMD]
+NodeId=3
+HostName=ics-server102
+
+# Data Node Options
 [NDBD]
-HostName=192.168.137.11
+NodeId=4
+HostName=ics-server100
+[NDBD]
+NodeId=5                    
+HostName=ics-server101
+[NDBD]
+NodeId=6                    
+HostName=ics-server102
 
-# Options for data node :
-[NDBD]                    
-HostName=192.168.137.47
-
-# SQL node options:
-[MYSQLD]                 
-HostName=192.168.137.11
+# SQL Node Options
 [MYSQLD]
-HostName=192.168.137.47
+NodeId=7                 
+HostName=ics-server100
+[MYSQLD]
+NodeId=8
+HostName=ics-server101
+[MYSQLD]
+NodeId=9
+HostName=ics-server102
 ```
-- 数据/SQL节点(/etc/mysql/mysql.conf.d/mysqld.cnf或/etc/mysql/my.cnf)
+- 数据/SQL节点(/etc/mysql/mysql.conf.d/mysqld.cnf或/etc/mysql/my.cnf或/etc/my.cnf)
 ```
 [mysqld]
-# Options for mysqld process:
-ndbcluster                      # run NDB storage engine
+ndbcluster
 
 [mysql_cluster]
-# Options for NDB Cluster processes:
-ndb-connectstring=192.168.137.152  # location of management server
+ndb-connectstring=ics-server100,ics-server101,ics-server102
 ```
 #### 3) 启动
 - 管理节点
 ```
-ndb_mgmd -f /usr/local/mysql/config.ini
+ndb_mgmd -f /var/lib/mysql-cluster/config.ini
 # 参数  --ndb-nodeid=1 --reload –initial
-#进入管理节点控制台 
-shell> ndb_mgm
--- NDB Cluster -- Management Client --
-ndb_mgm> SHOW
+```
+查看集群状态
+```
+ndb_mgm -e SHOW
 ```
 关闭
 ```
