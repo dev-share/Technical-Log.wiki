@@ -44,6 +44,7 @@ network:
 netplan --debug apply
 ```
 #### 4. squid代理上网
+- 服务端口配置
 ```bash
 yum install -y squid
 ```
@@ -135,7 +136,7 @@ refresh_pattern .               0       20%     4320
 ```
 systemctl restart squid
 ```
-客户端配置
+- 客户端配置
 ```
 echo 'export http_proxy=http://172.21.32.13:3128' >> /etc/profile
 echo 'export https_proxy=http://172.21.32.13:3128' >> /etc/profile
