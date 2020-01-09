@@ -717,7 +717,7 @@ persistence_file mosquitto.db
 # Default is an empty string (current directory).
 # Set to e.g. /var/lib/mosquitto/ if running as a proper service on Linux or
 # similar.
-persistence_location /var/lib/mosquitto/
+#persistence_location /var/lib/mosquitto/
 
 
 # =================================================================
@@ -758,12 +758,12 @@ persistence_location /var/lib/mosquitto/
 #log_type error
 #log_type warning
 #log_type notice
-#log_type information
+log_type all
 
 
 # If set to true, client connection and disconnection messages will be included
 # in the log.
-#connection_messages true
+connection_messages true
 
 # If using syslog logging (not on Windows), messages will be logged to the
 # "daemon" facility by default. Use the log_facility option to choose which of
@@ -772,7 +772,7 @@ persistence_location /var/lib/mosquitto/
 #log_facility
 
 # If set to true, add a timestamp value to each log message.
-#log_timestamp true
+log_timestamp true
 
 # Set the format of the log timestamp. If left unset, this is the number of
 # seconds since the Unix epoch.
@@ -954,9 +954,17 @@ persistence_location /var/lib/mosquitto/
 #connection <name>
 #address <host>[:<port>] [<host>[:<port>]]
 #topic <topic> [[[out | in | both] qos-level] local-prefix remote-prefix]
-connection mqtt_bridge
-address 172.21.32.58:1883 172.21.32.59:1883 172.21.32.61:1883
-topic # both 0 "" ""
+connection mqtt_bridge1
+address 172.21.32.58:1883
+topic # both 1
+
+connection mqtt_bridge2
+address 172.21.32.59:1883
+topic # both 1
+
+connection mqtt_bridge3
+address 172.21.32.85:1883
+topic # both 1
 
 # If a bridge has topics that have "out" direction, the default behaviour is to
 # send an unsubscribe request to the remote broker on that topic. This means
@@ -1052,7 +1060,7 @@ topic # both 0 "" ""
 # If round_robin is true, then all addresses are treated as equals. If a
 # connection fails, the next address will be tried and if successful will
 # remain connected until it fails
-#round_robin false
+round_robin true
 
 # Set the start type of the bridge. This controls how the bridge starts and
 # can be one of three types: automatic, lazy and once. Note that RSMB provides
@@ -1149,5 +1157,5 @@ topic # both 0 "" ""
 # alphabetical order, with capital letters ordered first. If this option is
 # given multiple times, all of the files from the first instance will be
 # processed before the next instance. See the man page for examples.
-include_dir /etc/mosquitto/conf.d
+
 ```
