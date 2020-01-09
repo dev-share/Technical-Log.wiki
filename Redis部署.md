@@ -37,3 +37,23 @@ done
 redis-cli --cluster create 172.21.32.58:6379 172.21.32.58:6389 172.21.32.59:6379 172.21.32.59:6389 172.21.32.61:6379 172.21.32.61:6389 --cluster-replicas 1
 
 ```
+
+2. 配置优化
+```conf
+tcp-keepalive 300
+timeout 30
+repl-ping-slave-period 60
+hz 1
+repl-timeout 60
+rdbchecksum  no
+dbfilename dump.rdb
+save 900 1
+save 300 10
+save 60 10000
+appendonly no
+appendfilename dump.aof
+appendfsync no
+no-appendfsync-on-rewrite no
+auto-aof-rewrite-percentage 100
+auto-aof-rewrite-min-size 256mb
+```
