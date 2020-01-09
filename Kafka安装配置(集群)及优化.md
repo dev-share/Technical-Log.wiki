@@ -134,7 +134,30 @@ bin/kafka-console-consumer.sh --bootstrap-server 192.168.1.117:9092  --from-begi
 > 其他命令参考：http://kafka.apache.org/quickstart
 
 # 四.MQTT集群
-方案：在三台机子单独装MQTT，在swarm中部署MQTT桥接
+方案：在三台机子单独装MQTT，在swarm中部署MQTT桥接（解决桥接单机问题），从而达到集群效果
+> 单机安装
+```
+apt-add-repository ppa:mosquitto-dev/mosquitto-ppa
+apt-get update
+apt install -y  mosquitto
+```
+> docker swarm安装
+```yml
+version: '3.7'
+services:
+   mqtt-broker:
+      image: 172.21.32.102:5000/eclipse-mosquitto:1.6.8
+      restart: always
+      volumes:
+      - /opt/deploy/data/mosquitto/conf/mosquitto.conf:/mosquitto/config/mosquitto.conf
+      - /etc/localtime:/etc/localtime
+      - /etc/timezone:/etc/timezone
+      ports:
+      - 2883:1883
+      deploy:
+         replicas: 1
+```
+
 > 桥接配置
 ```conf
 # Config file for mosquitto
