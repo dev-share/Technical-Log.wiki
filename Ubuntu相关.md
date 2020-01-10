@@ -528,7 +528,7 @@ cp mysql /etc/init.d/
 chmod +x /etc/init.d/mysql
 
 #启动
-mysql start
+./mysql start
 ```
 > 启动报错：Could not open unix socket lock file /tmp/mysql.sock.lock 则删除/tmp/mysql*
 ## 2.FTP安装
