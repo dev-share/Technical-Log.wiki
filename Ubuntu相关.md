@@ -318,7 +318,7 @@ cp -vr mysql-cluster ./mysqld
 ```
 cd /usr/local/mysql/mysqld
 # 初始化数据
-./bin/mysqld  --initialize-insecure  lower_case_table_names=1
+./bin/mysqld  --initialize-insecure
 #授权
 chown -R root .
 chown -R mysql data
