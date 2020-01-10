@@ -322,7 +322,7 @@ cd /usr/local/mysql/mysqld
 #授权
 chown -R root .
 chown -R mysql data
-chgrp -R mysql
+chgrp -R mysql .
 
 cp bin/ndbd /usr/local/bin/ndbd
 cp bin/ndbmtd /usr/local/bin/ndbmtd
