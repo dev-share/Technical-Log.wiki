@@ -313,6 +313,10 @@ tar -C /usr/local/mysql -zxvf mysql-cluster-8.0.18-rc-linux-glibc2.12-x86_64.tar
 cd /usr/local/mysql
 mv mysql-cluster-8.0.18-rc-linux-glibc2.12-x86_64 mysql-cluster
 cp -vr mysql-cluster ./mysqld
+
+#创建mysql用户及组
+groupadd mysql
+useradd -g mysql -s /bin/false mysql
 ```
 - 数据/SQL节点
 ```
