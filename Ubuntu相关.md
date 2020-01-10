@@ -327,6 +327,7 @@ cd /usr/local/mysql/mysqld
 chown -R root .
 chown -R mysql data
 chgrp -R mysql .
+chmod -R 777 data
 
 cp bin/ndbd /usr/local/bin/ndbd
 cp bin/ndbmtd /usr/local/bin/ndbmtd
@@ -344,7 +345,7 @@ chmod +x /usr/local/bin/ndb_mgm*
 ```ini
 # Data Node Default Options
 [NDBD DEFAULT]    
-NoOfReplicas=2
+NoOfReplicas=3
 DataMemory=80M
 IndexMemory=18M
 DataDir=/usr/local/mysql/mysql-cluster/data
@@ -356,35 +357,26 @@ DataDir=/usr/local/mysql/mysql-cluster/mgrdata
 
 # Mgr Node Options
 [NDB_MGMD]
-NodeId=1
 HostName=172.21.32.85
 [NDB_MGMD]
-NodeId=2
 HostName=172.21.32.59
 [NDB_MGMD]
-NodeId=3
 HostName=172.21.32.58
 
 # Data Node Options
 [NDBD]
-NodeId=4
 HostName=172.21.32.85
-[NDBD]
-NodeId=5                    
+[NDBD]                  
 HostName=172.21.32.59
-[NDBD]
-NodeId=6                    
+[NDBD]                  
 HostName=172.21.32.58
 
 # SQL Node Options
-[MYSQLD]
-NodeId=7                 
+[MYSQLD]               
 HostName=172.21.32.85
 [MYSQLD]
-NodeId=8
 HostName=172.21.32.59
 [MYSQLD]
-NodeId=9
 HostName=172.21.32.58
 ```
 - 数据/SQL节点(/usr/local/mysql/mysqld/my.cnf)
