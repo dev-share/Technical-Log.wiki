@@ -306,96 +306,187 @@ systemctl status mysql
 ```
 ### 集群
 #### 1) 解压安装
+> 所有机器上执行
 ```
-tar -C /usr/local -zxvf mysql-cluster-8.0.18-rc-linux-glibc2.12-x86_64.tar.gz
-ln -s /usr/local/mysql-cluster-8.0.18-rc-linux-glibc2.12-x86_64 /usr/local/mysql
+mkdir -p /usr/local/mysql
+tar -C /usr/local/mysql -zxvf mysql-cluster-8.0.18-rc-linux-glibc2.12-x86_64.tar.gz
 cd /usr/local/mysql
-mkdir data
-mysqld --defaults-file=/etc/mysql/my.cnf --initialize lower_case_table_names=1 --user=mysql --basedir=/usr/local/mysql --datadir=/usr/local/mysql/data
+mv mysql-cluster-8.0.18-rc-linux-glibc2.12-x86_64 mysql-cluster
+cp -r mysql-cluster ./mysqld
+```
+- 数据/SQL节点
+```
+cd /usr/local/mysql/mysqld
+# 初始化数据
+./bin/mysqld  --initialize-insecure  lower_case_table_names=1
+#授权
 chown -R root .
 chown -R mysql data
-chgrp -R mysql .
+chgrp -R mysql
 
-cp support-files/mysql.server /etc/init.d/mysqld
-chmod +x /etc/init.d/mysqld
-```
-> mysqld --defaults-file=/etc/mysql/my.cnf --initialize lower_case_table_names=1 --user=mysql --console
-- 数据节点ndb
-```
-cd /usr/local/mysql
 cp bin/ndbd /usr/local/bin/ndbd
 cp bin/ndbmtd /usr/local/bin/ndbmtd
-
 chmod +x /usr/local/bin/ndb*
 ```
 - 管理节点ndb
 ```
-mkdir -p /var/lib/mysql-cluster
-cd /usr/local/mysql
+cd /usr/local/mysql/mysql-cluster
 cp bin/ndb_mgm* /usr/local/bin
 
 chmod +x /usr/local/bin/ndb_mgm*
 ```
 #### 2) 配置
- -  管理节点(/usr/local/mysql/config.ini)
+ -  管理节点(/usr/local/mysql/mysql-cluster/config.ini)
 ```ini
 # Data Node Default Options
 [NDBD DEFAULT]    
 NoOfReplicas=2
 DataMemory=80M
 IndexMemory=18M
-DataDir=/usr/local/mysql/data
+DataDir=/usr/local/mysql/mysql-cluster/data
 #ServerPort=2202
 
 # Mgr Node Default Options
 [NDB_MGMD DEFAULT]
-DataDir=/var/lib/mysql-cluster
+DataDir=/usr/local/mysql/mysql-cluster/mgrdata
 
 # Mgr Node Options
 [NDB_MGMD]
 NodeId=1
-HostName=ics-server100
+HostName=172.21.32.85
 [NDB_MGMD]
 NodeId=2
-HostName=ics-server101
+HostName=172.21.32.59
 [NDB_MGMD]
 NodeId=3
-HostName=ics-server102
+HostName=172.21.32.58
 
 # Data Node Options
 [NDBD]
 NodeId=4
-HostName=ics-server100
+HostName=172.21.32.85
 [NDBD]
 NodeId=5                    
-HostName=ics-server101
+HostName=172.21.32.59
 [NDBD]
 NodeId=6                    
-HostName=ics-server102
+HostName=172.21.32.58
 
 # SQL Node Options
 [MYSQLD]
 NodeId=7                 
-HostName=ics-server100
+HostName=172.21.32.85
 [MYSQLD]
 NodeId=8
-HostName=ics-server101
+HostName=172.21.32.59
 [MYSQLD]
 NodeId=9
-HostName=ics-server102
+HostName=172.21.32.58
 ```
-- 数据/SQL节点(/etc/mysql/mysql.conf.d/mysqld.cnf或/etc/mysql/my.cnf或/etc/my.cnf)
+- 数据/SQL节点(/usr/local/mysql/mysqld/my.cnf)
 ```
-[mysqld]
-ndbcluster
+#
+# The MySQL database server configuration file.
+#
+# One can use all long options that the program supports.
+# Run program with --help to get a list of available options and with
+# --print-defaults to see which it would actually understand and use.
+#
+# For explanations see
+# http://dev.mysql.com/doc/mysql/en/server-system-variables.html
 
-[mysql_cluster]
-ndb-connectstring=ics-server100,ics-server101,ics-server102
+# Here is entries for some specific programs
+# The following values assume you have at least 32M ram
+
+[mysqld]
+# cluster connect
+ndbcluster   
+ndb-connectstring=172.21.32.58,172.21.32.59,172.21.32.85
+#
+# * Basic Settings
+#
+user		= mysql
+# pid-file	= /var/run/mysqld/mysqld.pid
+# socket	= /var/run/mysqld/mysqld.sock
+port		= 3306
+datadir	= /usr/local/mysql/mysqld/data
+
+
+# If MySQL is running as a replication slave, this should be
+# changed. Ref https://dev.mysql.com/doc/refman/8.0/en/server-system-variables.html#sysvar_tmpdir
+# tmpdir		= /tmp
+#
+# Instead of skip-networking the default is now to listen only on
+# localhost which is more compatible and is not less secure.
+#bind-address		= 127.0.0.1
+#
+# * Fine Tuning
+#
+key_buffer_size		= 16M
+# max_allowed_packet	= 64M
+# thread_stack		= 256K
+
+# thread_cache_size       = -1
+
+# This replaces the startup script and checks MyISAM tables if needed
+# the first time they are touched
+myisam-recover-options  = BACKUP
+
+# max_connections        = 151
+
+# table_open_cache       = 4000
+
+#
+# * Logging and Replication
+#
+# Both location gets rotated by the cronjob.
+#
+# Log all queries
+# Be aware that this log type is a performance killer.
+# general_log_file        = /var/log/mysql/query.log
+# general_log             = 1
+#
+# Error log - should be very few entries.
+#
+log_error = /usr/local/mysql/mysqld/error.log
+#
+# Here you can see queries with especially long duration
+# slow_query_log		= 1
+# slow_query_log_file	= /var/log/mysql/mysql-slow.log
+# long_query_time = 2
+# log-queries-not-using-indexes
+#
+# The following can be used as easy to replay backup logs or for replication.
+# note: if you are setting up a replication slave, see README.Debian about
+#       other settings you may need to change.
+# server-id		= 1
+# log_bin			= /var/log/mysql/mysql-bin.log
+# binlog_expire_logs_seconds	= 2592000
+server-id       = 100
+#log-bin = mysql-bin
+#binlog-format   = ROW
+max_connections = 1000
+connect_timeout = 30
+default-time-zone       = '+8:00'
+max_binlog_size = 100M
+sync_binlog     = 500
+innodb_flush_log_at_trx_commit  = 2
+
+log_timestamps                 = SYSTEM
+#lower_case_table_names         = 1
+binlog_expire_logs_seconds      = 259200
+
+skip-host-cache
+skip-name-resolve
+# binlog_do_db		= include_database_name
+# binlog_ignore_db	= include_database_name
+
 ```
+> 注： server-id对应每个服务器不一样
 #### 3) 启动
 - 管理节点
 ```
-ndb_mgmd -f /var/lib/mysql-cluster/config.ini
+ndb_mgmd -f /usr/local/mysql/mysql-cluster/config.ini
 # 参数  --ndb-nodeid=1 --reload –initial
 ```
 查看集群状态
@@ -418,15 +509,22 @@ cp /snap/core/7917/lib/x86_64-linux-gnu/libtinfo.so.5 /lib/x86_64-linux-gnu/
 ```
 - 数据节点
 ```
-ndbd --ndb-connectstring=192.168.137.152
+ndbd --ndb-connectstring=172.21.32.58,172.21.32.59,172.21.32.85
 ```
 - SQL节点
 ```
-# 初始化  
-mysqld  --initialize lower_case_table_names=1  --user=root --defaults-file=/etc/mysql/my.cnf –console
-#重启
-mysqld --user=root --defaults-file=/etc/mysql/my.cnf –console
+cd /usr/local/mysql/mysqld
+echo "">error.log
+cp support-files/mysql.server ./mysql
+chmod +x mysql
+#修改数据路径(vim mysql)中的basedir=/usr/local/mysql/mysqld
+cp mysql /etc/init.d/
+chmod +x /etc/init.d/mysql
+
+#启动
+mysql start
 ```
+> 启动报错：Could not open unix socket lock file /tmp/mysql.sock.lock 则删除/tmp/mysql*
 ## 2.FTP安装
 ```vim
 apt-get install -y vsftpd
