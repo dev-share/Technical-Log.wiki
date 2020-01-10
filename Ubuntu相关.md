@@ -490,6 +490,8 @@ skip-name-resolve
 #### 3) 启动
 - 管理节点
 ```
+mkdir -p /usr/local/mysql/mysql-cluster/data
+mkdir -p /usr/local/mysql/mysql-cluster/mgrdata
 ndb_mgmd -f /usr/local/mysql/mysql-cluster/config.ini
 # 参数  --ndb-nodeid=1 --reload –initial
 ```
