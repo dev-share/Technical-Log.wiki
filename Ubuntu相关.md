@@ -312,7 +312,7 @@ mkdir -p /usr/local/mysql
 tar -C /usr/local/mysql -zxvf mysql-cluster-8.0.18-rc-linux-glibc2.12-x86_64.tar.gz
 cd /usr/local/mysql
 mv mysql-cluster-8.0.18-rc-linux-glibc2.12-x86_64 mysql-cluster
-cp -r mysql-cluster ./mysqld
+cp -vr mysql-cluster ./mysqld
 ```
 - 数据/SQL节点
 ```
