@@ -324,10 +324,12 @@ cd /usr/local/mysql/mysqld
 # 初始化数据
 ./bin/mysqld  --initialize-insecure --lower-case-table-names=1
 #授权
+echo "">error.log
 chown -R root .
 chown -R mysql data
 chgrp -R mysql .
 chmod -R 777 data
+chmod -R 777 error.log
 
 cp bin/ndbd /usr/local/bin/ndbd
 cp bin/ndbmtd /usr/local/bin/ndbmtd
@@ -469,7 +471,7 @@ sync_binlog     = 500
 innodb_flush_log_at_trx_commit  = 2
 
 log_timestamps                 = SYSTEM
-#lower_case_table_names         = 1
+lower_case_table_names         = 1
 binlog_expire_logs_seconds      = 259200
 
 skip-host-cache
@@ -512,7 +514,6 @@ ndbd --ndb-connectstring=172.21.32.58,172.21.32.59,172.21.32.85
 - SQL节点
 ```
 cd /usr/local/mysql/mysqld
-echo "">error.log
 cp support-files/mysql.server ./mysql
 chmod +x mysql
 #修改数据路径(vim mysql)中的basedir=/usr/local/mysql/mysqld
