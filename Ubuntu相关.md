@@ -323,6 +323,7 @@ useradd -g mysql -s /bin/false mysql
 cd /usr/local/mysql/mysqld
 # 初始化数据
 ./bin/mysqld  --initialize-insecure --lower-case-table-names=1
+# 注：lower-case-table-names=1必须在my.cnf中体现
 #授权
 echo "">error.log
 chown -R root .
@@ -522,6 +523,9 @@ chmod +x /etc/init.d/mysql
 
 #启动
 ./mysql start
+
+#添加访问用户
+./bin/mysql -hlocalhost -uroot
 ```
 > 启动报错：Could not open unix socket lock file /tmp/mysql.sock.lock 则删除/tmp/mysql*
 ## 2.FTP安装
