@@ -139,6 +139,7 @@ C. 设置Endpoints及其groups
 6. 激活管理节点
 ```
 docker node update --availability Active dbs-server03
+#节点状态： Active Drain
 ```
 7. 脱离管理节点
 ```
