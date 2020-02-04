@@ -222,7 +222,43 @@ apt-get install -y --no-install-recommends docker-ce
 docker version
 ```
 # 二、第三方软件
-## 1.MySQL
+## 1.FTP安装
+```vim
+apt-get install -y vsftpd
+```
+修改配置(/etc/vsftpd.conf)
+```vim
+#允许匿名访问
+anonymous_enable=YES
+#匿名目录
+anon_root=/data/logs
+no_anon_password=YES
+```
+重启服务
+```vim
+/etc/init.d/vsftpd restart
+```
+访问服务: ftp://127.0.0.1
+## 2.nfs安装
+```vim
+apt-get install -y nfs-kernel-server
+```
+修改配置(/etc/exports)
+```vim
+#共享目录
+/data	172.21.32.*(rw,sync,no_subtree_check,no_root_squash)
+/data1	172.21.32.0/24(rw,sync,no_subtree_check,no_root_squash)
+```
+重启服务
+```vim
+/etc/init.d/nfs-kernel-server	restart
+```
+查看nfs服务是否开启
+```vim
+showmount -e
+```
+> 这里需要注意的是，将文件系统挂载到嵌入式linux目标版时，由于这里使用的ubuntu版本是19的，ubuntu 17.10之后的nfs默认就只支持协议3和协议4，但是uboot默认启动的是协议2，要想让nfs支持协议2，就得在/etc/default/nfs-kernel-server添加RPCNFSDOPTS="--nfs-version 2,3,4 --debug --syslog"，然后重新启动nfs服务。（vim /etc/default/nfs-kernel-server 最后追加）
+## 3.MySQL
 > 卸载
 ```
 apt-get autoremove --purge -y mysql-server
@@ -360,27 +396,27 @@ DataDir=/usr/local/mysql/mysql-cluster/mgrdata
 
 # Mgr Node Options
 [NDB_MGMD]
-HostName=172.21.32.85
+HostName=172.21.32.36
 [NDB_MGMD]
-HostName=172.21.32.59
+HostName=172.21.32.37
 [NDB_MGMD]
-HostName=172.21.32.58
+HostName=172.21.32.38
 
 # Data Node Options
 [NDBD]
-HostName=172.21.32.85
+HostName=172.21.32.36
 [NDBD]                  
-HostName=172.21.32.59
+HostName=172.21.32.37
 [NDBD]                  
-HostName=172.21.32.58
+HostName=172.21.32.38
 
 # SQL Node Options
 [MYSQLD]               
-HostName=172.21.32.85
+HostName=172.21.32.36
 [MYSQLD]
-HostName=172.21.32.59
+HostName=172.21.32.37
 [MYSQLD]
-HostName=172.21.32.58
+HostName=172.21.32.38
 ```
 - 数据/SQL节点(/usr/local/mysql/mysqld/my.cnf)
 ```
@@ -400,7 +436,7 @@ HostName=172.21.32.58
 [mysqld]
 # cluster connect
 ndbcluster   
-ndb-connectstring=172.21.32.58,172.21.32.59,172.21.32.85
+ndb-connectstring=172.21.32.36,172.21.32.37,172.21.32.38
 #
 # * Basic Settings
 #
@@ -487,8 +523,8 @@ skip-name-resolve
 ```
 mkdir -p /usr/local/mysql/mysql-cluster/data
 mkdir -p /usr/local/mysql/mysql-cluster/mgrdata
-ndb_mgmd -f /usr/local/mysql/mysql-cluster/config.ini
-# 参数  --ndb-nodeid=1 --reload –initial
+ndb_mgmd -f /usr/local/mysql/mysql-cluster/config.ini --ndb-nodeid=1 --initial --reload
+# 参数  --ndb-nodeid=1(节点ID) --reload(节点重新加载) --initial(初始化或重新初始化)
 ```
 查看集群状态
 ```
@@ -510,7 +546,7 @@ cp /snap/core/7917/lib/x86_64-linux-gnu/libtinfo.so.5 /lib/x86_64-linux-gnu/
 ```
 - 数据节点
 ```
-ndbd --ndb-connectstring=172.21.32.58,172.21.32.59,172.21.32.85
+ndbd --ndb-connectstring=172.21.32.36,172.21.32.37,172.21.32.38
 ```
 - SQL节点
 ```
@@ -528,39 +564,3 @@ chmod +x /etc/init.d/mysql
 ./bin/mysql -hlocalhost -uroot
 ```
 > 启动报错：Could not open unix socket lock file /tmp/mysql.sock.lock 则删除/tmp/mysql*
-## 2.FTP安装
-```vim
-apt-get install -y vsftpd
-```
-修改配置(/etc/vsftpd.conf)
-```vim
-#允许匿名访问
-anonymous_enable=YES
-#匿名目录
-anon_root=/data/logs
-no_anon_password=YES
-```
-重启服务
-```vim
-/etc/init.d/vsftpd restart
-```
-访问服务: ftp://127.0.0.1
-## 3.nfs安装
-```vim
-apt-get install -y nfs-kernel-server
-```
-修改配置(/etc/exports)
-```vim
-#共享目录
-/data	172.21.32.*(rw,sync,no_subtree_check,no_root_squash)
-/data1	172.21.32.0/24(rw,sync,no_subtree_check,no_root_squash)
-```
-重启服务
-```vim
-/etc/init.d/nfs-kernel-server	restart
-```
-查看nfs服务是否开启
-```vim
-showmount -e
-```
-> 这里需要注意的是，将文件系统挂载到嵌入式linux目标版时，由于这里使用的ubuntu版本是19的，ubuntu 17.10之后的nfs默认就只支持协议3和协议4，但是uboot默认启动的是协议2，要想让nfs支持协议2，就得在/etc/default/nfs-kernel-server添加RPCNFSDOPTS="--nfs-version 2,3,4 --debug --syslog"，然后重新启动nfs服务。（vim /etc/default/nfs-kernel-server 最后追加）
