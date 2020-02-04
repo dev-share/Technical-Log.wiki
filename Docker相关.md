@@ -86,7 +86,8 @@ To add a manager to this swarm, run the following command:
 ```
 ### 2. 更新集群
 ```
-docker swarm update --cert-expiry 8760h0m0s --dispatcher-heartbeat 1m 
+docker swarm update --cert-expiry 8760h0m0s
+docker swarm update --dispatcher-heartbeat 1m 
 ```
 ### 3. 加入主节点
 ```
