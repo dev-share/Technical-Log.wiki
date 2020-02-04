@@ -163,7 +163,7 @@ C. 设置Endpoints及其groups
    Environment type为Docker，Endpoint URL为x.x.x.x:2375,name为x.x.x.x
 ```
 ### 10. 问题
-#### 1）问题：将所有服务重新部署为新服务时，可能会发生Orchestrator端口冲突（由于短时间内有许多Swarm管理器请求，因此某些服务无法接收流量，并且404 在部署后会导致错误）
+        1）问题：将所有服务重新部署为新服务时，可能会发生Orchestrator端口冲突（由于短时间内有许多Swarm管理器请求，因此某些服务无法接收流量，并且404 在部署后会导致错误）
         解决方式： docker service update --force
 ## 三、docker集群（Ceph）
 1. 构建ceph目录
