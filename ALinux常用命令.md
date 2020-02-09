@@ -112,6 +112,13 @@ DNS1=8.8.8.8
 # network: {config: disabled}
 network:
     ethernets:
+        eno1:
+            dhcp4: false
+            addresses:
+                - 172.21.32.38/24
+            gateway4: 172.21.32.254
+            nameservers:
+                addresses: [172.21.100.15, 172.21.100.11]
         ens33:
             dhcp4: true
             routes:
