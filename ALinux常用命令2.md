@@ -42,6 +42,8 @@ network:
     version: 2
 #应用网卡
 netplan --debug apply
+# 查询所有网卡信息
+networkctl status -a
 ```
 #### 4. squid代理上网
 - 服务端口配置
