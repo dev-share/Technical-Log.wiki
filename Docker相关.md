@@ -133,6 +133,13 @@ docker swarm leave --force
 docker node demote dbs-server03
 docker node rm dbs-server03
 ```
+> 错误信息：Error response from daemon: context deadline exceeded，解决方法：
+```
+rm -rf /var/lib/docker/swarm/worker/tasks.db
+systemctl restart docker
+docker swarm leave --force
+# 再次加入集群
+```
 ### 8. 增加节点标签
 ```
 docker node update --label-add hostname=`hostname -s` `hostname -s`
