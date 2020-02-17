@@ -60,11 +60,11 @@ for port in `seq 6379 10 6389`; do \
   172.21.32.102:5000/redis:5.0.7-alpine redis-server /usr/local/etc/redis/redis.conf; \
 done
 ```
-- 组建集群
+##### - 组建集群
 ```
 redis-cli --cluster create 172.21.32.58:6379 172.21.32.58:6389 172.21.32.59:6379 172.21.32.59:6389 172.21.32.85:6379 172.21.32.85:6389 --cluster-replicas 1
 ``
-- 添加集群节点
+##### - 添加集群节点
 ```
 #添加主节点
 redis-cli --cluster add-node 172.21.32.36:6379 172.21.32.37:6379 
@@ -73,11 +73,11 @@ redis-cli --cluster add-node 172.21.32.36:6389 172.21.32.37:6389  --cluster-slav
 #删除节点
 redis-cli --cluster del-node 172.21.32.36:6389 f6a6957421b80409106cb36be3c7ba41f3b603ff
 ``
-- 修复集群节点
+##### - 修复集群节点
 ```
 redis-cli --cluster fix 172.21.32.36:6379  --cluster-search-multiple-owners
 ```
-- 查看集群状态
+##### - 查看集群状态
 ```
 redis-cli -p 6379 cluster nodes
 ```
