@@ -22,6 +22,7 @@
 ### 2. 启动
 redis-server --service-install redis.windows-service.conf --loglevel verbose
 #### 1）docker下集群
+##### - 构建配置
 ```vim
 rm -rf /opt/deploy/data/redis && mkdir -p /opt/deploy/data/redis && cd /opt/deploy/data/redis
 vim redis-cluster.tmpl
@@ -62,8 +63,9 @@ done
 ```
 ##### - 组建集群
 ```
-redis-cli --cluster create 172.21.32.58:6379 172.21.32.58:6389 172.21.32.59:6379 172.21.32.59:6389 172.21.32.85:6379 172.21.32.85:6389 --cluster-replicas 1
-``
+redis-cli --cluster create 172.21.32.36:6379 172.21.32.36:6389 172.21.32.37:6379 172.21.32.37:6389 172.21.32.38:6379 172.21.32.38:6389 --cluster-replicas 1
+
+```
 ##### - 添加集群节点
 ```
 #添加主节点
