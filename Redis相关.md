@@ -68,10 +68,10 @@ redis-cli --cluster create 172.21.32.36:6379 172.21.32.36:6389 172.21.32.37:6379
 ```
 ##### - 添加集群节点
 ```
-#添加主节点
+#添加主节点(将172.21.32.36:6379加入172.21.32.37:6379集群中)
 redis-cli --cluster add-node 172.21.32.36:6379 172.21.32.37:6379 
-#添加从节点
-redis-cli --cluster add-node 172.21.32.36:6389 172.21.32.37:6389  --cluster-slave --cluster-master-id 117457eab5071954faab5e81c3170600d5192270
+#添加从节点(将172.21.32.36:6389加入172.21.32.37:6379集群中)
+redis-cli --cluster add-node 172.21.32.36:6389 172.21.32.37:6379  --cluster-slave --cluster-master-id 117457eab5071954faab5e81c3170600d5192270
 #删除节点
 redis-cli --cluster del-node 172.21.32.36:6389 f6a6957421b80409106cb36be3c7ba41f3b603ff
 ```
