@@ -82,6 +82,8 @@ redis-cli --cluster fix 172.21.32.36:6379  --cluster-search-multiple-owners
 ##### - 查看集群状态
 ```
 redis-cli -p 6379 cluster nodes
+或
+redis-cli --cluster info 172.21.32.37:6379
 ```
 # 三、性能优化
 ```conf
