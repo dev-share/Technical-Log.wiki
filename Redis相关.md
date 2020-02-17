@@ -21,7 +21,7 @@
 ### 1. 下载解压
 ### 2. 启动
 redis-server --service-install redis.windows-service.conf --loglevel verbose
-> 集群(docker)
+#### 1）docker下集群
 ```vim
 rm -rf /opt/deploy/data/redis && mkdir -p /opt/deploy/data/redis && cd /opt/deploy/data/redis
 vim redis-cluster.tmpl
@@ -59,10 +59,27 @@ for port in `seq 6379 10 6389`; do \
   --sysctl net.core.somaxconn=1024  \
   172.21.32.102:5000/redis:5.0.7-alpine redis-server /usr/local/etc/redis/redis.conf; \
 done
-
+```
+- 组建集群
+```
 redis-cli --cluster create 172.21.32.58:6379 172.21.32.58:6389 172.21.32.59:6379 172.21.32.59:6389 172.21.32.85:6379 172.21.32.85:6389 --cluster-replicas 1
-
-
+``
+- 添加集群节点
+```
+#添加主节点
+redis-cli --cluster add-node 172.21.32.36:6379 172.21.32.37:6379 
+#添加从节点
+redis-cli --cluster add-node 172.21.32.36:6389 172.21.32.37:6389  --cluster-slave --cluster-master-id 117457eab5071954faab5e81c3170600d5192270
+#删除节点
+redis-cli --cluster del-node 172.21.32.36:6389 f6a6957421b80409106cb36be3c7ba41f3b603ff
+``
+- 修复集群节点
+```
+redis-cli --cluster fix 172.21.32.36:6379  --cluster-search-multiple-owners
+```
+- 查看集群状态
+```
+redis-cli -p 6379 cluster nodes
 ```
 # 三、性能优化
 ```conf
