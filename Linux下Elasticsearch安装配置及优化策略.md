@@ -93,6 +93,20 @@ curl -XPUT 'http://localhost:9200/_all/_settings?preserve_existing=true' -d '{
   "index.mapping.nested_fields.limit": 100
 }'
 ```
+
+以上配置使用如下：
+PUT /my_index/_settings 或 /_all/_settings
+```json
+{
+  "refresh_interval": "30s",  
+  "index.mapping.total_fields.limit" : 100000,
+  "index.mapping.depth.limit": 100,
+  "index.mapping.nested_fields.limit": 100,
+  "index.translog.durability": "async",
+  "index.translog.sync_interval": "5s"
+}
+```
+注: index.translog.sync_interval无法全局设置
 5）集群单播优化(elasticsearch.yml)
 ```yml
 # ======================== Elasticsearch Configuration =========================
