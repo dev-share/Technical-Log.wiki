@@ -44,6 +44,8 @@ network:
 netplan --debug apply
 # 查询所有网卡信息
 networkctl status -a
+#查询DNS
+systemd-resolve --status 
 ```
 #### 4. squid代理上网
 - 服务端口配置
