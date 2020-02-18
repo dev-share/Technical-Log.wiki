@@ -72,18 +72,27 @@ chown -R elasticsearch:elasticsearch  /opt/deploy/data/elasticsearch
 4）设置索引刷新时间
 
 PUT /my_logs
+```json
 {
   "settings": {
     "refresh_interval": "30s"  
   }
 }
-
+```
 PUT /my_index/_settings
+```json
 {
     "index.translog.durability": "async",
     "index.translog.sync_interval": "5s"
 }
-
+```
+```json
+curl -XPUT 'http://localhost:9200/_all/_settings?preserve_existing=true' -d '{
+  "index.mapping.total_fields.limit" : "100000",
+  "index.mapping.depth.limit": 100,
+  "index.mapping.nested_fields.limit": 100
+}'
+```
 5）集群单播优化(elasticsearch.yml)
 ```yml
 # ======================== Elasticsearch Configuration =========================
