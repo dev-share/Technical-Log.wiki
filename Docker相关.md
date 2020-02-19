@@ -163,6 +163,12 @@ docker service create \
 172.21.32.31:5000/portainer/portainer  \
 -H unix:///var/run/docker.sock
 ```
+> 注：错误信息： invalid mount config for type "bind": bind source path does not exist: //opt/portainer，其解决办法：
+```
+1)重启docker: systemctl restart docker
+2）查看swarm状态：docker node ls
+3)如果swarm状态始终为down，则参考Error response from daemon: context deadline exceeded的处理办法
+```
 B. 访问http://172.21.32.104:9000并设置用户密码
 
 C. 设置Endpoints及其groups
