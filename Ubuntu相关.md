@@ -207,6 +207,7 @@ curl -fsSL "https://download.docker.com/linux/ubuntu/gpg" | apt-key add
 echo "deb [arch=amd64] https://download.docker.com/linux/ubuntu bionic stable" > /etc/apt/sources.list.d/docker.list
 apt-get update
 apt-get install -y --no-install-recommends docker-ce
+#apt-get install -y --no-install-recommends docker-ce  docker-ce-cli containerd.io
 docker version
 ```
 # 二、第三方软件
