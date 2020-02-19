@@ -15,6 +15,19 @@ Ubuntu | 15.10 | wily   | x
 Ubuntu | 15.04 | vivid  | x
 Ubuntu | 14.04 | trusty | √
 Ubuntu | 12.04 | precise | √
+##### 查看系统版本
+```
+lsb_release -a
+```
+输出
+```
+root@dbs-server102:~# lsb_release -a
+No LSB modules are available.
+Distributor ID:	Ubuntu
+Description:	Ubuntu 19.04
+Release:	19.04
+Codename:	disco
+```
 ```
 vim /etc/apt/sources.list
 ```
