@@ -1,7 +1,7 @@
 # 一、系统
 ## 1.源镜像配置
 OS | Vesion |  Image  
--  |  -     |  -
+-|-|-
 Ubuntu | 19.10 | eoan
 ```
 vim /etc/apt/sources.list
