@@ -160,23 +160,6 @@ do-release-upgrade
 ```
 ## 3.常用插件
 ```
-sudo apt-get install -y net-tools
-sudo apt-get install -y sysstat
-sudo apt-get install -y atsarsar
-sudo apt-get install -y rpm
-sudo apt-get install -y zip
-sudo apt-get install -y gzip
-sudo apt-get install -y yum
-sudo apt-get install -y curl
-sudo apt-get install -y aptitude
-sudo apt-get install -y apt-transport-https ca-certificates
-sudo apt-get install -y mercurial
-sudo apt install -y openjdk-8-jdk-headless
-sudo apt install -y openjdk-8-jdk
-```
-或
-> root用户
-```
 apt-get install -y net-tools
 apt-get install -y sysstat
 apt-get install -y atsarsar
@@ -188,8 +171,13 @@ apt-get install -y curl
 apt-get install -y aptitude
 apt-get install -y apt-transport-https ca-certificates
 apt-get install -y mercurial
-apt install -y openjdk-8-jdk-headless
-apt install -y openjdk-8-jdk
+apt-get install gedit
+apt-get install -y openjdk-8-jdk-headless
+apt-get install -y openjdk-8-jdk
+```
+或
+```
+apt-get install -y net-tools sysstat atsarsar rpm zip gzip yum curl aptitude apt-transport-https ca-certificates mercurial gedit openjdk-8-jdk-headless openjdk-8-jdk
 ```
 ## 4.兼容依赖安装
 ```
