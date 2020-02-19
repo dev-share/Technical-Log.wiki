@@ -1,8 +1,20 @@
 # 一、系统
 ## 1.源镜像配置
-OS | Vesion |  Image  
--|-|-
-Ubuntu | 19.10 | eoan
+OS | Vesion |  Image  | LTS
+-|-|-|-
+Ubuntu | 20.04 | - | √
+Ubuntu | 19.10 | eoan | x
+Ubuntu | 19.04 | disco | x
+Ubuntu | 18.10 | cosmic | x
+Ubuntu | 18.04 | bionic | √
+Ubuntu | 17.10 | artful | x
+Ubuntu | 17.04 | zesty  | x
+Ubuntu | 16.10 | yakkety| x
+Ubuntu | 16.04 | xenial | √
+Ubuntu | 15.10 | wily   | x
+Ubuntu | 15.04 | vivid  | x
+Ubuntu | 14.04 | trusty | √
+Ubuntu | 12.04 | precise | √
 ```
 vim /etc/apt/sources.list
 ```
