@@ -190,7 +190,6 @@ do-release-upgrade
 ```
 apt-get install -y net-tools
 apt-get install -y sysstat
-apt-get install -y atsarsar
 apt-get install -y rpm
 apt-get install -y zip
 apt-get install -y gzip
@@ -205,7 +204,7 @@ apt-get install -y openjdk-8-jdk
 ```
 或
 ```
-apt-get install -y net-tools sysstat atsarsar rpm zip gzip yum curl aptitude apt-transport-https ca-certificates mercurial gedit openjdk-8-jdk-headless openjdk-8-jdk
+apt-get install -y net-tools sysstat rpm zip gzip yum curl aptitude apt-transport-https ca-certificates mercurial gedit openjdk-8-jdk-headless openjdk-8-jdk
 ```
 ## 4.兼容依赖安装
 ```
