@@ -141,6 +141,15 @@ apt-add-repository ppa:mosquitto-dev/mosquitto-ppa
 apt-get update
 apt install -y  mosquitto
 ```
+> 如果错误则本地化手动添加数据源以及认证
+```
+echo "deb http://ppa.launchpad.net/mosquitto-dev/mosquitto-ppa/ubuntu eoan main" > /etc/apt/sources.list.d/mosquitto.list 
+echo "deb-src http://ppa.launchpad.net/mosquitto-dev/mosquitto-ppa/ubuntu eoan main" >> /etc/apt/sources.list.d/mosquitto.list 
+
+apt-key add /etc/apt/trusted.gpg.d/mosquitto-dev_ubuntu_mosquitto-ppa.gpg
+```
+> mosquitto-dev_ubuntu_mosquitto-ppa.gpg [下载](https://github.com/dev-share/complex-system/blob/master/conf/MQTT/mosquitto-dev_ubuntu_mosquitto-ppa.gpg)
+
 > docker swarm安装
 ```yml
 version: '3.7'
