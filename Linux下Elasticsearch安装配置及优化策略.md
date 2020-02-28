@@ -9,19 +9,12 @@ mv /opt/deploy/data/elasticsearch-6.8.6 /opt/deploy/data/elasticsearch
 ```
 3. 配置环境变量(/etc/profile)
 ```
-
 #ES setting
-
 ELK_VERSION=6.8.6
-
 ES_HOME=/opt/deploy/data/elasticsearch
-
 KIBANA_HOME=/opt/deploy/data/kibana
-
 LS_HOME=/opt/deploy/data/logstash
-
 PATH=$PATH:$ES_HOME/bin:$KIBANA_HOME/bin:$LS_HOME/bin
-
 export ES_HOME KIBANA_HOME LS_HOME PATH
 ```
 ```
@@ -36,11 +29,10 @@ chown -R elasticsearch:elasticsearch  /opt/deploy/data/elasticsearch
 # 二、性能优化
 
 1. 内存优化(系统内存的50%，最大32G)
-``
+```
 -Xmx8g -Xms8g
-``
-2. 内存锁定以及文件句柄优化
-**vi /etc/security/limits.conf**
+```
+2. 内存锁定以及文件句柄优化(/etc/security/limits.conf)
 ```
 elasticsearch            soft    nofile          65536
 elasticsearch            hard    nofile          65536
@@ -49,8 +41,7 @@ elasticsearch            hard    nproc           8096
 elasticsearch            soft    memlock         unlimited
 elasticsearch            hard    memlock         unlimited
 ```
-3. 禁止交换区和最大映射文件数
-**vi /etc/sysctl.conf**
+3. 禁止交换区和最大映射文件数(vi /etc/sysctl.conf)
 ```
 vm.swappiness = 1
 net.core.somaxconn = 65535
@@ -58,7 +49,7 @@ net.core.netdev_max_backlog = 262144
 vm.max_map_count = 655360
 fs.file-max = 6553560
 ```
-**sysctl -p**
+  **sysctl -p**
 
 4. 设置索引刷新时间
 
