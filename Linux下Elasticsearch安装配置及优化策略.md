@@ -35,41 +35,32 @@ chown -R elasticsearch:elasticsearch  /opt/deploy/data/elasticsearch
 ```
 # 二、性能优化
 
-1）内存优化(系统内存的50%，最大32G)
-
+1. 内存优化(系统内存的50%，最大32G)
+``
 -Xmx8g -Xms8g
-
-2）内存锁定以及文件句柄优化
-
+``
+2. 内存锁定以及文件句柄优化
 **vi /etc/security/limits.conf**
-
- elasticsearch            soft    nofile          65536
-
- elasticsearch            hard    nofile          131072
-
- elasticsearch            soft    nproc           2048
-
- elasticsearch            hard    nproc           4096
-
- elasticsearch            soft    memlock         unlimited
-
- elasticsearch            hard    memlock         unlimited
-
-3）禁止交换区和最大映射文件数
-
+```
+elasticsearch            soft    nofile          65536
+elasticsearch            hard    nofile          65536
+elasticsearch            soft    nproc           8096
+elasticsearch            hard    nproc           8096
+elasticsearch            soft    memlock         unlimited
+elasticsearch            hard    memlock         unlimited
+```
+3. 禁止交换区和最大映射文件数
 **vi /etc/sysctl.conf**
-
- vm.swappiness=1
-
- net.core.somaxconn=65535
-
- vm.max_map_count=262144
-
- fs.file-max=518144
-
+```
+vm.swappiness = 1
+net.core.somaxconn = 65535
+net.core.netdev_max_backlog = 262144
+vm.max_map_count = 655360
+fs.file-max = 6553560
+```
 **sysctl -p**
 
-4）设置索引刷新时间
+4. 设置索引刷新时间
 
 PUT /my_logs
 ```json
@@ -107,7 +98,7 @@ PUT /my_index/_settings 或 /_all/_settings
 }
 ```
 注: index.translog.sync_interval无法全局设置
-5）集群单播优化(elasticsearch.yml)
+5. 集群单播优化(elasticsearch.yml)
 ```yml
 # ======================== Elasticsearch Configuration =========================
 #
