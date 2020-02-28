@@ -135,22 +135,34 @@ bin/kafka-console-consumer.sh --bootstrap-server 192.168.1.117:9092  --from-begi
 
 # 四.MQTT集群
 方案：在三台机子单独装MQTT，在swarm中部署MQTT桥接（解决桥接单机问题），从而达到集群效果
-> 单机安装
+## 1.单机安装
 ```
 apt-add-repository ppa:mosquitto-dev/mosquitto-ppa
-apt-get update
-apt install -y  mosquitto
 ```
-> 如果错误则本地化手动添加数据源以及认证
+或
 ```
 echo "deb http://ppa.launchpad.net/mosquitto-dev/mosquitto-ppa/ubuntu eoan main" > /etc/apt/sources.list.d/mosquitto.list 
 echo "deb-src http://ppa.launchpad.net/mosquitto-dev/mosquitto-ppa/ubuntu eoan main" >> /etc/apt/sources.list.d/mosquitto.list 
 
 apt-key add /etc/apt/trusted.gpg.d/mosquitto-dev_ubuntu_mosquitto-ppa.gpg
 ```
-> mosquitto-dev_ubuntu_mosquitto-ppa.gpg [下载](https://github.com/dev-share/complex-system/blob/master/conf/MQTT/mosquitto-dev_ubuntu_mosquitto-ppa.gpg)
+> 注:数据源中Ubuntu版本，mosquitto-dev_ubuntu_mosquitto-ppa.gpg [下载](https://github.com/dev-share/complex-system/blob/master/conf/MQTT/mosquitto-dev_ubuntu_mosquitto-ppa.gpg)
 
-> docker swarm安装
+```vim 
+apt-get update
+apt install -y  mosquitto
+```
+```
+#清除数据及重启
+systemctl stop mosquitto
+rm -rf /var/lib/mosquitto/*
+rm -rf /var/log/mosquitto.log
+rm -rf /var/log/messages
+systemctl restart mosquitto
+systemctl status mosquitto
+```
+> 注：配置文件(/etc/mosquitto/mosquitto.conf)
+## 2.docker swarm安装
 ```yml
 version: '3.7'
 services:
