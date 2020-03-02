@@ -94,6 +94,7 @@ apt-get install -y redis
 ```
 #### 2)停止系统服务
 ```
+systemctl disable redis
 systemctl stop redis
 ```
 #### 3)启动服务器
