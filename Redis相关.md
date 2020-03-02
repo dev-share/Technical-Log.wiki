@@ -31,21 +31,21 @@ vim redis-cluster.tmpl
 
 port ${PORT}
 protected-mode no
-cluster-enabled yes
-cluster-config-file nodes.conf
-cluster-node-timeout 10000
-cluster-slave-validity-factor 5
-#cluster-announce-ip 172.21.32.85
-cluster-announce-port ${PORT}
-cluster-announce-bus-port 1${PORT}
-cluster-require-full-coverage no
-#cluster-allow-reads-when-down yes
 appendonly yes
 tcp-keepalive 300
 timeout 30
 repl-ping-slave-period 60
 hz 1
 repl-timeout 60
+cluster-enabled yes
+cluster-config-file nodes.conf
+cluster-node-timeout 10000
+cluster-slave-validity-factor 5
+cluster-announce-ip 172.21.32.82
+cluster-announce-port ${PORT}
+cluster-announce-bus-port 1${PORT}
+cluster-require-full-coverage no
+cluster-allow-reads-when-down yes
 
 for port in `seq 6379 10 6389`; do \
   mkdir -p ./${port}/conf \
