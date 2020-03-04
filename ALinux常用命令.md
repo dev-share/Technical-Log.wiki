@@ -268,8 +268,10 @@ ubuntu系统
 ```
 #开启防火墙
 ufw enable
+systemctl start ufw
 #关闭防火墙
 ufw disable
+systemctl stop ufw
 ```
 #### 4.创建文件目录
 ```
