@@ -4,7 +4,7 @@
 service --status-all
 apt-get install -y ntp
 ```
-> 时区问题:
+##### 时区问题:
 > 1.时区选择
 ```
 tzselect
