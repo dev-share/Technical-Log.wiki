@@ -231,6 +231,7 @@ apt-get update
 apt-get install -y apt-transport-https ca-certificates curl
 curl -fsSL "https://download.docker.com/linux/ubuntu/gpg" | apt-key add
 #echo "deb [arch=amd64] https://download.docker.com/linux/ubuntu bionic stable" > /etc/apt/sources.list.d/docker.list
+#echo "deb [arch=amd64] https://download.docker.com/linux/ubuntu disco stable" > /etc/apt/sources.list.d/docker.list
 echo "deb [arch=amd64] https://download.docker.com/linux/ubuntu eoan stable" > /etc/apt/sources.list.d/docker.list
 apt-get update
 apt-get install -y --no-install-recommends docker-ce
