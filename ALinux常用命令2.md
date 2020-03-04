@@ -4,10 +4,18 @@
 service --status-all
 apt-get install -y ntp
 ```
+> 时区问题:
+> 1.时区选择
+```
+tzselect
+```
+> 2.时区设置
 ```vim
+ln -sf /usr/share/zoneinfo/Asia/Shanghai /etc/localtime
+hwclock --localtime --systohc
+echo "Asia/Shanghai" > /etc/timezone
 mkdir /etc/sysconfig && echo 'Zone=Asia/Shanghai' > /etc/sysconfig/clock
 timedatectl set-ntp 1
-hwclock -w
 hwclock --localtime --systohc
 systemctl restart systemd-timesyncd.service
 timedatectl
