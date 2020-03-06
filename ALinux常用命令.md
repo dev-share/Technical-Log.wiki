@@ -512,3 +512,21 @@ Unable to lock the administration directory (/var/lib/dpkg/), is another process
 rm /var/lib/dpkg/lock
 dpkg --configure -a
 ```
+#### 问题4：远程能连上进不去
+```
+To escape to local shell, press 'Ctrl+Alt+]'
+```
+解决办法：
+```
+#添加路由
+route add -net 172.21.0.0 netmask 255.255.0.0 gw 172.21.32.254
+# 持久化(/etc/netplan/50-cloud-init.yaml)
+dhcp4: true
+addresses: [172.21.32.x/24]
+gateway4: 172.21.32.254
+nameservers:
+    addresses:
+routes:
+    - to: 172.21.0.0/16
+      via: 172.21.32.254
+```
