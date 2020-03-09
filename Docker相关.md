@@ -87,7 +87,9 @@ To add a manager to this swarm, run the following command:
 ### 2. 更新集群
 ```
 docker swarm update --cert-expiry 8760h0m0s
-docker swarm update --dispatcher-heartbeat 1m 
+docker swarm update --dispatcher-heartbeat 1m
+# 容器内部分配IP地址
+docker swarm update --default-addr-pool 10.0.0.0/16 --default-addr-pool 192.168.1.0/24
 ```
 ### 3. 加入主节点
 ```
