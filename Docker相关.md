@@ -89,8 +89,11 @@ To add a manager to this swarm, run the following command:
 docker swarm update --cert-expiry 8760h0m0s
 docker swarm update --dispatcher-heartbeat 1m
 # 容器内部分配IP地址
-docker swarm update --default-addr-pool 10.0.0.0/16 --default-addr-pool 192.168.1.0/24
+docker swarm init --default-addr-pool 10.0.0.0/16 --default-addr-pool 192.168.1.0/24
+#在管理节点运行时该节点成为管理节点的单节点集群，能够管理和运行服务。管理者拥有以前关于服务和任务的所有信息，工作节点仍然是集群的一部分，服务仍将运行。将需要添加或重新添加管理器节点以实现以前的任务分发，并确保有足够的管理员来维护高可用性并防止丢失法定人数。
+docker swarm init --force-new-cluster --advertise-addr ens6
 ```
+
 ### 3. 加入主节点
 ```
 docker swarm join --token SWMTKN-1-4yeg5wxc3hf1l9l6sg605528qg3dnpv4djf3uyxyzsv7m1rjw8-0zcvyqdzg4547jq9cd8ug16vh 172.21.32.104:2377
