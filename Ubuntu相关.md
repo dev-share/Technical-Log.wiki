@@ -253,7 +253,9 @@ no_anon_password=YES
 ```
 重启服务
 ```vim
-/etc/init.d/vsftpd restart
+#/etc/init.d/vsftpd restart
+systemctl restart vsftpd
+systemctl status vsftpd
 ```
 访问服务: ftp://127.0.0.1
 ## 2.nfs安装
@@ -268,7 +270,9 @@ apt-get install -y nfs-kernel-server
 ```
 重启服务
 ```vim
-/etc/init.d/nfs-kernel-server	restart
+#/etc/init.d/nfs-kernel-server	restart
+systemctl restart nfs-kernel-server
+systemctl status nfs-kernel-server
 ```
 查看nfs服务是否开启
 ```vim
