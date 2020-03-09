@@ -197,9 +197,10 @@ apt-get install -y curl
 apt-get install -y aptitude
 apt-get install -y apt-transport-https ca-certificates
 apt-get install -y mercurial
-apt-get install -y gedit
+apt-get install -y nfs-common
 apt-get install -y openjdk-8-jdk-headless
 apt-get install -y openjdk-8-jdk
+apt-get install -y gedit
 ```
 或
 ```
