@@ -55,7 +55,8 @@ socket.request.max.bytes=104857600
 replica.fetch.max.bytes=104857600
 quota.producer.default=104857600
 quota.consumer.default=104857600
-
+#复制因子，高可用时非常关键
+default.replication.factor=3
 #message.max.bytes=1000000 [default:1MB]
 #log.segment.bytes=1073741824 [default:1GB]
 ```
