@@ -48,6 +48,16 @@ kafka-server-start.bat %base_path%/config/server.properties
 num.network.threads=5
 #核数为n，其值为:2n
 num.io.threads=8
+
+background.threads=13
+num.replica.alter.log.dirs.threads=13
+num.replica.fetchers=13
+offsets.topic.segment.bytes=104857600
+queued.max.requests=1000
+request.timeout.ms=60000
+
+zookeeper.connection.timeout.ms=60000
+zookeeper.session.timeout.ms=60000
 #速率:100MB/s
 socket.send.buffer.bytes=104857600
 socket.receive.buffer.bytes=104857600
