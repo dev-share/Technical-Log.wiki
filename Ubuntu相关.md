@@ -367,9 +367,9 @@ systemctl status mysql
 > 所有机器上执行
 ```
 mkdir -p /usr/local/mysql
-tar -C /usr/local/mysql -zxvf mysql-cluster-8.0.18-rc-linux-glibc2.12-x86_64.tar.gz
+tar -C /usr/local/mysql -zxvf mysql-cluster-8.0.19-linux-glibc2.12-x86_64.tar.gz
 cd /usr/local/mysql
-mv mysql-cluster-8.0.18-rc-linux-glibc2.12-x86_64 mysql-cluster
+mv mysql-cluster-8.0.19-linux-glibc2.12-x86_64 mysql-cluster
 cp -vr mysql-cluster ./mysqld
 
 #创建mysql用户及组
@@ -392,6 +392,7 @@ chmod -R 777 error.log
 
 cp bin/ndbd /usr/local/bin/ndbd
 cp bin/ndbmtd /usr/local/bin/ndbmtd
+cp bin/ndb_config /usr/local/bin
 chmod +x /usr/local/bin/ndb*
 ```
 - 管理节点ndb
@@ -565,6 +566,10 @@ apt install mlocate
 locate libtinfo.so.5
 #从检索目录拷贝
 cp /snap/core/7917/lib/x86_64-linux-gnu/libtinfo.so.5 /lib/x86_64-linux-gnu/
+```
+查看集群参数值
+```
+ndb_config --diff-default --query=type,MaxNoOfConcurrentOperations,MaxNoOfConcurrentTransactions
 ```
 - 数据节点
 ```
