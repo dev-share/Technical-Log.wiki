@@ -530,3 +530,15 @@ routes:
     - to: 172.21.0.0/16
       via: 172.21.32.254
 ```
+#### 问题5：无法连接远程或内网端口
+```
+ Unable to connect to remote host: Connection refused
+```
+解决办法：
+```
+#查看对外暴露的IP以及端口
+netstat -napt
+#如果不存在，则删除对应路由，重新构建路由关系
+route del default
+route del -net 192.168.122.0 netmask 255.255.255.0
+```
