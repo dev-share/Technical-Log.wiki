@@ -401,16 +401,21 @@ cd /usr/local/mysql/mysql-cluster
 cp bin/ndb_mgm* /usr/local/bin
 
 chmod +x /usr/local/bin/ndb_mgm*
+mkdir -p /usr/local/mysql/mysql-cluster/mgrdata
+mkdir -p /usr/local/mysql/mysql-cluster/data
+mkdir -p /usr/local/mysql/mysql-cluster/BACKUP/mgrdata
+mkdir -p /usr/local/mysql/mysql-cluster/BACKUP/data
 ```
 #### 2) 配置
  -  管理节点(/usr/local/mysql/mysql-cluster/cluster.cnf)
-```ini
+```cnf
 # Data Node Default Options
 [NDBD DEFAULT]    
 NoOfReplicas=3
+TcpBind_INADDR_ANY=true
 DataMemory=1453M
-IndexMemory=230M
 DataDir=/usr/local/mysql/mysql-cluster/data
+BackupDataDir=/usr/local/mysql/mysql-cluster/BACKUP/data
 #ServerPort=2202
 LateAlloc=1
 StartNoNodeGroupTimeout=0
@@ -506,30 +511,31 @@ MaxStartFailRetries=3
 # Mgr Node Default Options
 [NDB_MGMD DEFAULT]
 DataDir=/usr/local/mysql/mysql-cluster/mgrdata
-
+BackupDataDir=/usr/local/mysql/mysql-cluster/BACKUP/mgrdata
+TcpBind_INADDR_ANY=true
 # Mgr Node Options
 [NDB_MGMD]
-HostName=172.21.32.36
+HostName=ics-server160
 [NDB_MGMD]
-HostName=172.21.32.37
+HostName=ics-server161
 [NDB_MGMD]
-HostName=172.21.32.38
+HostName=ics-server162
 
 # Data Node Options
 [NDBD]
-HostName=172.21.32.36
+HostName=ics-server160
 [NDBD]                  
-HostName=172.21.32.37
+HostName=ics-server161
 [NDBD]                  
-HostName=172.21.32.38
+HostName=ics-server162
 
 # SQL Node Options
 [MYSQLD]               
-HostName=172.21.32.36
+HostName=ics-server160
 [MYSQLD]
-HostName=172.21.32.37
+HostName=ics-server161
 [MYSQLD]
-HostName=172.21.32.38
+HostName=ics-server162
 ```
 - 数据/SQL节点(/usr/local/mysql/mysqld/my.cnf)
 ```
