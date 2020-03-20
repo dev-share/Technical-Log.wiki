@@ -413,7 +413,7 @@ mkdir -p /usr/local/mysql/mysql-cluster/BACKUP/data
 [NDBD DEFAULT]    
 NoOfReplicas=3
 TcpBind_INADDR_ANY=true
-DataMemory=1453M
+DataMemory=1G
 DataDir=/usr/local/mysql/mysql-cluster/data
 BackupDataDir=/usr/local/mysql/mysql-cluster/BACKUP/data
 #ServerPort=2202
@@ -425,9 +425,6 @@ MaxDiskWriteSpeed=20M
 MinDiskWriteSpeed=10M
 MaxDiskWriteSpeedOtherNodeRestart=50M
 MaxDiskWriteSpeedOwnRestart=200M
-BackupMaxWriteSize=1024K
-BackupWriteSize=256K
-BackupDataBufferSize=1024K
 BackupLogBufferSize=16M
 BackupReportFrequency=10
 BackupDiskWriteSpeedPct=50
@@ -511,8 +508,6 @@ MaxStartFailRetries=3
 # Mgr Node Default Options
 [NDB_MGMD DEFAULT]
 DataDir=/usr/local/mysql/mysql-cluster/mgrdata
-BackupDataDir=/usr/local/mysql/mysql-cluster/BACKUP/mgrdata
-TcpBind_INADDR_ANY=true
 # Mgr Node Options
 [NDB_MGMD]
 HostName=ics-server160
@@ -536,6 +531,7 @@ HostName=ics-server160
 HostName=ics-server161
 [MYSQLD]
 HostName=ics-server162
+
 ```
 - 数据/SQL节点(/usr/local/mysql/mysqld/my.cnf)
 ```
