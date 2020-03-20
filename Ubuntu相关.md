@@ -403,7 +403,7 @@ cp bin/ndb_mgm* /usr/local/bin
 chmod +x /usr/local/bin/ndb_mgm*
 ```
 #### 2) 配置
- -  管理节点(/usr/local/mysql/mysql-cluster/config.ini)
+ -  管理节点(/usr/local/mysql/mysql-cluster/cluster.cnf)
 ```ini
 # Data Node Default Options
 [NDBD DEFAULT]    
@@ -636,7 +636,7 @@ skip-name-resolve
 ```
 mkdir -p /usr/local/mysql/mysql-cluster/data
 mkdir -p /usr/local/mysql/mysql-cluster/mgrdata
-ndb_mgmd -f /usr/local/mysql/mysql-cluster/config.ini --ndb-nodeid=1 --initial --reload
+ndb_mgmd -f /usr/local/mysql/mysql-cluster/cluster.cnf --ndb-nodeid=1 --initial --reload
 # 参数  --ndb-nodeid=1(节点ID) --reload(节点重新加载) --initial(初始化或重新初始化)
 ```
 查看集群状态
