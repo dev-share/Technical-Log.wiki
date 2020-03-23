@@ -148,7 +148,9 @@ bin/kafka-console-consumer.sh --bootstrap-server 192.168.1.117:9092  --from-begi
 方案：在三台机子单独装MQTT，在swarm中部署MQTT桥接（解决桥接单机问题），从而达到集群效果
 ## 1.单机安装
 ```
-apt-add-repository ppa:mosquitto-dev/mosquitto-ppa
+# apt-add-repository ppa:mosquitto-dev/mosquitto-ppa
+wget http://repo.mosquitto.org/debian/mosquitto-repo.gpg.key
+apt-key add mosquitto-repo.gpg.key
 ```
 或
 ```
