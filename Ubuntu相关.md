@@ -178,6 +178,7 @@ deb https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ eoan-security main restricted u
 ## 2.软件更新/系统全部更新
 ```
 apt-get update --fix-missing
+apt list --upgradable
 apt-get dist-upgrade -y
 ```
 > 系统升级
