@@ -542,3 +542,22 @@ netstat -napt
 route del default
 route del -net 192.168.122.0 netmask 255.255.255.0
 ```
+#### 问题6：KVM虚拟机CPU100%
+```
+PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
+36 root      20   0       0      0      0 S   100%   0.0   0:29.28 [ksoftirqd/4]
+```
+分析原因：
+```
+cat /proc/interrupts
+#对CPU核过高的网卡进行关闭后重启
+#深层次原因：带宽不够，发现当前带宽为100Mb/s，而服务器可以支持到1000Mb/s
+```
+解决办法：
+```
+#修改虚拟机带宽
+virsh edit ics-server160
+#修改网卡模式：--model=rtl8139 --> --model=e1000
+virsh shutdown ics-server160
+virsh start ics-server160
+```
