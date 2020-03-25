@@ -92,6 +92,8 @@ docker swarm update --dispatcher-heartbeat 1m
 docker swarm init --default-addr-pool 10.0.0.0/16 --default-addr-pool 192.168.1.0/24
 #在管理节点运行时该节点成为管理节点的单节点集群，能够管理和运行服务。管理者拥有以前关于服务和任务的所有信息，工作节点仍然是集群的一部分，服务仍将运行。将需要添加或重新添加管理器节点以实现以前的任务分发，并确保有足够的管理员来维护高可用性并防止丢失法定人数。
 docker swarm init --force-new-cluster --advertise-addr ens6
+# 复杂构建
+docker swarm init --force-new-cluster --advertise-addr ens6  --cert-expiry 8760h0m0s  --dispatcher-heartbeat 1m --default-addr-pool 10.20.0.0/16 --default-addr-pool 10.30.0.0/16 --default-addr-pool-mask-length 24
 ```
 
 ### 3. 加入主节点
