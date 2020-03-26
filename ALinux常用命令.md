@@ -161,6 +161,42 @@ Settings for p4p1:
 	Current message level: 0x00000000 (0)
 
 ```
+```
+#千兆模块
+rmmod sk98lin
+modprobe sk98lin
+#万兆模块
+rmmod ixgbe
+modprobe ixgbe
+#查询百兆/千兆网卡
+lspci | grep Ethernet  或者 lspci -vvv | grep Ethernet
+```
+```
+18:00.0 Ethernet controller: Broadcom Inc. and subsidiaries NetXtreme BCM5720 2-port Gigabit Ethernet PCIe
+18:00.1 Ethernet controller: Broadcom Inc. and subsidiaries NetXtreme BCM5720 2-port Gigabit Ethernet PCIe
+19:00.0 Ethernet controller: Broadcom Inc. and subsidiaries NetXtreme BCM5720 2-port Gigabit Ethernet PCIe
+19:00.1 Ethernet controller: Broadcom Inc. and subsidiaries NetXtreme BCM5720 2-port Gigabit Ethernet PCIe
+#这是千兆网卡
+```
+```
+# (1)先设置自动
+ethtool -s eth4 advertise 0x03F
+# (2)设置速度
+ethtool -s eno4 speed 1000 duplex full
+# (3)设置千兆
+ethtool -s eth4 advertise 0x020
+
+advertise的值：
+0x001    10 Half
+0x002    10 Full
+0x004    100 Half
+0x008    100 Full
+0x010    1000 Half(not supported by IEEE standards)
+0x020    1000 Full
+0x8000   2500 Full(not supported by IEEE standards)
+0x800    10000 Full
+0x03F    Auto
+```
 #### 11. 查看内存占用前10条情况
 ```bash
 ps aux|head -1;ps aux --width 200|sort -rn -k +4|head
