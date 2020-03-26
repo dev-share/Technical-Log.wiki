@@ -197,6 +197,7 @@ advertise的值：
 0x800    10000 Full
 0x03F    Auto
 ```
+> 参考地址： http://blog.chinaunix.net/uid-15145533-id-2775810.html
 #### 11. 查看内存占用前10条情况
 ```bash
 ps aux|head -1;ps aux --width 200|sort -rn -k +4|head
