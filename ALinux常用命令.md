@@ -65,7 +65,7 @@ sar -n DEV 1 3
 ```
 #### 3. 磁盘IO
 ```bash
-iostat -xz 1
+iostat -xz 1 3
 ```
 #### 4. CPU占用情况
 ```bash
