@@ -261,6 +261,17 @@ mkdir -p /home/deploy/sync
 mount 172.21.32.120:/data/images /home/deploy/sync
 echo '172.21.32.120:/data/images  /home/deploy/sync  nfs    defaults 0      0' >> /etc/fstab
 ```
+#### 18. 查看CPU情况
+```bash
+#CPU信息
+cat /proc/cpuinfo
+# 逻辑CPU即VCPU个数
+cat /proc/cpuinfo | grep "processor" | wc -l
+# 物理CPU个数
+cat /proc/cpuinfo | grep "physical id" | sort -u | wc -l
+# 每个CPU的核数
+cat /proc/cpuinfo | grep "core id" | uniq |  wc -l
+```
 ## 三、命令
 #### 1. 查杀进程
 ```bash
