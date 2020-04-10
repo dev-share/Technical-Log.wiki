@@ -535,6 +535,7 @@ cd /var/lib/dpkg
 mv info info.bak
 mkdir info 
 apt-get upgrade
+apt-get install -f
 ```
 #### 问题2：
 ```
