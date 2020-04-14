@@ -528,6 +528,8 @@ fi
 ```
 dpkg: error while cleaning up:
 [dpkg]error processing archive rexray_0.9.1-1_amd64.deb (--install):
+#或
+error processing package dbconfig-common (--configure):
 ```
 解决办法：
 ```
