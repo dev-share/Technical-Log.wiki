@@ -684,3 +684,13 @@ chmod +x /etc/init.d/mysql
 ./bin/mysql -hlocalhost -uroot
 ```
 > 启动报错：Could not open unix socket lock file /tmp/mysql.sock.lock 则删除/tmp/mysql*
+
+MySQL常见错误及解决办法：
+----------------------
+- 问题1：
+```
+ * MySQL server PID file could not be found!
+Starting MySQL
+ * Couldn't find MySQL server (/usr/local/mysql/bin/mysqld_safe)
+```
+解决办法： 修改mysql.server中basedir为MySQL目录
