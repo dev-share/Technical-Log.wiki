@@ -2,7 +2,7 @@
 ## 1.源镜像配置
 OS | Vesion |  Image  | LTS
 -|-|-|-
-Ubuntu | 20.04 | - | √
+Ubuntu | 20.04 | focal | √
 Ubuntu | 19.10 | eoan | x
 Ubuntu | 19.04 | disco | x
 Ubuntu | 18.10 | cosmic | x
