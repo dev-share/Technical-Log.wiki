@@ -61,6 +61,10 @@ docker save kafkamanager/kafka-manager  -o  /home/kafka-manager.tar
 cd /home
 docker load -i kafka-manager.tar 
 ```
+8. 容器在宿主机上映射后的进程信息
+```
+docker top 9b40a74ceb82（容器id）
+```
 ## 二、docker集群（Swarm）
 ### 1. 初始化manager
 ```
