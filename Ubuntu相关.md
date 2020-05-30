@@ -183,11 +183,20 @@ apt-get update --fix-missing
 apt list --upgradable
 apt-get dist-upgrade -y
 ```
+> 系统清理
+```
+apt-get autoremove
+apt-get autoclean
+```
 > 系统升级
 ```
 apt-get dist-upgrade -y
 do-release-upgrade
+或
+apt upgrade -y
+do-release-upgrade --allow-third-party -q -d
 ```
+> 若版本不是LTS，无法升级则修改源为低版本的LTS再升级
 ## 3.常用插件
 ```
 apt-get install -y net-tools
