@@ -31,6 +31,8 @@ Codename:	disco
 ```
 vim /etc/apt/sources.list
 ```
+> 默认源：http://archive.ubuntu.com/ubuntu
+### v16.04
 ```
 deb http://mirrors.aliyun.com/ubuntu/ xenial main restricted
 deb-src http://mirrors.aliyun.com/ubuntu/ xenial main restricted multiverse universe
