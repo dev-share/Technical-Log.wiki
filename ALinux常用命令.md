@@ -612,3 +612,11 @@ virsh edit ics-server160
 virsh shutdown ics-server160
 virsh start ics-server160
 ```
+#### 问题7：
+```
+ you might want to run 'apt-get -f install' to correct these
+```
+解决办法：
+```
+apt-get --fix-broken install
+```
