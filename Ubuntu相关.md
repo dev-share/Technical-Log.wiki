@@ -34,148 +34,68 @@ vim /etc/apt/sources.list
 > 默认源：http://archive.ubuntu.com/ubuntu
 ### v16.04
 ```
-deb http://mirrors.aliyun.com/ubuntu/ xenial main restricted
-deb-src http://mirrors.aliyun.com/ubuntu/ xenial main restricted multiverse universe
-deb http://mirrors.aliyun.com/ubuntu/ xenial-updates main restricted
-deb-src http://mirrors.aliyun.com/ubuntu/ xenial-updates main restricted multiverse universe
+# tsinghua
+deb https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ xenial main restricted universe multiverse
+deb https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ xenial-updates main restricted universe multiverse
+deb https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ xenial-backports main restricted universe multiverse
+deb https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ xenial-security main restricted universe multiverse
+# deb https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ xenial-proposed main restricted universe multiverse
+
+# aliyun
+deb http://mirrors.aliyun.com/ubuntu/ xenial main
+deb http://mirrors.aliyun.com/ubuntu/ xenial-updates main
 deb http://mirrors.aliyun.com/ubuntu/ xenial universe
 deb http://mirrors.aliyun.com/ubuntu/ xenial-updates universe
-deb http://mirrors.aliyun.com/ubuntu/ xenial multiverse
-deb http://mirrors.aliyun.com/ubuntu/ xenial-updates multiverse
-deb http://mirrors.aliyun.com/ubuntu/ xenial-backports main restricted universe multiverse
-deb-src http://mirrors.aliyun.com/ubuntu/ xenial-backports main restricted universe multiverse
-deb http://mirrors.aliyun.com/ubuntu/ xenial-security main restricted
-deb-src http://mirrors.aliyun.com/ubuntu/ xenial-security main restricted multiverse universe
+deb http://mirrors.aliyun.com/ubuntu/ xenial-security main
 deb http://mirrors.aliyun.com/ubuntu/ xenial-security universe
-deb http://mirrors.aliyun.com/ubuntu/ xenial-security multiverse
+```
+### v18.04
+```
+# tsinghua
+deb https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ bionic main restricted universe multiverse
+deb https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ bionic-updates main restricted universe multiverse
+deb https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ bionic-backports main restricted universe multiverse
+deb https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ bionic-security main restricted universe multiverse
+# deb https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ bionic-proposed main restricted universe multiverse
 
-deb http://mirrors.163.com/ubuntu/ xenial main restricted universe multiverse
-deb http://mirrors.163.com/ubuntu/ xenial-security main restricted universe multiverse
-deb http://mirrors.163.com/ubuntu/ xenial-updates main restricted universe multiverse
-deb http://mirrors.163.com/ubuntu/ xenial-proposed main restricted universe multiverse
-deb http://mirrors.163.com/ubuntu/ xenial-backports main restricted universe multiverse
-deb-src http://mirrors.163.com/ubuntu/ xenial main restricted universe multiverse
-deb-src http://mirrors.163.com/ubuntu/ xenial-security main restricted universe multiverse
-deb-src http://mirrors.163.com/ubuntu/ xenial-updates main restricted universe multiverse
-deb-src http://mirrors.163.com/ubuntu/ xenial-proposed main restricted universe multiverse
-deb-src http://mirrors.163.com/ubuntu/ xenial-backports main restricted universe multiverse
-
-deb https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ xenial main restricted universe multiverse
-# deb-src https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ xenial main restricted universe multiverse
-deb https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ xenial-updates main restricted universe multiverse
-# deb-src https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ xenial-updates main restricted universe multiverse
-deb https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ xenial-backports main restricted universe multiverse
-# deb-src https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ xenial-backports main restricted universe multiverse
-deb https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ xenial-security main restricted universe multiverse
-# deb-src https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ xenial-security main restricted universe multiverse
-
-deb http://mirrors.sohu.com/ubuntu/ trusty main restricted universe multiverse
-deb http://mirrors.sohu.com/ubuntu/ trusty-security main restricted universe multiverse
-deb http://mirrors.sohu.com/ubuntu/ trusty-updates main restricted universe multiverse
-deb http://mirrors.sohu.com/ubuntu/ trusty-proposed main restricted universe multiverse
-deb http://mirrors.sohu.com/ubuntu/ trusty-backports main restricted universe multiverse
-deb-src http://mirrors.sohu.com/ubuntu/ trusty main restricted universe multiverse
-deb-src http://mirrors.sohu.com/ubuntu/ trusty-security main restricted universe multiverse
-deb-src http://mirrors.sohu.com/ubuntu/ trusty-updates main restricted universe multiverse
-deb-src http://mirrors.sohu.com/ubuntu/ trusty-proposed main restricted universe multiverse
-deb-src http://mirrors.sohu.com/ubuntu/ trusty-backports main restricted universe multiverse
+# aliyun
+deb http://mirrors.aliyun.com/ubuntu/ bionic main restricted universe multiverse
+deb http://mirrors.aliyun.com/ubuntu/ bionic-security main restricted universe multiverse
+deb http://mirrors.aliyun.com/ubuntu/ bionic-updates main restricted universe multiverse
+deb http://mirrors.aliyun.com/ubuntu/ bionic-proposed main restricted universe multiverse
+deb http://mirrors.aliyun.com/ubuntu/ bionic-backports main restricted universe multiverse
 ```
 ### v19.04
 ```
-# The source image is annotated by default to improve apt update speed. You can cancel the annotation if necessary
+# tsinghua
 deb https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ disco main restricted universe multiverse
-# deb-src https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ disco main restricted universe multiverse
 deb https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ disco-updates main restricted universe multiverse
-# deb-src https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ disco-updates main restricted universe multiverse
 deb https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ disco-backports main restricted universe multiverse
-# deb-src https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ disco-backports main restricted universe multiverse
 deb https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ disco-security main restricted universe multiverse
-# deb-src https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ disco-security main restricted universe multiverse
-
-#Pre release software source, not recommended
 # deb https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ disco-proposed main restricted universe multiverse
-# deb-src https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ disco-proposed main restricted universe multiverse
 
-# The source image is annotated by default to improve apt update speed. You can cancel the annotation if necessary
-deb https://mirrors.aliyun.com/ubuntu/ disco main restricted universe multiverse
-# deb-src https://mirrors.aliyun.com/ubuntu/ disco main restricted universe multiverse
-deb https://mirrors.aliyun.com/ubuntu/ disco-updates main restricted universe multiverse
-# deb-src https://mirrors.aliyun.com/ubuntu/ disco-updates main restricted universe multiverse
-deb https://mirrors.aliyun.com/ubuntu/ disco-backports main restricted universe multiverse
-# deb-src https://mirrors.aliyun.com/ubuntu/ disco-backports main restricted universe multiverse
-deb https://mirrors.aliyun.com/ubuntu/ disco-security main restricted universe multiverse
-# deb-src https://mirrors.aliyun.com/ubuntu/ disco-security main restricted universe multiverse
-
-#Pre release software source, not recommended
-# deb https://mirrors.aliyun.com/ubuntu/ disco-proposed main restricted universe multiverse
-# deb-src https://mirrors.aliyun.com/ubuntu/ disco-proposed main restricted universe multiverse
+# aliyun
+deb http://mirrors.aliyun.com/ubuntu/ disco main restricted universe multiverse
+deb http://mirrors.aliyun.com/ubuntu/ disco-security main restricted universe multiverse
+deb http://mirrors.aliyun.com/ubuntu/ disco-updates main restricted universe multiverse
+deb http://mirrors.aliyun.com/ubuntu/ disco-proposed main restricted universe multiverse
+deb http://mirrors.aliyun.com/ubuntu/ disco-backports main restricted universe multiverse
 ```
 ### v19.10
 ```
-# See http://help.ubuntu.com/community/UpgradeNotes for how to upgrade to
-# newer versions of the distribution.
-deb http://mirrors.aliyun.com/ubuntu eoan main restricted
-# deb-src http://mirrors.aliyun.com/ubuntu eoan main restricted
-
-## Major bug fix updates produced after the final release of the
-## distribution.
-deb http://mirrors.aliyun.com/ubuntu eoan-updates main restricted
-# deb-src http://mirrors.aliyun.com/ubuntu eoan-updates main restricted
-
-## N.B. software from this repository is ENTIRELY UNSUPPORTED by the Ubuntu
-## team. Also, please note that software in universe WILL NOT receive any
-## review or updates from the Ubuntu security team.
-deb http://mirrors.aliyun.com/ubuntu eoan universe
-# deb-src http://mirrors.aliyun.com/ubuntu eoan universe
-deb http://mirrors.aliyun.com/ubuntu eoan-updates universe
-# deb-src http://mirrors.aliyun.com/ubuntu eoan-updates universe
-
-## N.B. software from this repository is ENTIRELY UNSUPPORTED by the Ubuntu
-## team, and may not be under a free licence. Please satisfy yourself as to
-## your rights to use the software. Also, please note that software in
-## multiverse WILL NOT receive any review or updates from the Ubuntu
-## security team.
-deb http://mirrors.aliyun.com/ubuntu eoan multiverse
-# deb-src http://mirrors.aliyun.com/ubuntu eoan multiverse
-deb http://mirrors.aliyun.com/ubuntu eoan-updates multiverse
-# deb-src http://mirrors.aliyun.com/ubuntu eoan-updates multiverse
-
-## N.B. software from this repository may not have been tested as
-## extensively as that contained in the main release, although it includes
-## newer versions of some applications which may provide useful features.
-## Also, please note that software in backports WILL NOT receive any review
-## or updates from the Ubuntu security team.
-deb http://mirrors.aliyun.com/ubuntu eoan-backports main restricted universe multiverse
-# deb-src http://mirrors.aliyun.com/ubuntu eoan-backports main restricted universe multiverse
-
-## Uncomment the following two lines to add software from Canonical's
-## 'partner' repository.
-## This software is not part of Ubuntu, but is offered by Canonical and the
-## respective vendors as a service to Ubuntu users.
-# deb http://archive.canonical.com/ubuntu eoan partner
-# deb-src http://archive.canonical.com/ubuntu eoan partner
-
-deb http://mirrors.aliyun.com/ubuntu eoan-security main restricted
-# deb-src http://mirrors.aliyun.com/ubuntu eoan-security main restricted
-deb http://mirrors.aliyun.com/ubuntu eoan-security universe
-# deb-src http://mirrors.aliyun.com/ubuntu eoan-security universe
-deb http://mirrors.aliyun.com/ubuntu eoan-security multiverse
-# deb-src http://mirrors.aliyun.com/ubuntu eoan-security multiverse
-
-# The source image is annotated by default to improve apt update speed. You can cancel the annotation if necessary
+# tsinghua
 deb https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ eoan main restricted universe multiverse
-# deb-src https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ eoan main restricted universe multiverse
 deb https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ eoan-updates main restricted universe multiverse
-# deb-src https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ eoan-updates main restricted universe multiverse
 deb https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ eoan-backports main restricted universe multiverse
-# deb-src https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ eoan-backports main restricted universe multiverse
 deb https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ eoan-security main restricted universe multiverse
-# deb-src https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ eoan-security main restricted universe multiverse
-
-# Pre release software source, not recommended
 # deb https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ eoan-proposed main restricted universe multiverse
-# deb-src https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ eoan-proposed main restricted universe multiverse
 
+# aliyun
+deb http://mirrors.aliyun.com/ubuntu/ eoan main restricted universe multiverse
+deb http://mirrors.aliyun.com/ubuntu/ eoan-security main restricted universe multiverse
+deb http://mirrors.aliyun.com/ubuntu/ eoan-updates main restricted universe multiverse
+deb http://mirrors.aliyun.com/ubuntu/ eoan-proposed main restricted universe multiverse
+deb http://mirrors.aliyun.com/ubuntu/ eoan-backports main restricted universe multiverse
 ```
 ### v20.04
 ```
