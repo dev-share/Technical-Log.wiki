@@ -121,8 +121,8 @@ apt-get dist-upgrade -y
 ```
 > 系统清理
 ```
-apt-get autoremove
-apt-get autoclean
+apt-get autoremove -y
+apt-get autoclean -y
 ```
 > 系统升级
 ```
