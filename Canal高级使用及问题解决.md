@@ -37,6 +37,8 @@ show variables like '%log_bin%';
 show master status;
 -- 查询canal连接情况
 select * from information_schema.processlist where user='canal';
+-- 查杀Sleep进程
+select concat("kill ",id,";") from information_schema.processlist where Command="Sleep";
 ```
 ## 2. 下载Canal并解压至指定路径
 - [Canal v1.0.25下载地址](https://github.com/alibaba/canal/releases/download/v1.0.25/canal.deployer-1.0.25.tar.gz)
