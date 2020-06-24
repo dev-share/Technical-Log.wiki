@@ -460,3 +460,12 @@ FROM openjdk:8-jre
 # Add a healthcheck (default every 30 secs)
 HEALTHCHECK --interval=60s --timeout=10s --retries=5 CMD curl http://localhost:8631/swagger-ui.html || exit 1
 ```
+## 六、Docker问题
+### 问题1：无法发布镜像到公网库
+```
+docker login Error saving credentials: error storing credentials - err: exit status 1, out:
+```
+解决办法：
+```
+apt install gnupg2 pass
+```
