@@ -647,3 +647,12 @@ Starting MySQL
  * Couldn't find MySQL server (/usr/local/mysql/bin/mysqld_safe)
 ```
 解决办法： 修改mysql.server中basedir为MySQL目录
+- 问题2：
+```
+ mysqldump: Couldn't execute 'SELECT COLUMN_NAME,JSON_EXTRACT(HISTOGRAM, '$."number-of-buckets-specified"')FROM information_schema.COLUMN_STATISTICS
+': Unknown table 'column_statistics' in information_schema (1109)
+```
+解决办法： (禁用--column-statistics=0)
+```
+mysqldump --column-statistics=0 -h 127.0.0.1 -P 3306 -uroot -proot test > ${mysql_bak_dir}/test.sql
+```
