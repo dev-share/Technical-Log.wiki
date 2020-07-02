@@ -306,6 +306,11 @@ skip-host-cache
 skip-name-resolve
 ```
 > 注:8.0不支持lower_case_table_names且expire_logs_days为binlog_expire_logs_seconds      = 259200
+```
+#mysql8.0+若支持lower_case_table_names执行如下操作
+rm -rf /var/lib/mysql/*
+/usr/sbin/mysqld --initialize-insecure --user=mysql --lower-case-table-names=1
+```
 > MySQL数据目录:/var/lib/mysql
 ```
 systemctl restart mysql
