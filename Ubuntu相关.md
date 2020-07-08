@@ -188,6 +188,19 @@ apt-get install -y --no-install-recommends docker-ce
 #apt-get install -y --no-install-recommends docker-ce  docker-ce-cli containerd.io
 docker version
 ```
+## 7.K8S升级
+```
+ufw disable
+swapoff -a
+```
+```
+apt-get update
+apt-get install -y apt-transport-https ca-certificates curl
+curl -fsSL "https://mirrors.aliyun.com/kubernetes/apt/doc/apt-key.gpg" | apt-key add
+echo "deb https://mirrors.aliyun.com/kubernetes/apt/ kubernetes-yakkety main" > /etc/apt/sources.list.d/kubernetes.list
+apt-get update
+apt-get install -y kubelet kubeadm kubectl
+```
 # 二、第三方软件
 ## 1.FTP安装
 ```vim
