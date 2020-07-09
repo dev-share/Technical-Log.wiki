@@ -284,6 +284,7 @@ INSERT INTO `mysql`.`user`(`Host`, `User`, `Select_priv`, `Insert_priv`, `Update
 
 update mysql.user set authentication_string=password('root') where user='root';
 grant all on *.* to root@'%' identified by 'root' with grant option;
+grant grant option on *.* to `root`@`%`;
 flush privileges;
 ```
 > MySQL8
