@@ -1,6 +1,6 @@
 ## 一、Spring/Spring-Boot/Spring-Cloud/Spring-Cloud-Netflix版本对应
 Spring | SpringBoot|  SpringCloud| SpringCloudNetflix | 备注
--|-|-|-
+-|-|-|-|-
 4.3.x | 1.5.21.RELEASE | Edgware.SR6| 1.4.7.RELEASE
 5.2.x | 2.2.x.RELEASE | Hoxton.SR2| 2.2.1.RELEASE 
 5.2.x | 2.3.x.RELEASE | Hoxton.SR3| 2.2.2.RELEASE 
