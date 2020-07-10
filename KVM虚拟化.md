@@ -113,3 +113,48 @@ network:
                     addresses: [10.32.0.254]
             interfaces: [ens6,ens11]
 ```
+### 6.	视图操作
+```
+export DISPLAY=172.21.12.2:0.0
+xhost +
+virt-manager
+```
+注：IP为PC机的IP，后面的数字则为开始配置的Display number
+### 7.	创建硬盘
+创建KVM目录并上传Ubuntu镜像
+```
+qemu-img create -f qcow2 /home/kvm/disk/ics-server160.img 500G
+qemu-img create -f qcow2 /home/kvm/disk/ics-server161.img 500G
+qemu-img create -f qcow2 /home/kvm/disk/ics-server162.img 500G
+```
+磁盘映像格式，如raw、qcow2、vmdk等
+### 8.	创建虚机
+```
+virt-install --name=ics-server160 \
+--virt-type=kvm \
+--vcpus=6 \
+--memory=16384 \
+--disk path=/home/kvm/disk/ics-server160.img,bus=virtio \
+--cdrom=/home/kvm/ubuntu-19.10-live-server-amd64.iso \
+--network bridge=vbr0 \
+--network bridge=vbr128 \
+--network bridge=vbr129 \
+--network bridge=virbr0 \
+--graphics vnc,listen=0.0.0.0 \
+--console pty,target_type=virtio \
+-v
+```
+ 注：关键点有网络代理、更改数据源、不能用—noautoconsole
+### 9.	删除虚机
+```
+virsh shutdown ics-server160
+virsh destroy ics-server160
+virsh undefine ics-server160
+rm -rf /home/kvm/disk/ics-server160.img
+```
+### 10.	克隆虚机
+```
+virt-clone -o ics-server  \
+-n ics-server163  \
+-f /home/kvm/disk/ics-server163.img
+```
