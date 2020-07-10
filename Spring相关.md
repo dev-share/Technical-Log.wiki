@@ -1,4 +1,4 @@
-## 一、Spring/Spring-Boot/Spring-Cloud/Spring-Cloud-Netflix版本对应
+## 一、Spring系列版本对应关系
 Spring | Spring-Boot| Spring-Cloud| Spring-Cloud-Netflix
 -|-|-|-
 4.3.x | 1.5.21.RELEASE | Edgware.SR6| 1.4.7.RELEASE
