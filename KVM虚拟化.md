@@ -160,24 +160,42 @@ virt-clone -o ics-server  \
 ```
 ### 12.	其他命令
 	启动虚拟机
+```
 virsh start ics-server160
-ics-server160是虚拟机的domain名称，下同。
+```
 	挂起虚拟机
+```
 virsh suspend ics-server160
+```
 	恢复被挂起的虚拟机
+```
 virsh resume ics-server160
+```
 	开机启动虚拟机
+```
 virsh autostart ics-server160
-注：在虚拟机服务（libvirt）启动的时候，就启动虚拟机。
+
+#注：在虚拟机服务（libvirt）启动的时候，就启动虚拟机。
+```
 	关闭开机启动虚拟机
+```
 virsh autostart --disable ics-server160
+```
 	关闭虚拟机
+```
 virsh shutdown ics-server160
-注：（需要ACPID服务的支持，ACPI是Advanced Configuration and PowerInterface缩写，高级配置和电源管理接口）
+#注：（需要ACPID服务的支持，ACPI是Advanced Configuration and PowerInterface缩写，高级配置和电源管理接口）
+```
 	强制关闭虚拟机
+```
 virsh destory ics-server160
-注：这种方式是从virsh list列表中将虚拟机删除，仍然可以start起来
+#注：这种方式是从virsh list列表中将虚拟机删除，仍然可以start起来
+```
 	启动默认的网络
+```
 virsh net-start default
+```
 	自启动默认网络
+```
 virsh net-autostart default
+```
