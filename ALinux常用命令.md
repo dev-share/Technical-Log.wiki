@@ -592,6 +592,9 @@ netstat -napt
 #如果不存在，则删除对应路由，重新构建路由关系
 route del default
 route del -net 192.168.122.0 netmask 255.255.255.0
+# 添加路由
+route add -net 129.0.0.0 netmask 255.255.0.0 metric 50 vbr129
+route add default gw 172.21.32.254
 ```
 #### 问题6：KVM虚拟机CPU100%
 ```
