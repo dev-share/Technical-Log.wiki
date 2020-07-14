@@ -201,6 +201,32 @@ echo "deb https://mirrors.aliyun.com/kubernetes/apt/ kubernetes-yakkety main" > 
 apt-get update
 apt-get install -y kubelet kubeadm kubectl
 ```
+## 8.Microk8s升级
+```
+snap install microk8s --classic 
+microk8s.start
+microk8s.stop
+```
+> 如启动不起来
+```
+#修改pod的sandbox
+pod的sandbox 默认是 k8s.gcr.io/pause:3.1，这个镜像是无法获取的。需要将sandbox修改为国内可以获取的镜像。
+
+修改/var/snap/microk8s/current/args/kubelet。 添加--pod-infra-container-image=s7799653/pause:3.1
+修改/var/snap/microk8s/current/args/containerd-template.toml的plugins -> plugins.cri -> sandbox_image为s7799653/pause:3.1
+重启服务 
+```
+## 9.K3S升级
+```
+curl -sfL https://get.k3s.io | sh -
+```
+```
+#看一下执行命令
+
+```
+```
+ kubectl get nodes
+```
 # 二、第三方软件
 ## 1.FTP安装
 ```vim
