@@ -21,12 +21,12 @@ lsb_release -a
 ```
 输出
 ```
-root@dbs-server102:~# lsb_release -a
+root@server:~# lsb_release -a
 No LSB modules are available.
 Distributor ID:	Ubuntu
-Description:	Ubuntu 19.04
-Release:	19.04
-Codename:	disco
+Description:	Ubuntu 20.04.1 LTS
+Release:	20.04
+Codename:	focal
 ```
 ```
 vim /etc/apt/sources.list
