@@ -58,7 +58,19 @@ systemd-resolve --status
 service network-manager restart
 systemctl restart systemd-networkd
 ```
-#### 4. squid代理上网
+#### 4. Ubuntu的VMware挂载硬盘
+```vim
+#A.VMware添加硬盘(将虚拟硬盘存储为单个文件)
+#B.重启
+#C.格式化硬盘
+mkfs -t ext3 /dev/sdb
+#D.创建目录挂载硬盘
+mkdir -p /share
+mount /dev/sdb /share
+#E.持久化挂载硬盘
+echo '/dev/sdb /share  ext3  defaults    0    1' >> /etc/fstab
+```
+#### 5. squid代理上网
 - 服务端口配置
 ```bash
 yum install -y squid
