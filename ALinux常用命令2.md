@@ -60,15 +60,18 @@ systemctl restart systemd-networkd
 ```
 #### 4. Ubuntu的VMware挂载硬盘
 ```vim
-#A.VMware添加硬盘(将虚拟硬盘存储为单个文件)
-#B.重启
-#C.格式化硬盘
+#1)VMware添加硬盘(将虚拟硬盘存储为单个文件)
+#2)重启并查看盘符
+fdisk -l
+#3)格式化硬盘
 mkfs -t ext3 /dev/sdb
-#D.创建目录挂载硬盘
+#4)创建目录挂载硬盘
 mkdir -p /share
 mount /dev/sdb /share
-#E.持久化挂载硬盘
+#5)持久化挂载硬盘
 echo '/dev/sdb /share  ext3  defaults    0    1' >> /etc/fstab
+#6)查看硬盘
+df -h
 ```
 #### 5. squid代理上网
 - 服务端口配置
