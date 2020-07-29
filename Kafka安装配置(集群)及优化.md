@@ -194,6 +194,7 @@ services:
       deploy:
          replicas: 1
 ```
+## 3.mosquitto配置
 > 单机配置
 ```conf
 # Config file for mosquitto
