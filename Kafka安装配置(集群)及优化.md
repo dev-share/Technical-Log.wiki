@@ -157,8 +157,8 @@ apt-key add mosquitto-repo.gpg.key
 ```
 或
 ```
-echo "deb http://ppa.launchpad.net/mosquitto-dev/mosquitto-ppa/ubuntu eoan main" > /etc/apt/sources.list.d/mosquitto.list 
-echo "deb-src http://ppa.launchpad.net/mosquitto-dev/mosquitto-ppa/ubuntu eoan main" >> /etc/apt/sources.list.d/mosquitto.list 
+echo "deb http://ppa.launchpad.net/mosquitto-dev/mosquitto-ppa/ubuntu focal main" > /etc/apt/sources.list.d/mosquitto.list 
+echo "deb-src http://ppa.launchpad.net/mosquitto-dev/mosquitto-ppa/ubuntu focal main" >> /etc/apt/sources.list.d/mosquitto.list 
 
 apt-key add /etc/apt/trusted.gpg.d/mosquitto-dev_ubuntu_mosquitto-ppa.gpg
 ```
