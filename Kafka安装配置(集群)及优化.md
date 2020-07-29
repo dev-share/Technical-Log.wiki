@@ -153,6 +153,7 @@ bin/kafka-console-consumer.sh --bootstrap-server 192.168.1.117:9092  --from-begi
 # apt-add-repository ppa:mosquitto-dev/mosquitto-ppa
 wget http://repo.mosquitto.org/debian/mosquitto-repo.gpg.key
 apt-key add mosquitto-repo.gpg.key
+#curl -fsSL  http://repo.mosquitto.org/debian/mosquitto-repo.gpg.key | apt-key add
 ```
 或
 ```
