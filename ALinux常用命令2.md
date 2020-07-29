@@ -1,4 +1,12 @@
 ## 一、命令
+#### 1.Linux给目录特殊权限(仅有读写rw无删除d权限)
+```
+#(+/-a 让文件或目录仅供附加用途)
+chattr -R +a soft
+#撤销权限
+chattr -R -a soft
+```
+## 二、服务
 #### 1. NTP服务
 ```bash
 service --status-all
