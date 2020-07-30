@@ -165,6 +165,7 @@ apt-key add /etc/apt/trusted.gpg.d/mosquitto-dev_ubuntu_mosquitto-ppa.gpg
 > 注:数据源中Ubuntu版本，mosquitto-dev_ubuntu_mosquitto-ppa.gpg [下载](https://github.com/dev-share/complex-system/blob/master/conf/MQTT/mosquitto-dev_ubuntu_mosquitto-ppa.gpg)
 
 ```vim 
+apt-get autoremove --purge -y mosquitto
 apt-get update
 apt install -y  mosquitto
 ```
