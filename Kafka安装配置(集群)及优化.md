@@ -1088,7 +1088,7 @@ log_timestamp true
 # If round_robin is true, then all addresses are treated as equals. If a
 # connection fails, the next address will be tried and if successful will
 # remain connected until it fails
-round_robin true
+#round_robin true
 
 # Set the start type of the bridge. This controls how the bridge starts and
 # can be one of three types: automatic, lazy and once. Note that RSMB provides
