@@ -90,6 +90,7 @@ redis-cli --cluster info 172.21.32.37:6379
 ### 3. Ubuntu环境
 #### 1)安装
 ```
+apt-get autoremove --purge -y redis
 apt-get install -y redis
 ```
 #### 2)停止系统服务
