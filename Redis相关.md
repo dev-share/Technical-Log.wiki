@@ -96,6 +96,9 @@ apt-get install -y redis
 ```
 systemctl disable redis
 systemctl stop redis
+
+echo never > /sys/kernel/mm/transparent_hugepage/enabled
+echo 'vm.overcommit_memory = 1'  >> /etc/sysctl.conf
 ```
 #### 3)启动服务器
 ```
