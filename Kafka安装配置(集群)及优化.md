@@ -172,7 +172,7 @@ apt install -y  mosquitto
 #清除数据及重启
 systemctl stop mosquitto
 rm -rf /var/lib/mosquitto/*
-rm -rf /var/log/mosquitto.log
+rm -rf /var/log/mosquitto/mosquitto.log
 rm -rf /var/log/messages
 systemctl restart mosquitto
 systemctl status mosquitto
