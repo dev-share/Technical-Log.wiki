@@ -87,6 +87,14 @@ PUT /my_index/_settings 或 /_all/_settings
   "index.translog.durability": "async",
   "index.translog.sync_interval": "5s"
 }
+{
+  "refresh_interval": "30s",  
+  "index.mapping.total_fields.limit" : 100000,
+  "index.mapping.depth.limit": 100,
+  "index.max_result_window":100000,
+  "index.mapping.nested_fields.limit": 100000,
+  "index.translog.durability": "async"
+}
 ```
 注: index.translog.sync_interval无法全局设置
 5. 集群单播优化(elasticsearch.yml)
