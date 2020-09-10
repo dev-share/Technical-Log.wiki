@@ -6,6 +6,68 @@ chattr -R +a soft
 #撤销权限
 chattr -R -a soft
 ```
+#### 2. 查看网口带宽
+```bash
+lshw -c network
+ethtool p4p1
+#带宽参数Speed: 10000Mb/s == 1250 MB/s
+Settings for p4p1:
+	Supported ports: [ FIBRE ]
+	Supported link modes:   1000baseT/Full 
+	                        10000baseT/Full 
+	Supported pause frame use: Symmetric Receive-only
+	Supports auto-negotiation: No
+	Advertised link modes:  10000baseT/Full 
+	Advertised pause frame use: No
+	Advertised auto-negotiation: No
+	Speed: 10000Mb/s
+	Duplex: Full
+	Port: FIBRE
+	PHYAD: 1
+	Transceiver: internal
+	Auto-negotiation: off
+	Supports Wake-on: g
+	Wake-on: d
+	Current message level: 0x00000000 (0)
+
+```
+```
+#千兆模块
+rmmod sk98lin
+modprobe sk98lin
+#万兆模块
+rmmod ixgbe
+modprobe ixgbe
+#查询百兆/千兆网卡
+lspci | grep Ethernet  或者 lspci -vvv | grep Ethernet
+```
+```
+18:00.0 Ethernet controller: Broadcom Inc. and subsidiaries NetXtreme BCM5720 2-port Gigabit Ethernet PCIe
+18:00.1 Ethernet controller: Broadcom Inc. and subsidiaries NetXtreme BCM5720 2-port Gigabit Ethernet PCIe
+19:00.0 Ethernet controller: Broadcom Inc. and subsidiaries NetXtreme BCM5720 2-port Gigabit Ethernet PCIe
+19:00.1 Ethernet controller: Broadcom Inc. and subsidiaries NetXtreme BCM5720 2-port Gigabit Ethernet PCIe
+#这是千兆网卡
+```
+```
+# (1)先设置自动
+ethtool -s eth4 advertise 0x03F
+# (2)设置速度
+ethtool -s eno4 speed 1000 duplex full
+# (3)设置千兆
+ethtool -s eth4 advertise 0x020
+
+advertise的值：
+0x001    10 Half
+0x002    10 Full
+0x004    100 Half
+0x008    100 Full
+0x010    1000 Half(not supported by IEEE standards)
+0x020    1000 Full
+0x8000   2500 Full(not supported by IEEE standards)
+0x800    10000 Full
+0x03F    Auto
+```
+> 参考地址： http://blog.chinaunix.net/uid-15145533-id-2775810.html
 ## 二、服务
 #### 1. NTP服务
 ```bash
