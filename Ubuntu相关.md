@@ -144,7 +144,6 @@ do-release-upgrade --allow-third-party -q -d
 ```
 apt-get install -y net-tools
 apt-get install -y sysstat
-apt-get install -y rpm
 apt-get install -y zip
 apt-get install -y gzip
 apt-get install -y curl
@@ -155,11 +154,10 @@ apt-get install -y nfs-common
 apt-get install -y openjdk-8-jdk-headless
 apt-get install -y openjdk-8-jdk
 apt-get install -y gedit
-apt-get install -y yum
 ```
 或
 ```
-apt-get install -y net-tools sysstat rpm zip gzip curl aptitude apt-transport-https ca-certificates mercurial  nfs-common openjdk-8-jdk-headless openjdk-8-jdk gedit
+apt-get install -y net-tools sysstat glances zip gzip curl aptitude apt-transport-https ca-certificates mercurial  nfs-common openjdk-8-jdk-headless openjdk-8-jdk gedit
 ```
 ## 4.兼容依赖安装
 ```
