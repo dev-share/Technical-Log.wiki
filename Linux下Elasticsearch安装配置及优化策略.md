@@ -32,7 +32,7 @@ chown -R elasticsearch:elasticsearch  /opt/deploy/data/elasticsearch
 ```
 -Xmx8g -Xms8g
 ```
-2. 内存锁定以及文件句柄优化(/etc/security/limits.conf)
+2. 内存锁定以及文件句柄优化(vim /etc/security/limits.conf)
 ```
 elasticsearch            soft    nofile          65536
 elasticsearch            hard    nofile          65536
@@ -41,7 +41,7 @@ elasticsearch            hard    nproc           8096
 elasticsearch            soft    memlock         unlimited
 elasticsearch            hard    memlock         unlimited
 ```
-3. 禁止交换区和最大映射文件数(vi /etc/sysctl.conf)
+3. 禁止交换区和最大映射文件数(vim /etc/sysctl.conf)
 ```
 vm.swappiness = 1
 net.core.somaxconn = 65535
@@ -51,6 +51,12 @@ fs.file-max = 6553560
 ```
   **sysctl -p**
 
+> vim /etc/systemd/system.conf
+```
+DefaultLimitNOFILE=65536
+DefaultLimitNPROC=32000
+DefaultLimitMEMLOCK=infinity
+```
 4. 设置索引刷新时间
 
 PUT /my_logs
