@@ -93,6 +93,21 @@ redis-cli --cluster info 172.21.32.37:6379
 apt-get autoremove --purge -y redis
 apt-get install -y redis
 ```
+> 最新版本安装
+```
+wget http://download.redis.io/releases/redis-6.0.8.tar.gz
+tar -zxvf redis-6.0.8.tar.gz -C /usr/local
+mv /usr/local/redis-6.0.8 /usr/local/redis
+cd /usr/local/redis
+apt install -y make gcc tcl
+#cd src && make all
+#make MALLOC=libc
+make
+make install 
+cp -vr /usr/local/bin/redis-* /usr/bin/
+#清理编译文件
+make distclean
+```
 #### 2)停止系统服务
 ```
 systemctl disable redis
