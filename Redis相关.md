@@ -89,6 +89,11 @@ redis-cli --cluster info 172.21.32.37:6379
 ```
 ### 3. Ubuntu环境
 #### 1)安装
+> 镜像源
+```
+echo "deb http://ppa.launchpad.net/redislabs/redis/ubuntu focal main" > /etc/apt/sources.list.d/redis.list
+apt-get update
+```
 ```
 apt-get autoremove --purge -y redis
 apt-get install -y redis
