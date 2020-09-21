@@ -89,7 +89,7 @@ redis-cli --cluster info 172.21.32.37:6379
 ```
 ### 3. Ubuntu环境
 #### 1)安装
-> 镜像源
+> 镜像源 [下载凭证](https://github.com/dev-share/complex-system/blob/master/linux/ubuntu/trusted.gpg.d/redislabs_ubuntu_redis.gpg)
 ```
 echo "deb http://ppa.launchpad.net/redislabs/redis/ubuntu focal main" > /etc/apt/sources.list.d/redis.list
 #echo "deb http://ppa.launchpad.net/chris-lea/redis-server/ubuntu focal main" > /etc/apt/sources.list.d/redis.list
