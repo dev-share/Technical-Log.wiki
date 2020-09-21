@@ -93,6 +93,10 @@ redis-cli --cluster info 172.21.32.37:6379
 ```
 echo "deb http://ppa.launchpad.net/redislabs/redis/ubuntu focal main" > /etc/apt/sources.list.d/redis.list
 apt-get update
+
+# 其他
+add-apt-repository ppa:redislabs/redis 
+apt-get update
 ```
 ```
 apt-get autoremove --purge -y redis
