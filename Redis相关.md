@@ -1529,10 +1529,17 @@ no-appendfsync-on-rewrite no
 auto-aof-rewrite-percentage 100
 auto-aof-rewrite-min-size 256mb
 ```
-# 四、命令
+# 四、其他
 ### 1.性能测试
 ```bash
 redis-benchmark -h 127.0.0.1 -p 6379 -c 1000 -n 10000 -d 1024000  -q
 ```
 > -c：并发量 -n 请求数，-d 数据大小字节 -q 退出
 参考地址：http://www.runoob.com/redis/redis-benchmarks.html
+
+### 100.问题
+1)问题：Bad file format reading the append only file: make a backup of your AOF file, then use ./redis-check-aof --fix
+解决办法:
+```
+./redis-check-aof --fix 6379/data/appendonly.aof 
+```
