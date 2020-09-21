@@ -1539,7 +1539,7 @@ redis-benchmark -h 127.0.0.1 -p 6379 -c 1000 -n 10000 -d 1024000  -q
 
 ### 100.问题
 1)问题：Bad file format reading the append only file: make a backup of your AOF file, then use ./redis-check-aof --fix
-解决办法:
+> 解决办法:
 ```
 ./redis-check-aof --fix 6379/data/appendonly.aof 
 ```
