@@ -92,10 +92,12 @@ redis-cli --cluster info 172.21.32.37:6379
 > 镜像源
 ```
 echo "deb http://ppa.launchpad.net/redislabs/redis/ubuntu focal main" > /etc/apt/sources.list.d/redis.list
+#echo "deb http://ppa.launchpad.net/chris-lea/redis-server/ubuntu focal main" > /etc/apt/sources.list.d/redis.list
 apt-get update
 
 # 其他
-add-apt-repository ppa:redislabs/redis 
+add-apt-repository ppa:redislabs/redis
+#add-apt-repository ppa:chris-lea/redis-server
 apt-get update
 ```
 ```
