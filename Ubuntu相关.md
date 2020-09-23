@@ -131,6 +131,10 @@ apt-get dist-upgrade -y
 apt-get autoremove -y
 apt-get autoclean -y
 ```
+> 卸载软件
+```
+apt-get autoremove --purge -y xxx
+```
 > 系统升级
 ```
 apt-get dist-upgrade -y
