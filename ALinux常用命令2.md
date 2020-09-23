@@ -69,10 +69,11 @@ advertise的值：
 ```
 > 参考地址： http://blog.chinaunix.net/uid-15145533-id-2775810.html
 ## 二、服务
-#### 1. NTP服务
+#### 1. NTP服务(vim /etc/ntp.conf)
 ```bash
 service --status-all
 apt-get install -y ntp
+#ntp 服务校时： time1-7.aliyun.com ntp.aliyun.com
 ```
 ##### 时区问题:
 > 1.时区选择
