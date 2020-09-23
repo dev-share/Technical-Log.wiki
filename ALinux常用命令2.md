@@ -69,11 +69,23 @@ advertise的值：
 ```
 > 参考地址： http://blog.chinaunix.net/uid-15145533-id-2775810.html
 ## 二、服务
-#### 1. NTP服务(vim /etc/ntp.conf)
+#### 1. NTP服务
 ```bash
 service --status-all
 apt-get install -y ntp
-#ntp 服务校时： time1-7.aliyun.com ntp.aliyun.com
+```
+> 校时配置(vim /etc/ntp.conf) -> time1-7.aliyun.com ntp.aliyun.com
+```
+# more information.
+pool time1.aliyun.com iburst
+pool time2.aliyun.com iburst
+pool time3.aliyun.com iburst
+pool time4.aliyun.com iburst
+pool time5.aliyun.com iburst
+pool time6.aliyun.com iburst
+pool time7.aliyun.com iburst
+# Use Ubuntu's ntp server as a fallback.
+pool ntp.aliyun.com
 ```
 ##### 时区问题:
 > 1.时区选择
