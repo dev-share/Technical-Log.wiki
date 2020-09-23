@@ -98,6 +98,7 @@ ln -sf /usr/share/zoneinfo/Asia/Shanghai /etc/localtime
 hwclock --localtime --systohc
 echo "Asia/Shanghai" > /etc/timezone
 mkdir /etc/sysconfig && echo 'Zone=Asia/Shanghai' > /etc/sysconfig/clock
+timedatectl set-local-rtc 0
 timedatectl set-ntp 1
 hwclock --localtime --systohc
 systemctl restart systemd-timesyncd.service
