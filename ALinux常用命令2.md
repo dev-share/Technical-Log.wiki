@@ -6,7 +6,12 @@ chattr -R +a soft
 #撤销权限
 chattr -R -a soft
 ```
-#### 2. 查看网口带宽
+#### 2. 添加删除用户
+```vim
+userdel -rf administrator
+adduser administrator
+```
+#### 3. 查看网口带宽
 ```bash
 lshw -c network
 ethtool p4p1
