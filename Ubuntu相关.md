@@ -631,6 +631,8 @@ log_timestamps                 = SYSTEM
 lower_case_table_names         = 1
 binlog_expire_logs_seconds      = 259200
 
+innodb_lock_wait_timeout	=500
+log_bin_trust_function_creators =1
 skip-host-cache
 skip-name-resolve
 # binlog_do_db		= include_database_name
