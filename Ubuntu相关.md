@@ -414,102 +414,20 @@ mkdir -p /usr/local/mysql/mysql-cluster/BACKUP/data
 #### 2) 配置
  -  管理节点(/usr/local/mysql/mysql-cluster/cluster.cnf)
 ```cnf
-# Data Node Default Options
 [NDBD DEFAULT]    
 NoOfReplicas=3
 TcpBind_INADDR_ANY=true
 DataMemory=2G
-SharedGlobalMemory=512M
-DataDir=/usr/local/mysql/mysql-cluster/data
-BackupDataDir=/usr/local/mysql/mysql-cluster/BACKUP/data
-#ServerPort=2202
-LateAlloc=1
-StartNoNodeGroupTimeout=0
-MaxBufferedEpochs=100
-MaxBufferedEpochBytes=26214400
-MaxDiskWriteSpeed=20M
-MinDiskWriteSpeed=10M
-MaxDiskWriteSpeedOtherNodeRestart=50M
-MaxDiskWriteSpeedOwnRestart=200M
-BackupLogBufferSize=16M
-BackupReportFrequency=10
-BackupDiskWriteSpeedPct=50
-CompressedBackup=true
-CompressedLCP=false
-MemReportFrequency=0
-LogLevelStartup=1
-LogLevelShutdown=0
-LogLevelStatistic=0
-LogLevelCheckpoint=0
-LogLevelNodeRestart=0
-LogLevelConnection=0
-LogLevelError=0
-LogLevelCongestion=0
-LogLevelInfo=0
-EventLogBufferSize=8K
-StartupStatusReportFrequency=0
-MinFreePct=5
-MaxNoOfAttributes=1000
-MaxNoOfTables=128
-MaxNoOfOrderedIndexes=128
-MaxNoOfTriggers=768
-MaxNoOfSubscriptions=0
-MaxNoOfSubscribers=0
-MaxNoOfConcurrentSubOperations=256
-StringMemory=25
-MaxAllocate=32M
-MaxNoOfSavedMessages=25
-LcpScanProgressTimeout=60
-Diskless=false
-LockPagesInMainMemory=1
-Arbitration=Default
-DiskPageBufferEntries=10
-DiskPageBufferMemory=64M
-SharedGlobalMemory=32M
-DiskIOThreadPool=2
-DiskSyncSize=4096K
-LongMessageBuffer=64M
-MaxParallelCopyInstances=0
+MinFreePct=20
+StringMemory=50
+MaxAllocate=512M
+DiskSyncSize=4M
 MaxNoOfConcurrentTransactions=409600
 MaxNoOfConcurrentOperations=3276800
-MaxDMLOperationsPerTransaction=4294967295
-MaxNoOfConcurrentScans=256
-MaxParallelScansPerFragment=256
-BatchSizePerLocalScan=256
-FragmentLogFileSize=64M
-NoOfFragmentLogFiles=16
-InitFragmentLogFiles=SPARSE
-RedoBuffer=32M
-RedoOverCommitCounter=3
-RedoOverCommitLimit=20
-TwoPassInitialNodeRestartCopy=false
-BuildIndexThreads=0
-MaxNoOfExecutionThreads=2
-RealtimeScheduler=false
-SchedulerResponsiveness=5
-SchedulerSpinTimer=0
-TimeBetweenLocalCheckpoints=20
-TimeBetweenGlobalCheckpoints=2000
-TimeBetweenGlobalCheckpointsTimeout=120000
-TimeBetweenEpochs=100
-TimeBetweenEpochsTimeout=32000
-TimeBetweenWatchdogCheck=6000
-TimeBetweenWatchdogCheckInitial=60000
-TransactionInactiveTimeout=4294967039
-TransactionDeadlockDetectionTimeout=1200
-TimeBetweenInactiveTransactionAbortCheck=1000
-HeartbeatIntervalDbDb=15000
-HeartbeatIntervalDbApi=15000
-ConnectCheckIntervalDelay=0
-StartPartialTimeout=30000
-StartPartitionedTimeout=4294967039
-StartFailureTimeout=0
-ArbitrationTimeout=7500
-RestartSubscriberConnectTimeout=12000
-StopOnError=0
-CrashOnCorruptedTuple=true
-StartFailRetryDelay=0
-MaxStartFailRetries=3
+MaxDiskWriteSpeed=100M
+SchedulerExecutionTimer=0
+DataDir=/usr/local/mysql/mysql-cluster/data
+BackupDataDir=/usr/local/mysql/mysql-cluster/BACKUP/data
 
 # Mgr Node Default Options
 [NDB_MGMD DEFAULT]
@@ -558,6 +476,9 @@ HostName=ics-server162
 # cluster connect
 ndbcluster   
 ndb-connectstring=172.21.32.36,172.21.32.37,172.21.32.38
+
+default_storage_engine  =ndbcluster
+default_tmp_storage_engine =ndbcluster
 #
 # * Basic Settings
 #
@@ -586,7 +507,7 @@ key_buffer_size		= 16M
 
 # This replaces the startup script and checks MyISAM tables if needed
 # the first time they are touched
-myisam-recover-options  = BACKUP
+#myisam-recover-options  = BACKUP
 
 # max_connections        = 151
 
@@ -618,8 +539,8 @@ log_error = /usr/local/mysql/mysqld/error.log
 # server-id		= 1
 # log_bin			= /var/log/mysql/mysql-bin.log
 # binlog_expire_logs_seconds	= 2592000
-server-id       = 100
-#log-bin = mysql-bin
+#server-id       = 100
+log-bin = mysql-bin
 #binlog-format   = ROW
 max_connections = 1000
 connect_timeout = 30
@@ -635,10 +556,34 @@ binlog_expire_logs_seconds      = 259200
 innodb_lock_wait_timeout	=500
 log_bin_trust_function_creators =1
 
-tmp_table_size	=256M
-max_heap_table_size	= 256M
-default_storage_engine	=ndbcluster
-default_tmp_storage_engine=ndbcluster
+eq_range_index_dive_limit=100000
+
+tmp_table_size  =256M
+max_heap_table_size     = 256M
+
+max_prepared_stmt_count=16382
+#0-8M,default:1K
+max_sort_length=1K
+#32K-18446744073709551615,default:256K
+sort_buffer_size=256K
+#1K-1M ,default:16K
+net_buffer_length=1M
+#ulimit -n
+open_files_limit=5000
+#1K-3G,default:8K
+query_alloc_block_size=8K
+#1K-128K.default:8K
+transaction_alloc_block_size=128K
+#8K-18446744073709551615,default:8K
+query_prealloc_size=16M
+#8K-1G,default:128K
+select_into_buffer_size=128K
+sql_buffer_result=ON
+#1-512,default:16
+thread_pool_size=512
+#4-600,default:6
+thread_pool_stall_limit=600
+
 
 skip-host-cache
 skip-name-resolve
