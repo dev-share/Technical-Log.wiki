@@ -418,7 +418,8 @@ mkdir -p /usr/local/mysql/mysql-cluster/BACKUP/data
 [NDBD DEFAULT]    
 NoOfReplicas=3
 TcpBind_INADDR_ANY=true
-DataMemory=1G
+DataMemory=2G
+SharedGlobalMemory=512M
 DataDir=/usr/local/mysql/mysql-cluster/data
 BackupDataDir=/usr/local/mysql/mysql-cluster/BACKUP/data
 #ServerPort=2202
@@ -633,6 +634,12 @@ binlog_expire_logs_seconds      = 259200
 
 innodb_lock_wait_timeout	=500
 log_bin_trust_function_creators =1
+
+tmp_table_size	=256M
+max_heap_table_size	= 256M
+default_storage_engine	=ndbcluster
+default_tmp_storage_engine=ndbcluster
+
 skip-host-cache
 skip-name-resolve
 # binlog_do_db		= include_database_name
