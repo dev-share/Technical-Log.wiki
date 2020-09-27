@@ -562,26 +562,29 @@ tmp_table_size  =256M
 max_heap_table_size     = 256M
 
 max_prepared_stmt_count=16382
-#0-8M,default:1K
+# 0-8M,default:1K
 max_sort_length=1K
-#32K-18446744073709551615,default:256K
+# 32K-18446744073709551615,default:256K
 sort_buffer_size=256K
-#1K-1M ,default:16K
+# 1K-1M ,default:16K
 net_buffer_length=1M
-#ulimit -n
+# ulimit -n
 open_files_limit=5000
-#1K-3G,default:8K
+# 1K-3G,default:8K
 query_alloc_block_size=8K
-#1K-128K.default:8K
+# 1K-128K.default:8K
 transaction_alloc_block_size=128K
-#8K-18446744073709551615,default:8K
+# 8K-18446744073709551615,default:8K
 query_prealloc_size=16M
-#8K-1G,default:128K
+# select_into_buffer_size|sql_buffer_result, support_version:8.0.22+
+# 8K-1G,default:128K
 select_into_buffer_size=128K
 sql_buffer_result=ON
-#1-512,default:16
+# This variable is available only if the thread pool plugin is enabled.
+# 1-512,default:16
 thread_pool_size=512
-#4-600,default:6
+# This variable is available only if the thread pool plugin is enabled.
+# 4-600,default:6
 thread_pool_stall_limit=600
 
 
