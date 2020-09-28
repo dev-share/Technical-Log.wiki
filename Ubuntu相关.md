@@ -329,6 +329,7 @@ flush privileges;
 INSERT INTO `mysql`.`user` (`Host`, `User`, `ssl_cipher`, `x509_issuer`,`x509_subject`,`plugin`, `authentication_string`) VALUES ('%', 'root', '','','','mysql_native_password', '*81F5E21E35407D884A6CD4A731AEBFB6AF209E1B') ;
 flush privileges;
 grant all on *.* to root@'%';
+grant grant option on *.* to `root`@`%`;
 flush privileges;
 ```
 配置外网访问
