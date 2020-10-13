@@ -1,6 +1,5 @@
 # 一、安装配置
 1. 下载tar包
-
 [elasticsearch-6.8.12](https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-6.8.12.tar.gz)
 2. 解压tar包
 ```
