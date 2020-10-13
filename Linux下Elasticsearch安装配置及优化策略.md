@@ -1,6 +1,7 @@
 # 一、安装配置
 1. 下载tar包
-[6.8.12](https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-6.8.12.tar.gz)
+
+[elasticsearch-6.8.12](https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-6.8.12.tar.gz)
 2. 解压tar包
 ```
 mkdir -p /opt/deploy/data
