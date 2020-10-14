@@ -303,7 +303,7 @@ rm -rf /usr/local/bin/ndb*
 rm -rf /etc/rc.d/init.d/mysql.server
 rm -rf /etc/init.d/mysqld
 rm -rf /usr/local/mysql
-rm -rf /usr/local/mysql-cluster-8.0.19-linux-glibc2.12-x86_64/
+rm -rf /usr/local/mysql-cluster-8.0.21-linux-glibc2.12-x86_64/
 rm -rf /var/lib/mysql-cluster
 ```
 > 安装
@@ -373,9 +373,9 @@ systemctl status mysql
 > 所有机器上执行
 ```
 mkdir -p /usr/local/mysql
-tar -C /usr/local/mysql -zxvf mysql-cluster-8.0.19-linux-glibc2.12-x86_64.tar.gz
+tar -C /usr/local/mysql -zxvf mysql-cluster-8.0.21-linux-glibc2.12-x86_64.tar.gz
 cd /usr/local/mysql
-mv mysql-cluster-8.0.19-linux-glibc2.12-x86_64 mysql-cluster
+mv mysql-cluster-8.0.21-linux-glibc2.12-x86_64 mysql-cluster
 cp -vr mysql-cluster ./mysqld
 
 #创建mysql用户及组
