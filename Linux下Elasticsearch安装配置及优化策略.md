@@ -52,6 +52,7 @@ net.core.somaxconn = 65535
 net.core.netdev_max_backlog = 262144
 vm.max_map_count = 655360
 fs.file-max = 6553560
+vm.overcommit_memory = 1
 ```
   **sysctl -p**
 
