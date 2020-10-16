@@ -665,3 +665,11 @@ Starting MySQL
 ```
 mysqldump --column-statistics=0 -h 127.0.0.1 -P 3306 -uroot -proot test > ${mysql_bak_dir}/test.sql
 ```
+- 问题3：
+```
+Error OS signal received(Internal error, programming error or missing error
+```
+解决办法： 
+```
+DataMemory 过大导致，其大小*3(管理节点、数据节点、SQL节点)后不能超过free -h 中free的大小
+```
