@@ -154,11 +154,13 @@ systemctl restart systemd-networkd
 fdisk -l
 #3)格式化硬盘
 mkfs -t ext3 /dev/sdb
+mkfs -t ext4 /dev/sdb
 #4)创建目录挂载硬盘
 mkdir -p /share
 mount /dev/sdb /share
 #5)持久化挂载硬盘
 echo '/dev/sdb /share  ext3  defaults    0    1' >> /etc/fstab
+echo '/dev/sdb /share  ext4  defaults    0    1' >> /etc/fstab
 #6)查看硬盘
 df -h
 ```
