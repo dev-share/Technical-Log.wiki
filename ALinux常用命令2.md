@@ -107,11 +107,11 @@ PollIntervalMaxSec=2048
 systemctl restart systemd-timesyncd.service
 ```
 ##### 时区问题:
-> 1.时区选择
+> 1)时区选择
 ```
 tzselect
 ```
-> 2.时区设置
+> 2)时区设置
 ```vim
 ln -sf /usr/share/zoneinfo/Asia/Shanghai /etc/localtime
 hwclock --localtime --systohc
