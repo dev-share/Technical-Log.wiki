@@ -99,7 +99,7 @@ B. systemd-timesyncd服务
 [Time]
 NTP=dns.cps5.com
 #FallbackNTP=dns.cps5.com
-RootDistanceMaxSec=31536000
+RootDistanceMaxSec=60
 #PollIntervalMinSec=32
 #PollIntervalMaxSec=2048
 ```
