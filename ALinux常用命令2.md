@@ -97,12 +97,13 @@ B. systemd-timesyncd服务
 > 配置 /etc/systemd/timesyncd.conf
 ```
 [Time]
-#NTP=
-FallbackNTP=dns.cps5.com
-RootDistanceMaxSec=5
-PollIntervalMinSec=32
-PollIntervalMaxSec=2048
+NTP=dns.cps5.com
+#FallbackNTP=dns.cps5.com
+RootDistanceMaxSec=31536000
+#PollIntervalMinSec=32
+#PollIntervalMaxSec=2048
 ```
+>RootDistanceMaxSec误差范围内更改本地时间，越大越好，31536000为一年(默认:5 即5秒)
 ```
 systemctl restart systemd-timesyncd.service
 ```
