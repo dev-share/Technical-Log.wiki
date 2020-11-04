@@ -75,6 +75,7 @@ advertise的值：
 > 参考地址： http://blog.chinaunix.net/uid-15145533-id-2775810.html
 ## 二、服务
 #### 1. NTP服务
+A.第三方ntp服务
 ```bash
 service --status-all
 apt-get install -y ntp
@@ -91,6 +92,19 @@ pool time6.aliyun.com iburst
 pool time7.aliyun.com iburst
 # Use Ubuntu's ntp server as a fallback.
 pool ntp.aliyun.com
+```
+B. systemd-timesyncd服务
+> 配置 /etc/systemd/timesyncd.conf
+```
+[Time]
+#NTP=
+FallbackNTP=dns.cps5.com
+RootDistanceMaxSec=5
+PollIntervalMinSec=32
+PollIntervalMaxSec=2048
+```
+```
+systemctl restart systemd-timesyncd.service
 ```
 ##### 时区问题:
 > 1.时区选择
