@@ -625,3 +625,12 @@ virsh start ics-server160
 ```
 apt-get --fix-broken install
 ```
+#### 问题8：
+```
+ cannot *********: Read-only file system
+```
+解决办法：
+```
+fsck.ext3 -y /dev/xvda2
+mount -o  remount rw /
+```
