@@ -15,7 +15,7 @@ tagValues  = tags.stream().collect(Collector.of(HashMap::new, (m,tag)->m.put(tag
 ```
 # 二、Linux常见问题
 1. shell用法：
-1) 数组相关 
+1)数组相关 
 ```
 #定义数组
 array=("a" "b" "c");
@@ -29,7 +29,7 @@ do
    echo $arr
 done;
 ```
-2) 字符串相关 
+2)字符串相关 
 ```
 #字符串截取
 replicas="2/1";
@@ -37,7 +37,7 @@ max=${replicas%/*}; //2
 min=${replicas##*/};//1
 ```
 
-3) if相关 
+3)if相关 
 ```
 #布尔判断
 ENABLED=false;
@@ -52,7 +52,7 @@ name="test-web";
 if [ $name == "test-web" ];then
 fi
 ```
-4) 数值运算相关 
+4)数值运算相关 
 ```
 num=1;
 let num=$num*60+40-30/2
