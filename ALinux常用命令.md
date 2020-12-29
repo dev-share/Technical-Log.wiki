@@ -634,3 +634,29 @@ apt-get --fix-broken install
 fsck.ext3 -y /dev/xvda2
 mount -o  remount rw /
 ```
+#### 问题9：
+```
+ Sonar在docker中报错：FORBIDDEN/12/index read-only / allow delete (api)
+```
+原因：
+```
+docker所在服务器磁盘空间不足导致
+```
+解决办法：
+```
+docker system prune -a -f
+#重启docker的容器
+```
+
+#### 问题9：
+```
+ Failed to start docker-volume-netshare.service: Unit nfs-common.service is masked
+```
+解决办法：
+```
+rm /lib/systemd/system/nfs-common.service
+systemctl daemon-reload
+systemctl restart nfs-common
+systemctl enable nfs-common
+systemctl is-enabled nfs-common
+```
