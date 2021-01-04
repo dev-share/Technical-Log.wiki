@@ -203,6 +203,10 @@ C. 设置Endpoints及其groups
 ```
 docker service update --force
 ```
+### 11. API接口
+```
+http://172.21.32.182:2375/services?filters={%22label%22:[%22com.docker.stack.namespace=cps%22]}
+```
 ## 三、docker集群（Ceph）
 1. 构建ceph目录
 ```
