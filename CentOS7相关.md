@@ -13,6 +13,7 @@ yum upgrade
 ```
 ## 3.常用插件
 ```
+yum install -y redhat-lsb
 yum install -y net-tools
 yum install -y sysstat
 yum install -y atsar
