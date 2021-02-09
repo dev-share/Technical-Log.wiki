@@ -68,12 +68,16 @@ for pid in `docker ps|grep -v grep|grep -v CONTAINER |awk '{print $1}'`; do \
   docker ps | grep $pid;
 done
 ```
-8. 性能监控
+9. 性能监控
 ```
 # 仅一次性能结果
 docker stats --no-stream -a
 # 实时结果
 docker stats -a
+```
+10. 查看有效镜像
+```
+docker images|grep -v '<none>'|awk '{if (NR>1){printf ("%s:%s\n",$1,$2)}}'
 ```
 ## 二、docker集群（Swarm）
 ### 1. 初始化manager
