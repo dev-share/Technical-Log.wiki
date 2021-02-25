@@ -178,6 +178,8 @@ echo '/dev/sdb /share  ext3  defaults    0    1' >> /etc/fstab
 echo '/dev/sdb /share  ext4  defaults    0    1' >> /etc/fstab
 #6)查看硬盘
 df -h
+#7)查看磁盘格式化方式
+blkid -s TYPE /dev/sda2
 ```
 #### 5. squid代理上网
 - 服务端口配置
