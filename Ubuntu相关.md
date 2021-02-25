@@ -199,10 +199,11 @@ rm -rf /usr/share/doc/docker*
 rm -rf /usr/share/fish/vendor_completions.d/docker.fish
 rm -rf /usr/share/man/*/docker*
 rm -rf /usr/lib/systemd/system/docker*
+chattr -R -i /sys/fs/cgroup/*/*/docker*/*
 rm -rf /sys/fs/cgroup/*/*/docker*
 rm -rf /etc/systemd/system/*/docker*
 #apt-get purge docker.io
-# rm -rf $(find / -name docker)
+# find / -name docker*
 # apt-get install -y docker.io
 curl -fsSL https://get.docker.com/ | sh
 ```
