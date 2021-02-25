@@ -181,7 +181,27 @@ sl
 ## 6.Docker升级
 ```
 systemctl stop docker
-apt-get purge docker.io
+apt-get autoremove --purge -y docker-ce
+rm -rf /usr/share/bash-completion/completions/docker
+rm -rf /usr/bin/docker*
+rm -rf /usr/libexec/docker
+rm -rf /etc/init.d/docker
+rm -rf /etc/default/docker
+rm -rf /etc/init/docker.conf
+rm -rf /run/docker.sock
+rm -rf /var/lib/docker
+rm -rf /etc/docker
+rm -rf /var/lib/systemd/deb-systemd-helper-enabled/*/docker*
+rm -rf /var/lib/systemd/deb-systemd-helper-enabled/docker*
+rm -rf /var/crash/docker*
+rm -rf /var/cache/apt/archives/docker*
+rm -rf /usr/share/doc/docker*
+rm -rf /usr/share/fish/vendor_completions.d/docker.fish
+rm -rf /usr/share/man/*/docker*
+rm -rf /usr/lib/systemd/system/docker*
+rm -rf /sys/fs/cgroup/*/*/docker*
+rm -rf /etc/systemd/system/*/docker*
+#apt-get purge docker.io
 # rm -rf $(find / -name docker)
 # apt-get install -y docker.io
 curl -fsSL https://get.docker.com/ | sh
