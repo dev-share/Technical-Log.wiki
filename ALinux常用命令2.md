@@ -73,6 +73,25 @@ advertise的值：
 0x03F    Auto
 ```
 > 参考地址： http://blog.chinaunix.net/uid-15145533-id-2775810.html
+#### 4. Ubuntu的VMware挂载硬盘
+```vim
+#1)VMware添加硬盘(将虚拟硬盘存储为单个文件)
+#2)重启并查看盘符
+fdisk -l
+#3)格式化硬盘
+mkfs -t ext3 /dev/sdb
+mkfs -t ext4 /dev/sdb
+#4)创建目录挂载硬盘
+mkdir -p /share
+mount /dev/sdb /share
+#5)持久化挂载硬盘
+echo '/dev/sdb /share  ext3  defaults    0    1' >> /etc/fstab
+echo '/dev/sdb /share  ext4  defaults    0    1' >> /etc/fstab
+#6)查看硬盘
+df -h
+#7)查看磁盘格式化方式
+blkid -s TYPE /dev/sda2
+```
 ## 二、服务
 #### 1. NTP服务
 A.第三方ntp服务
@@ -162,25 +181,7 @@ systemd-resolve --status
 service network-manager restart
 systemctl restart systemd-networkd
 ```
-#### 4. Ubuntu的VMware挂载硬盘
-```vim
-#1)VMware添加硬盘(将虚拟硬盘存储为单个文件)
-#2)重启并查看盘符
-fdisk -l
-#3)格式化硬盘
-mkfs -t ext3 /dev/sdb
-mkfs -t ext4 /dev/sdb
-#4)创建目录挂载硬盘
-mkdir -p /share
-mount /dev/sdb /share
-#5)持久化挂载硬盘
-echo '/dev/sdb /share  ext3  defaults    0    1' >> /etc/fstab
-echo '/dev/sdb /share  ext4  defaults    0    1' >> /etc/fstab
-#6)查看硬盘
-df -h
-#7)查看磁盘格式化方式
-blkid -s TYPE /dev/sda2
-```
+
 #### 5. squid代理上网
 - 服务端口配置
 ```bash
