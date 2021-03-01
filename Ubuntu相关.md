@@ -304,15 +304,15 @@ showmount -e
 > 卸载
 ```
 apt-get autoremove --purge -y mysql-server
-apt-get autoremove --purge mysql-server-*
+apt-get autoremove --purge -y mysql-server-*
 apt-get autoremove --purge -y mysql-client
-apt-get autoremove --purge mysql-client-*
-apt-get remove mysql-common
+apt-get autoremove --purge -y mysql-client-*
+apt-get remove -y mysql-common
 dpkg -l |grep ^rc|awk '{print $2}' |sudo xargs dpkg -P 
 rm -rf /etc/mysql
 rm -rf /var/lib/mysql
-apt autoremove
-apt autoclean
+apt autoremove -y
+apt autoclean -y
 
 rm -rf /var/lib/dpkg/info
 mkdir /var/lib/dpkg/info 
