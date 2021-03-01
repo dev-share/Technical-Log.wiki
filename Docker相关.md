@@ -189,7 +189,7 @@ docker service create \
 -H unix:///var/run/docker.sock
 
 #更新镜像
-docker service update --image portainer/portainer-ce:2.0.1 portainer
+docker service update --image portainer/portainer-ce:2.1.1 portainer
 ```
 > 注：错误信息： invalid mount config for type "bind": bind source path does not exist: //opt/portainer，其解决办法：
 ```
