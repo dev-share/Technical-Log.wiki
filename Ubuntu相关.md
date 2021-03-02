@@ -202,6 +202,17 @@ rm -rf /usr/lib/systemd/system/docker*
 chattr -R -i /sys/fs/cgroup/*/*/docker*/*
 rm -rf /sys/fs/cgroup/*/*/docker*
 rm -rf /etc/systemd/system/*/docker*
+rm -rf /var/lib/systemd/deb-systemd-helper-enabled/*/containerd*
+rm -rf /var/lib/systemd/deb-systemd-helper-enabled/containerd*
+rm -rf /var/lib/containerd
+rm -rf /usr/share/doc/containerd*
+rm -rf /usr/share/man/*/containerd*
+rm -rf /usr/bin/containerd*
+rm -rf /usr/lib/systemd/system/containerd*
+rm -rf /etc/systemd/system/*/containerd*
+rm -rf /etc/containerd
+rm -rf /run/containerd
+rm -rf /opt/containerd
 #apt-get purge docker.io
 # find / -name docker*
 # apt-get install -y docker.io
