@@ -216,6 +216,7 @@ rm -rf /opt/containerd
 #apt-get purge docker.io
 # find / -name docker*
 # apt-get install -y docker.io
+# apt-get remove docker docker-engine docker.io containerd runc
 curl -fsSL https://get.docker.com/ | sh
 ```
 ```
