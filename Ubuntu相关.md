@@ -213,6 +213,7 @@ rm -rf /etc/systemd/system/*/containerd*
 rm -rf /etc/containerd
 rm -rf /run/containerd
 rm -rf /opt/containerd
+systemctl daemon-reload
 #apt-get purge docker.io
 # find / -name docker*
 # apt-get install -y docker.io
@@ -230,6 +231,8 @@ echo "deb [arch=amd64] https://download.docker.com/linux/ubuntu focal stable" > 
 apt-get update
 apt-get install -y --no-install-recommends docker-ce
 #apt-get install -y --no-install-recommends docker-ce  docker-ce-cli containerd.io
+#apt-get install -y --no-install-recommends containerd.io
+#systemctl daemon-reload & systemctl restart containerd & systemctl restart docker
 docker version
 ```
 ## 7.K8S升级
