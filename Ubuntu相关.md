@@ -230,8 +230,8 @@ curl -fsSL "https://download.docker.com/linux/ubuntu/gpg" | apt-key add
 echo "deb [arch=amd64] https://download.docker.com/linux/ubuntu focal stable" > /etc/apt/sources.list.d/docker.list
 apt-get update
 apt-get install -y --no-install-recommends docker-ce
-#apt-get install -y --no-install-recommends docker-ce  docker-ce-cli containerd.io
-#apt-get install -y --no-install-recommends containerd.io
+#apt-get install -y --no-install-recommends containerd
+#apt-get install -y --no-install-recommends docker-ce  docker-ce-cli containerd
 #systemctl daemon-reload & systemctl restart containerd & systemctl restart docker
 docker version
 ```
