@@ -185,7 +185,7 @@ docker service create \
 --mount type=bind,src=//var/run/docker.sock,dst=/var/run/docker.sock \
 --mount type=bind,src=//opt/portainer,dst=/data \
 --label com.docker.stack.namespace=dbs \
-172.21.32.31:5000/portainer/portainer  \
+portainer/portainer-ce:2.1.1  \
 -H unix:///var/run/docker.sock
 
 #更新镜像
