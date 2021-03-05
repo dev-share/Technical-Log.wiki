@@ -33,6 +33,16 @@ npm config set tmp "D:\NodeJS\tmp"
 npm config set registry "https://registry.npm.taobao.org"
 ```
 # 二. Ubuntu安装
+## 1. 卸载
+```vim
+apt-get autoremove --purge -y nodejs npm
+rm -rf  /usr/local/lib/node_modules
+rm -rf  /usr/local/include/node 
+rm -rf /usr/local/bin/npm
+rm -rf /usr/local/bin/npx
+rm -rf /usr/local/bin/node
+```
+## 2. 安装
 ```vim
 # 查询版本
 apt-get install -y apt-show-versions
