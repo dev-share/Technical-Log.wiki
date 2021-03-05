@@ -66,6 +66,8 @@ npm config set registry https://registry.npm.taobao.org
 ## 1. 卸载
 ```vim
 yum remove -y nodejs npm
+yum erase -y nodejs npm
+yum clean -y nodejs npm
 rm -rf  /usr/local/lib/node_modules
 rm -rf  /usr/local/include/node 
 rm -rf /usr/local/bin/npm
