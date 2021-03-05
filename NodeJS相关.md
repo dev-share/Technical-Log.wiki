@@ -50,9 +50,12 @@ apt-show-versions -a nodejs
 # 安装
 curl -sL https://deb.nodesource.com/setup_8.x | sudo -E bash -
 apt-get install nodejs=8.16.1-1nodesource1
-# 最新版本
+# 版本v12
 curl -sL https://deb.nodesource.com/setup_12.x | sudo -E bash -
 apt-get install nodejs
+# 最新版本
+curl -fsSL https://deb.nodesource.com/setup_current.x | sudo -E bash -
+sudo apt-get install -y nodejs
 #查看状态
 node -v
 npm -v
@@ -80,9 +83,9 @@ rm -rf /usr/local/share/doc/node
 
 # 安装
 curl --silent --location https://rpm.nodesource.com/setup_8.x | sudo bash -
-sudo yum -y install nodejs=8.16.1-1nodesource1
+sudo yum -y install nodejs
 # 最新版本
-curl -sL https://deb.nodesource.com/setup_12.x | sudo -E bash -
+curl -fsSL https://rpm.nodesource.com/setup_15.x | sudo bash -
 sudo yum -y install nodejs
 #查看状态
 node -v
