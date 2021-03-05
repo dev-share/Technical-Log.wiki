@@ -87,7 +87,7 @@ rm -rf /etc/yum.repos.d/nodesource-el7.repo
 # 安装
 curl --silent --location https://rpm.nodesource.com/setup_8.x | sudo bash -
 sudo yum -y install nodejs
-# LTS版
+# LTS版14.16.0-1nodesource
 curl -fsSL https://rpm.nodesource.com/setup_lts.x | sudo bash -
 sudo yum -y install nodejs
 # 最新版本
