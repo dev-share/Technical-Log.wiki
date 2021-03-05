@@ -67,7 +67,6 @@ npm config set registry https://registry.npm.taobao.org
 ```vim
 yum remove -y nodejs npm
 yum erase -y nodejs npm
-yum clean -y nodejs npm
 rm -rf  /usr/local/lib/node_modules
 rm -rf  /usr/local/include/node 
 rm -rf /usr/local/bin/npm
@@ -78,6 +77,8 @@ rm -rf /usr/lib/node_modules
 rm -rf /usr/local/node*
 rm -rf /usr/local/n/versions/node
 rm -rf /usr/local/share/doc/node
+rm -rf /var/cache/yum/x86_64/7/nodesource/repomd.xml
+rm -rf /etc/yum.repos.d/nodesource-el7.repo
 ```
 ## 2. 安装
 ```vim
