@@ -58,3 +58,30 @@ node -v
 npm -v
 #设置镜像
 npm config set registry https://registry.npm.taobao.org
+```
+# 二. Centos安装
+## 1. 卸载
+```vim
+yum remove -y nodejs npm
+rm -rf  /usr/local/lib/node_modules
+rm -rf  /usr/local/include/node 
+rm -rf /usr/local/bin/npm
+rm -rf /usr/local/bin/npx
+rm -rf /usr/local/bin/node
+```
+## 2. 安装
+```vim
+# 查询版本
+
+# 安装
+curl --silent --location https://rpm.nodesource.com/setup_8.x | sudo bash -
+sudo yum -y install nodejs=8.16.1-1nodesource1
+# 最新版本
+curl -sL https://deb.nodesource.com/setup_12.x | sudo -E bash -
+sudo yum -y install nodejs
+#查看状态
+node -v
+npm -v
+#设置镜像
+npm config set registry https://registry.npm.taobao.org
+```
