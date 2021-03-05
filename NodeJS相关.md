@@ -68,6 +68,11 @@ rm -rf  /usr/local/include/node
 rm -rf /usr/local/bin/npm
 rm -rf /usr/local/bin/npx
 rm -rf /usr/local/bin/node
+rm -rf /usr/local/n/versions/node
+rm -rf /usr/lib/node_modules
+rm -rf /usr/local/node*
+rm -rf /usr/local/n/versions/node
+rm -rf /usr/local/share/doc/node
 ```
 ## 2. 安装
 ```vim
