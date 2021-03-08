@@ -99,3 +99,5 @@ npm -v
 #设置镜像
 npm config set registry https://registry.npm.taobao.org
 ```
+
+<img src='https://nodejs.org/zh-cn/download/releases/'/>
