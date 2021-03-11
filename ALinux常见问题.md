@@ -10,7 +10,7 @@ error processing package dbconfig-common (--configure):
 cd /var/lib/dpkg
 mv info info.bak
 mkdir info 
-apt-get upgrade
+apt-get upgrade -y
 apt-get install -f
 ```
 ### 问题2：
