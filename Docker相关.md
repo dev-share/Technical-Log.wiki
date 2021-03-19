@@ -238,6 +238,11 @@ apt-get install libncurses5-dev gcc make git exuberant-ctags bc libssl-dev
 
 service --status-all
 ```
+>> ubuntu配置源
+```
+wget -q -O- 'https://download.ceph.com/keys/release.asc' | sudo apt-key add -
+echo deb https://download.ceph.com/debian-octopus/ $(lsb_release -sc) main | sudo tee /etc/apt/sources.list.d/ceph.list
+```
 3. ceph服务
 ```
 docker run -d \
