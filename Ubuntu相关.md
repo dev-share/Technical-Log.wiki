@@ -99,29 +99,35 @@ deb http://mirrors.aliyun.com/ubuntu/ eoan-backports main restricted universe mu
 ```
 ### v20.04
 ```
-# tsinghua
+#tsinghua
 deb https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ focal main restricted universe multiverse
 deb https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ focal-updates main restricted universe multiverse
 deb https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ focal-backports main restricted universe multiverse
 deb https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ focal-security main restricted universe multiverse
-# deb https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ focal-proposed main restricted universe multiverse
-
-# aliyun
+#deb https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ focal-proposed main restricted universe multiverse
+#aliyun
 deb http://mirrors.aliyun.com/ubuntu/ focal main restricted universe multiverse
 deb http://mirrors.aliyun.com/ubuntu/ focal-security main restricted universe multiverse
 deb http://mirrors.aliyun.com/ubuntu/ focal-updates main restricted universe multiverse
-deb http://mirrors.aliyun.com/ubuntu/ focal-proposed main restricted universe multiverse
 deb http://mirrors.aliyun.com/ubuntu/ focal-backports main restricted universe multiverse
+#deb http://mirrors.aliyun.com/ubuntu/ focal-proposed main restricted universe multiverse
+#tencent
+deb http://mirrors.cloud.tencent.com/ubuntu/ focal main restricted universe multiverse
+deb http://mirrors.cloud.tencent.com/ubuntu/ focal-security main restricted universe multiverse
+deb http://mirrors.cloud.tencent.com/ubuntu/ focal-updates main restricted universe multiverse
+deb http://mirrors.cloud.tencent.com/ubuntu/ focal-backports main restricted universe multiverse
+#deb http://mirrors.cloud.tencent.com/ubuntu/ focal-proposed main restricted universe multiverse
 
 # 163
 deb http://mirrors.163.com/ubuntu/ focal main restricted universe multiverse
 deb http://mirrors.163.com/ubuntu/ focal-security main restricted universe multiverse
 deb http://mirrors.163.com/ubuntu/ focal-updates main restricted universe multiverse
-deb http://mirrors.163.com/ubuntu/ focal-proposed main restricted universe multiverse
 deb http://mirrors.163.com/ubuntu/ focal-backports main restricted universe multiverse
+#deb http://mirrors.163.com/ubuntu/ focal-proposed main restricted universe multiverse
 ```
 ## 2.软件更新/系统全部更新
 ```
+apt-get clean all
 apt-get update --fix-missing
 apt list --upgradable
 apt-get dist-upgrade -y
