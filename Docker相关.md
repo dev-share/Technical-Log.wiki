@@ -240,7 +240,7 @@ service --status-all
 ```
 >> ubuntu配置源
 ```
-wget -q -O- 'https://download.ceph.com/keys/release.asc' | sudo apt-key add -
+curl -fsSL 'http://download.ceph.com/keys/release.gpg' | apt-key add
 echo deb https://download.ceph.com/debian-octopus/ $(lsb_release -sc) main | sudo tee /etc/apt/sources.list.d/ceph.list
 ```
 3. ceph服务
