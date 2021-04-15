@@ -277,8 +277,8 @@ systemctl restart squid
 ```
 - 客户端配置
 ```
-echo 'export http_proxy=http://172.21.32.34:3128' >> /etc/profile
-echo 'export https_proxy=http://172.21.32.34:3128' >> /etc/profile
+echo 'export http_proxy=http://172.21.32.31:3128' >> /etc/profile
+echo 'export https_proxy=http://172.21.32.31:3128' >> /etc/profile
 source /etc/profile
 ```
 > 注环境变量设置后apt update不生效，则删除/etc/apt/apt.conf.d/90curtin-aptproxy
