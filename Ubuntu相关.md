@@ -2,6 +2,10 @@
 ## 1.源镜像配置
 OS | Vesion |  Image  | LTS
 -|-|-|-
+Ubuntu | 22.04 | -| √
+Ubuntu | 21.10 | -| x
+Ubuntu | 21.04 | hirsute| x
+Ubuntu | 20.10 | groovy | x
 Ubuntu | 20.04 | focal | √
 Ubuntu | 19.10 | eoan | x
 Ubuntu | 19.04 | disco | x
