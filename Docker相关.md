@@ -409,6 +409,12 @@ docker plugin install rexray/rbd RBD_DEFAULTPOOL=rbd LINUX_VOLUME_FILEMODE=0777
 docker plugin ls
 docker plugin inspect rexray/rbd
 ```
+```
+docker plugin install rexray/s3fs --grant-all-permissions --disable --alias 172.21.32.31:5000/rexray/s3fs:latest
+docker plugin push 172.21.32.31:5000/rexray/s3fs:latest
+docker plugin install rexray/rbd RBD_DEFAULTPOOL=rbd LINUX_VOLUME_FILEMODE=0777 --grant-all-permissions --disable --alias 172.21.32.31:5000/rexray/rbd:latest
+docker plugin push 172.21.32.31:5000/rexray/rbd:latest
+```
 5. 在ceph创建rbd存储池
 > 管理界面创建,应用标签:cephfs rbd rgw,采用replicated模式
 > 可在ceph.conf设置：mon allow pool delete = true 
