@@ -176,7 +176,8 @@ apt-get install -y gedit
 ```
 或
 ```
-apt-get install -y net-tools sysstat htop glances zip gzip curl aptitude apt-transport-https ca-certificates mercurial  nfs-common openjdk-8-jdk-headless openjdk-8-jdk gedit
+apt-get install -y net-tools sysstat htop glances zip gzip curl aptitude apt-transport-https ca-certificates mercurial  nfs-common
+apt-get install -y openjdk-8-jdk-headless openjdk-8-jdk gedit
 ```
 ## 4.兼容依赖安装
 ```
