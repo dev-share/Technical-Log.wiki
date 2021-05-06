@@ -277,6 +277,7 @@ systemctl restart squid
 ```
 - 客户端配置
 ```
+echo '##http proxy setting' >> /etc/profile
 echo 'export http_proxy=http://172.21.32.31:3128' >> /etc/profile
 echo 'export https_proxy=http://172.21.32.31:3128' >> /etc/profile
 source /etc/profile
