@@ -157,7 +157,7 @@ do-release-upgrade --allow-third-party -q -d
 ```
 > 若版本不是LTS，无法升级则修改源为低版本的LTS再升级
 - 关闭防火墙：通过crontab -e添加@reboot systemctl stop ufw  > /dev/null 2>&1进行关闭（/var/spool/cron/crontabs/root）
-## 3.常用插件
+## 3.通用插件
 - 常用插件
 ```vim
 apt-get install -y net-tools sysstat htop glances zip gzip curl aptitude apt-transport-https ca-certificates mercurial  nfs-common dos2unix
