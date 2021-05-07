@@ -160,13 +160,14 @@ do-release-upgrade --allow-third-party -q -d
 ## 3.常用插件
 ```
 - 常用插件
-```
+```vim
 apt-get install -y net-tools sysstat htop glances zip gzip curl aptitude apt-transport-https ca-certificates mercurial  nfs-common dos2unix
 ```
 - JDK安装
-```
+```vim
 apt-get install -y openjdk-8-jdk-headless openjdk-8-jdk gedit
 ```
+
 ## 4.兼容依赖安装
 ```
 curl -sSL https://get.docker.com/ | sh
