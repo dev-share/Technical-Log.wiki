@@ -159,24 +159,12 @@ do-release-upgrade --allow-third-party -q -d
 - 关闭防火墙：通过crontab -e添加@reboot systemctl stop ufw  > /dev/null 2>&1进行关闭（/var/spool/cron/crontabs/root）
 ## 3.常用插件
 ```
-apt-get install -y net-tools
-apt-get install -y sysstat
-apt-get install -y htop 
-apt-get install -y glances 
-apt-get install -y zip
-apt-get install -y gzip
-apt-get install -y curl
-apt-get install -y aptitude
-apt-get install -y apt-transport-https ca-certificates
-apt-get install -y mercurial
-apt-get install -y nfs-common
-apt-get install -y openjdk-8-jdk-headless
-apt-get install -y openjdk-8-jdk
-apt-get install -y gedit
+- 常用插件
 ```
-或
+apt-get install -y net-tools sysstat htop glances zip gzip curl aptitude apt-transport-https ca-certificates mercurial  nfs-common dos2unix
 ```
-apt-get install -y net-tools sysstat htop glances zip gzip curl aptitude apt-transport-https ca-certificates mercurial  nfs-common
+- JDK安装
+```
 apt-get install -y openjdk-8-jdk-headless openjdk-8-jdk gedit
 ```
 ## 4.兼容依赖安装
