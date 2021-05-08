@@ -520,3 +520,4 @@ services:
          replicas: 1
 ```
 > 注：需对映射目录授权：chown -R 200 /opt/deploy/nexus
+>> 默认用户名密码：admin/92c971cb-9f4c-4242-84ee-564b876924e4 对应文件/opt/deploy/nexus/admin.password
