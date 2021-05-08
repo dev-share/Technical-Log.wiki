@@ -715,9 +715,28 @@ mysqldump --column-statistics=0 -h 127.0.0.1 -P 3306 -uroot -proot test > ${mysq
 ```
 - 问题3：
 ```
+mysqldump: Got error: 2026: SSL connection error: error:1425F102:SSL routines:ssl_choose_client_version:unsupported protocol when trying to connect
+```
+解决办法： (禁用--ssl-mode=DISABLED)
+```
+mysqldump --column-statistics=0 --ssl-mode=DISABLED -h 127.0.0.1 -P 3306 -uroot -proot test > ${mysql_bak_dir}/test.sql
+```
+```
+- 问题4：
+```
+mysqldump: Got error: 1044: Access denied for user 'root'@'%' to database 'test' when using LOCK TABLES
+```
+解决办法： (禁用--skip-lock-tables)
+```
+mysqldump --column-statistics=0 --ssl-mode=DISABLED --skip-lock-tables -h 127.0.0.1 -P 3306 -uroot -proot test > ${mysql_bak_dir}/test.sql
+```
+```
+- 问题5：
+```
 Error OS signal received(Internal error, programming error or missing error
 ```
 解决办法： 
 ```
 DataMemory 过大导致，其大小*3(管理节点、数据节点、SQL节点)后不能超过free -h 中free的大小
 ```
+
