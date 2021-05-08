@@ -296,32 +296,33 @@ systemctl restart vsftpd
 systemctl status vsftpd
 ```
 访问服务: ftp://127.0.0.1
-## 2.nfs安装
+## 2.nfs共享服务
+- 安装
 ```vim
 apt-get install -y nfs-kernel-server
 ```
-修改配置(/etc/exports)
+- 配置(/etc/exports)
 ```vim
 #共享目录
 /data	172.21.32.*(rw,sync,no_subtree_check,no_root_squash)
 /data1	172.21.32.0/24(rw,sync,no_subtree_check,no_root_squash)
 ```
-重启服务
+- 重启服务
 ```vim
 #/etc/init.d/nfs-kernel-server	restart
 systemctl restart nfs-kernel-server
 systemctl status nfs-kernel-server
 ```
-查看nfs服务是否开启
+- 查看nfs服务是否开启
 ```vim
 showmount -e
 ```
-查看nfs指标状态
+- 查看nfs指标状态
 ```vim
 nfsstat -m, --mounts
 nfsstat -c, --client
 nfsstat -s, --server
-```vim
+```
 > 这里需要注意的是，将文件系统挂载到嵌入式linux目标版时，由于这里使用的ubuntu版本是19的，ubuntu 17.10之后的nfs默认就只支持协议3和协议4，但是uboot默认启动的是协议2，要想让nfs支持协议2，就得在/etc/default/nfs-kernel-server添加RPCNFSDOPTS="--nfs-version 2,3,4 --debug --syslog"，然后重新启动nfs服务。（vim /etc/default/nfs-kernel-server 最后追加）
 ## 3.MySQL
 > 卸载
