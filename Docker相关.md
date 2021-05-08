@@ -501,3 +501,22 @@ docker login Error saving credentials: error storing credentials - err: exit sta
 ```
 apt install gnupg2 pass
 ```
+## 七、应用部署
+### nexus3部署
+```yml
+version: '3.8'
+services:
+   nexus3:
+      image: sonatype/nexus3:latest
+      environment:
+      - NEXUS_CONTEXT=/
+      volumes:
+      - /opt/deploy/nexus:/nexus-data
+      - /etc/localtime:/etc/localtime
+      - /etc/timezone:/etc/timezone
+      ports:
+      - 8000:8081
+      deploy:
+         replicas: 1
+```
+> 注：需对映射目录授权：chown -R 200 /opt/deploy/nexus
