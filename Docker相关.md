@@ -502,7 +502,7 @@ docker login Error saving credentials: error storing credentials - err: exit sta
 apt install gnupg2 pass
 ```
 ## 七、应用部署
-### nexus3部署
+### 1. nexus3部署
 ```yml
 version: '3.8'
 services:
