@@ -316,6 +316,12 @@ systemctl status nfs-kernel-server
 ```vim
 showmount -e
 ```
+查看nfs指标状态
+```vim
+nfsstat -m, --mounts
+nfsstat -c, --client
+nfsstat -s, --server
+```vim
 > 这里需要注意的是，将文件系统挂载到嵌入式linux目标版时，由于这里使用的ubuntu版本是19的，ubuntu 17.10之后的nfs默认就只支持协议3和协议4，但是uboot默认启动的是协议2，要想让nfs支持协议2，就得在/etc/default/nfs-kernel-server添加RPCNFSDOPTS="--nfs-version 2,3,4 --debug --syslog"，然后重新启动nfs服务。（vim /etc/default/nfs-kernel-server 最后追加）
 ## 3.MySQL
 > 卸载
