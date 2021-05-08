@@ -721,7 +721,6 @@ mysqldump: Got error: 2026: SSL connection error: error:1425F102:SSL routines:ss
 ```
 mysqldump --column-statistics=0 --ssl-mode=DISABLED -h 127.0.0.1 -P 3306 -uroot -proot test > ${mysql_bak_dir}/test.sql
 ```
-```
 - 问题4：
 ```
 mysqldump: Got error: 1044: Access denied for user 'root'@'%' to database 'test' when using LOCK TABLES
@@ -729,7 +728,6 @@ mysqldump: Got error: 1044: Access denied for user 'root'@'%' to database 'test'
 解决办法： (禁用--skip-lock-tables)
 ```
 mysqldump --column-statistics=0 --ssl-mode=DISABLED --skip-lock-tables -h 127.0.0.1 -P 3306 -uroot -proot test > ${mysql_bak_dir}/test.sql
-```
 ```
 - 问题5：
 ```
