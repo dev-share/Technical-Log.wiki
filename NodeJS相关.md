@@ -62,7 +62,7 @@ npm -v
 #设置镜像
 npm config set registry https://registry.npm.taobao.org
 ```
-# 二. Centos安装
+# 三. Centos安装
 ## 1. 卸载
 ```vim
 yum remove -y nodejs npm
@@ -101,3 +101,19 @@ npm config set registry https://registry.npm.taobao.org
 ```
 
 <img src='https://nodejs.org/zh-cn/download/releases/'/>
+
+# 四.场景问题
+## 问题1：
+```
+npm ERR! code EINTEGRITY
+npm ERR! sha1-W/Rejkm6QYnhfUgnid/RW9FAt7Y= integrity chexxxxxxxxxxxxxxxxxxxxxxxxxxxxDUqxF47jfwOgvK2UM16SEXk=. (10512 bytes)
+```
+解决方法：
+```
+rm -rf /tmp/*
+npm cache clean --force
+rm -rf package-lock.json 
+rm -rf node_modules/
+rm -rf /root/.npm/
+npm install 
+```
