@@ -397,14 +397,15 @@ hwclock --localtime --systohc
 ## 四、脚本
 #### 1. restart.sh
 ```bash
-
-﻿#!/bin/bash
-PATH="${BASH_SOURCE-$0}"
-PATH="$(dirname "${PATH}")"
-PATH="$(cd "${PATH}";pwd)"
-BASE=${PATH}/..
-BASE_PATH="$(cd "${BASE}";pwd)"
-
+#!/bin/bash
+export BUILD_ID=bash_build_`date "+%s%3N"`
+BASE_PATH="${BASH_SOURCE-$0}"
+BASE_PATH="$(dirname "${BASE_PATH}")"
+BASE_PATH="$(cd "${BASE_PATH}";pwd)"
+BASE_PATH=${path}/..
+BASE_PATH="$(cd "${BASE_PATH}";pwd)"
+echo "BASE_PATH:${BASE_PATH}"
+cd ${BASE_PATH}
 case "`uname`" in
     Linux)
 		linux=true
@@ -414,39 +415,85 @@ case "`uname`" in
 		;;
 esac
 
-APP_NAME=jenkins-dev
-CONF=${BASE_PATH}/conf/config.properties
-LOG=${BASE_PATH}/logs/${APP_NAME}.log
-PID=${BASE_PATH}/data/${APP_NAME}.pid
-HTTP_PORT=`sed '/http.port/!d;s/.*=//' $CONF | tr -d '\r'`
-SERVER_IP=`ifconfig -a|grep inet|grep -v 127.0.0.1|grep -v 0.0.0.0|grep -v inet6|awk '{print $2}'|tr -d "addr:"`
+function localIP() {
+    case "`uname -v`" in
+        *Darwin*)
+         server_ip=`echo "show State:/Network/Global/IPv4" | scutil | grep PrimaryInterface | awk '{print $3}' | xargs ifconfig | grep inet | grep -v inet6 | awk '{print $2}'`
+         ;;
+        *Ubuntu*)
+        server_ip=`ifconfig -a|grep inet|grep -v 127.0.0.1|grep -v 0.0.0.0|grep -v 192.168|grep -v inet6|grep -v 0.1|awk '{print $2}'`
+		 ;;
+        *)
+		server_ip=`ip route get 1 | awk '{print $NF;exit}'`
+         ;;
+    esac
+  	echo ${server_ip}
+}
 
-if [ -f $PID ] ; then
-	kid=`cat $PID`
+function opts(){
+	eval A='('$*')'
+	for i in ${!A[*]}
+	do
+		OPT=${A[$i]}
+		if [[ $OPT == -D* ]];then
+			JAVA_OPTS=" $JAVA_OPTS $OPT"
+			unset A[$i]
+		fi
+	done
+	echo ${JAVA_OPTS}
+}
+
+function active(){
+	eval A='('$*')'
+	for i in ${!A[*]}
+	do
+		OPT=${A[$i]}
+		if [[ $OPT == -Dspring.profiles.active* ]];then
+			ENV_ACTIVE=${OPT##*=}
+		fi
+	done
+	echo ${ENV_ACTIVE}
+}
+
+CONF=${BASE_PATH}/config/application.properties
+ENV_ACTIVE=`active $*`
+if [ -n "${ENV_ACTIVE}" ] ; then
+	echo "ENV:${ENV_ACTIVE}"
+	sed -i "s#^spring.profiles.active=.*#spring.profiles.active=$(echo ${ENV_ACTIVE})#g" $CONF
 fi
 
-if [ -e $kid -a -n $kid ] ; then
-	echo [`hostname -i`][`uname`] ${APP_NAME} process [$kid] is Running!
-	kill -9 $kid;
-fi
+SPRING_BOOT=platform-manager-svc
+LOG_CONF=${BASE_PATH}/config/log4j2.properties
+ENV_NAME=`sed '/spring.profiles.active/!d;s/.*=//' $CONF | tr -d '\r'`
+echo "ENV_ACTIVE:${ENV_NAME}"
+APP_NAME=${SPRING_BOOT}-${ENV_NAME//,/_}
+HTTP_PORT=`sed '/server.port/!d;s/.*=//' $CONF | tr -d '\r'`
+SERVER_IP=`localIP`
 
 if [ -n "${APP_NAME}" ] ; then
 	kid=`ps -ef |grep ${APP_NAME}|grep -v grep|awk '{print $2}'`
 	echo [${SERVER_IP}]pid[$kid] from `uname` system process!
 fi
 
-if [ -n $kid ] ; then
-	echo [`hostname -i`|`uname`] ${APP_NAME} process [$kid] is Running!
+if [ -n "$kid" ] ; then
+	echo [${SERVER_IP}] ${APP_NAME} process [$kid] is Running!
 	kill -9 $kid;
+	sleep 5;
 fi
 
-if [ -f $LOG ] ; then
-	rm -rf ${BASE_PATH}/logs/*
-	rm -rf $PID
+if [ -n "${HTTP_PORT}" -a ! -z "${HTTP_PORT}" ] ; then
+	occupy=`netstat -ano|grep -v grep|grep ${HTTP_PORT}|grep 'LISTEN'`
+	if [ -n "$occupy" ] ; then
+		echo [${SERVER_IP}] Port[${HTTP_PORT}] is occupied!
+		echo $occupy
+		exit 1
+	fi
 fi
 
 if [ ! -d ${BASE_PATH}/logs ] ; then
 	mkdir -p ${BASE_PATH}/logs
+else
+	rm -rf ${BASE_PATH}/logs/*
 fi
 
 if [ ! -d ${BASE_PATH}/data ] ; then
@@ -458,8 +505,8 @@ if [ "$JAVA_HOME" != "" ]; then
 else
   JAVA=java
 fi
-JAVA_ENV="-server -Xms512M -Xmx512M -Xss1m "
-JAVA_OPTS="$JAVA_ENV -DAPP_NAME=${APP_NAME} -XX:+UseConcMarkSweepGC -XX:CMSInitiatingOccupancyFraction=75 -XX:+UseCMSInitiatingOccupancyOnly -XX:+AlwaysPreTouch -Djava.awt.headless=true -Dfile.encoding=UTF-8 -Djna.nosys=true -Djdk.io.permissionsUseCanonicalPath=true -Dio.netty.noUnsafe=true -Dio.netty.noKeySetOptimization=true -Dio.netty.recycler.maxCapacityPerThread=0 -Dlog4j.shutdownHookEnabled=false -Dlog4j2.disable.jmx=true -Dlog4j.skipJansi=true -XX:+HeapDumpOnOutOfMemoryError "
+JAVA_ENV="`opts $*` -server -Xms512M -Xmx512M -Xss1m"
+JAVA_OPTS="$JAVA_ENV -DAPP_NAME=${APP_NAME} -Dbase.path=${BASE_PATH} -XX:+UseConcMarkSweepGC -XX:CMSInitiatingOccupancyFraction=75 -XX:+UseCMSInitiatingOccupancyOnly -XX:+AlwaysPreTouch -Djava.awt.headless=true -Dfile.encoding=UTF-8 -Djna.nosys=true -Djdk.io.permissionsUseCanonicalPath=true -Dio.netty.noUnsafe=true -Dio.netty.noKeySetOptimization=true -Dio.netty.recycler.maxCapacityPerThread=0 -Dlog4j.shutdownHookEnabled=false -Dlog4j2.disable.jmx=true -Dlog4j.skipJansi=true -XX:+HeapDumpOnOutOfMemoryError "
 
 for i in "${BASE_PATH}"/lib/*.jar
 do
@@ -468,33 +515,39 @@ done
 
 if [ -e $CONF -a -d ${BASE_PATH}/logs ]
 then
+	set timeout 60
 	echo -------------------------------------------------------------------------------------------
+	echo ------$JAVA_OPTS
 	cd ${BASE_PATH}
-	
 	for file in "${BASE_PATH}"/*.jar
 	do
 	    file=${file##*/}
 	    filename=${file%.*}
-	    echo -----------------file=${file},filename=${filename}------------------
-	    if [[ $filename =~ $APP_NAME ]]; then
+	    if [[ $file == *-sources.jar ]];then
+	    	continue;
+	    fi
+	    app=$file
+	    echo -----------------file=${file},filename=${filename},app=$app------------------
+	    if [[ $filename =~ $SPRING_BOOT ]]; then
 	    	app=$file
 	    	echo app jar:$app
 	    	break;
 	    fi
 	done
 	
-	echo ${APP_NAME} Starting ...
-	$JAVA $JAVA_OPTS -classpath .:$CLASSPATH -cp $app:"${BASE_PATH}"/*.jar com.devzy.share.Application -spring.config.location=$CONF >$log 2>&1 &
-	echo $! > $PID
+	CLASSPATH="${BASE_PATH}/config:$CLASSPATH";
 	
+	echo ${APP_NAME} Starting ...
+	$JAVA $JAVA_OPTS -classpath .:$CLASSPATH -jar $app ${A[*]} --logging.config=$LOG_CONF >/dev/null 2>${BASE_PATH}/logs/error.log &
+	echo ${APP_NAME} Finish ...
 	DEV_LOOPS=0;
 	while(true);
 	do
 		sleep 5;
 		if $linux; then
-			kpid=`ps -C java -f --width 1000|grep "${APP_NAME}"|grep -v "${kid}"|grep -v grep|awk '{print $2}'`
+			kpid=`ps -ef|grep java|grep "${APP_NAME}"|grep -v grep|awk '{print $2}'`
 		else 
-			kpid=`ps -C java -f --width 1000|grep "${APP_NAME}"|grep -v grep|awk '{print $2}'`
+			kpid=`ps -ef|grep java|grep "${APP_NAME}"|grep -v grep|awk '{print $2}'`
 		fi
 		
 		if [ "${kpid}" != "" ] ; then
@@ -507,7 +560,7 @@ then
 			break;
 		else
 			let DEV_LOOPS=${DEV_LOOPS}+1;
-			export DEV_LOOPS;
+			printf "...";
 		fi
 	done;
 	
@@ -515,11 +568,11 @@ then
 		echo "=========>`hostname`(${SERVER_IP}):${APP_NAME}[pid:${kpid}]STARTUP SUCCESS!"
 	else
 		echo "=========>`hostname`(${SERVER_IP}):${APP_NAME}[pid:${kpid}]STARTUP FAIL!"
+		exit 1
 	fi
+	echo -------------------------------------------------------------------------------------------
 else
-	echo "${APP_NAME} config($CONF) Or logs direction is not exist,please create first!"
-	rm -rf $PID
+	echo "${APP_NAME} config([$ENV_NAME]$CONF) Or logs direction is not exist,please create first!"
+	exit 1
 fi
-
-
 ```
