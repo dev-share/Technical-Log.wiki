@@ -60,7 +60,7 @@ yum --enablerepo=elrepo-kernel install kernel-ml
 yum install kmod-r8168
 yum --disablerepo=\* --enablerepo=elrepo install kmod-nvidia
 ```
-# 二、第三方环境
+# 二、第三方软件
 ## 1.jdk安装openjdk
 ```
 yum install -y java-1.8.0-openjdk.x86_64
@@ -75,7 +75,14 @@ yum install -y java-1.8.0-openjdk.x86_64
  # 找对应版本安装如下
  yum install -y java-1.8.0-openjdk-devel.x86_64
 ```
-## 2.docker
+## 2.Docker安装
+```
+yum install -y yum-utils
+yum-config-manager --add-repo https://download.docker.com/linux/centos/docker-ce.repo
+yum install docker-ce docker-ce-cli containerd.io
+```
+# 三、应用
+## 1.docker
 - docker镜像更改
 ```
 yum remove docker docker-client docker-client-latest docker-common docker-latest docker-latest-logrotate docker-logrotate docker-selinux docker-engine-selinux  docker-engine
@@ -151,3 +158,4 @@ docker rmi -f $(docker images -a|grep -v grep|grep "none"| awk '{print $3}')
 #docker服务重启
 systemctl restart  docker
 ```
+# 四、问题
