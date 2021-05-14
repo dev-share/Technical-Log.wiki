@@ -8,7 +8,7 @@ wget http://mirrors.aliyun.com/repo/Centos-7.repo -O CentOS7-Base-aliyun.repo
 ```
 yum clean all 
 yum makecache 
-yum update
+yum update -y
 yum upgrade
 ```
 ## 3.常用插件
