@@ -185,11 +185,11 @@ docker service create \
 --mount type=bind,src=//var/run/docker.sock,dst=/var/run/docker.sock \
 --mount type=bind,src=//opt/portainer,dst=/data \
 --label com.docker.stack.namespace=dbs \
-portainer/portainer-ce:2.1.1  \
+portainer/portainer-ce:2.5.0  \
 -H unix:///var/run/docker.sock
 
 #更新镜像
-docker service update --image portainer/portainer-ce:2.1.1 portainer
+docker service update --image portainer/portainer-ce:2.5.0 portainer
 ```
 > 注：错误信息： invalid mount config for type "bind": bind source path does not exist: //opt/portainer，其解决办法：
 ```
