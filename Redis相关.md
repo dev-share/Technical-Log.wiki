@@ -68,6 +68,26 @@ done
 redis-cli --cluster create 172.21.32.36:6379 172.21.32.36:6389 172.21.32.37:6379 172.21.32.37:6389 172.21.32.38:6379 172.21.32.38:6389 --cluster-replicas 1
 
 ```
+
+##### - 配置优化
+```conf
+tcp-keepalive 300
+timeout 30
+repl-ping-slave-period 60
+hz 1
+repl-timeout 60
+rdbchecksum  no
+dbfilename dump.rdb
+save 900 1
+save 300 10
+save 60 10000
+appendonly no
+appendfilename dump.aof
+appendfsync no
+no-appendfsync-on-rewrite no
+auto-aof-rewrite-percentage 100
+auto-aof-rewrite-min-size 256mb
+```
 ##### - 添加集群节点
 ```
 #添加主节点(将172.21.32.36:6379加入172.21.32.37:6379集群中)
