@@ -737,4 +737,28 @@ Error OS signal received(Internal error, programming error or missing error
 ```
 DataMemory 过大导致，其大小*3(管理节点、数据节点、SQL节点)后不能超过free -h 中free的大小
 ```
+- 问题6：
+```
+集群在使用一段时间后无法创建表，增加字段或者增加索引
+```
+解决办法： 
+```
+	创建集群时，在cluster.cnf中配置了相关的一些参数，如下：
+ 
+	1、参数含义如下：
+	MaxNoOfTables=20320	最大可创建表的数量
+	MaxNoOfAttributes=100000	最大可创建属性数量
+	MaxNoOfOrderedIndexes=3072	最大可创建索引数量
+	2、可通过如下命令查看当前集群的参数配置，命令会返回当前所有节点配置的值
+	ndb_config -q MaxNoOfTables
+	ndb_config -q MaxNoOfAttributes
+	ndb_config -q MaxNoOfOrderedIndexes
+	3、修改配置：
+	修改配置前请注意备份数据（SQL脚本或每个节点的mysql文件夹）；
+	停止当前所有的管理节点；
+	修改参数配置（具体参数值的大小可根据实际的环境配置和需求进行调整）；
+	重新启动管理节点：ndb_mgmd -f /usr/local/mysql/mysql-cluster/cluster.cnf –initial
+	管理节点启动后使用第二步的命令查看参数是否生效
+	最后再执行mysql.sh重启其余的节点
 
+```
