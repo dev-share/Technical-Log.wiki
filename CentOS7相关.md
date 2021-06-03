@@ -6,6 +6,7 @@ wget http://mirrors.aliyun.com/repo/Centos-7.repo -O CentOS7-Base-aliyun.repo
 ```
 ## 2.更新数据源
 ```
+rm -rf /var/cache/yum/*
 yum clean all 
 yum makecache 
 yum update -y
