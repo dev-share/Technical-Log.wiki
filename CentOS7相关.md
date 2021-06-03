@@ -10,7 +10,7 @@ rm -rf /var/cache/yum/*
 yum clean all 
 yum makecache 
 yum update -y
-yum upgrade
+yum upgrade -y
 ```
 ## 3.常用插件
 ```
