@@ -14,6 +14,8 @@ sed -i 's/\r//' conf/*.properties
 > 修改xml文件
 ```vim
 sed -i "s/<version>$(echo $version)</<version>$(echo $latest)</" pom.xml
+
+sed -i "s#<version>.*#<version>$(echo $latest)</version>#" pom.xml
 ```
 #### 3. 删除配置文件行
 ```bash
