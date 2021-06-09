@@ -3,6 +3,7 @@
 ```bash
 canal_destination=`sed '/canal.destination/!d;s/.*=//' $base/conf/example.properties | tr -d '\r'`
 canal_destination=`sed '/canal.destination/!d;s/canal.destination=//' $base/conf/example.properties | tr -d '\r'`
+web_sersion=sed '/\"version\"/!d;s/.*://' package.json | tr -d '[:space:]|\"|\,'
 ```
 #### 2. 配置文件属性赋值
 ```bash
