@@ -8,6 +8,7 @@ web_sersion=sed '/\"version\"/!d;s/.*://' package.json | tr -d '[:space:]|\"|\,'
 #### 2. 配置文件属性赋值
 ```bash
 sed -i "s#^canal.destination=.*#canal.destination=$(echo $canal_destination)#g" conf/example.properties
+sed -i "s#\"version\":.*#\"version\": \"$(echo $version)\",#g" package.json
 sed -i 's/\r//' conf/*.properties
 ```
 > 修改xml文件
