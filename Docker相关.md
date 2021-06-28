@@ -178,15 +178,16 @@ docker node inspect `hostname -s`
 ### 9. Portainer集群管理
 A. 创建/opt/portainer目录，构建服务
 ```
-mkdir /opt/portainer
+rm -rf /opt/portainer && mkdir -p /opt/portainer
+docker service rm portainer
 docker service create \
---name portainer\
+--name portainer \
 --publish 9000:9000 \
 --replicas=1 \
---constraint 'node.role == manager' \
 --mount type=bind,src=//var/run/docker.sock,dst=/var/run/docker.sock \
 --mount type=bind,src=//opt/portainer,dst=/data \
---label com.docker.stack.namespace=dbs \
+--container-label com.docker.stack.namespace=swarm \
+--label com.docker.stack.namespace=swarm \
 portainer/portainer-ce:2.6.0  \
 -H unix:///var/run/docker.sock
 
