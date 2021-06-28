@@ -57,9 +57,11 @@ cat kafka-stack2.yml | docker stack deploy --compose-file - kz
 ```
 7. docker镜像保存或加载
 ```
-docker save kafkamanager/kafka-manager  -o  /home/kafka-manager.tar
+docker commit -m "redmine bak" 7d6bdfdfed0f redmine:3.4.13
+#7d6bdfdfed0f为运行容器ID， redmine:3.4.13为容器镜像标签
+docker save -o redmine-v3.4.13.tar redmine:3.4.13
 cd /home
-docker load -i kafka-manager.tar 
+docker load -i redmine-v3.4.13.tar
 ```
 8. 查看容器进程与服务
 ```
