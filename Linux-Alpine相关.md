@@ -76,7 +76,7 @@ apk add --no-cache net-tools sysstat htop glances zip gzip curl ca-certificates 
 ```
 - JDK安装
 ```vim
-apk add --no-cache openjdk-8-jdk-headless openjdk-8-jdk gedit
+apk add --no-cache openjdk8 gedit
 ```
 ## 6.Docker升级
 ```
