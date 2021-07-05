@@ -81,7 +81,7 @@ apk add --no-cache openjdk8 gedit
 ## 6.Docker升级
 ```
 service docker stop
-apk del --purge -f docker-ce
+apk del --purge -f docker
 rm -rf /usr/share/bash-completion/completions/docker
 rm -rf /usr/bin/docker*
 rm -rf /usr/libexec/docker
@@ -129,7 +129,7 @@ curl -fsSL "https://download.docker.com/linux/ubuntu/gpg" | apt-key add
 #echo "deb [arch=amd64] https://download.docker.com/linux/ubuntu eoan stable" > /etc/apt/sources.list.d/docker.list
 echo "deb [arch=amd64] https://download.docker.com/linux/ubuntu focal stable" > /etc/apt/sources.list.d/docker.list
 apk update
-apk add --no-cache --allow-untrusted docker-ce
+apk add --no-cache --allow-untrusted docker
 docker version
 ```
 
