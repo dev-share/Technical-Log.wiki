@@ -122,13 +122,6 @@ curl -fsSL https://get.docker.com/ | sh
 ```
 ```
 apk update
-apk add --no-cache --allow-untrusted apt-transport-https ca-certificates curl
-curl -fsSL "https://download.docker.com/linux/ubuntu/gpg" | apt-key add
-#echo "deb [arch=amd64] https://download.docker.com/linux/ubuntu bionic stable" > /etc/apt/sources.list.d/docker.list
-#echo "deb [arch=amd64] https://download.docker.com/linux/ubuntu disco stable" > /etc/apt/sources.list.d/docker.list
-#echo "deb [arch=amd64] https://download.docker.com/linux/ubuntu eoan stable" > /etc/apt/sources.list.d/docker.list
-echo "deb [arch=amd64] https://download.docker.com/linux/ubuntu focal stable" > /etc/apt/sources.list.d/docker.list
-apk update
 apk add --no-cache --allow-untrusted docker
 docker version
 ```
@@ -136,7 +129,7 @@ docker version
 # 二、第三方软件
 ## 1.FTP安装
 ```vim
-apt-get install -y vsftpd
+apk add --no-cache --allow-untrusted vsftpd
 ```
 修改配置(/etc/vsftpd.conf)
 ```vim
