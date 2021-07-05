@@ -3,16 +3,14 @@
 Alpine Linux 是一个面向安全，轻量级的基于musl libc与busybox项目的Linux发行版。
 ##### 查看系统版本
 ```
-lsb_release -a
+cat /etc/alpine-release
 ```
 输出
 ```
-root@server:~# lsb_release -a
-No LSB modules are available.
-Distributor ID:	Ubuntu
-Description:	Ubuntu 20.04.1 LTS
-Release:	20.04
-Codename:	focal
+alpine:~# uname -a
+Linux alpine 5.10.43-0-lts #1-Alpine SMP Fri, 11 Jun 2021 07:41:12 +0000 x86_64 Linux
+alpine:~# cat /etc/alpine-release
+3.14.0
 ```
 ```
 vim /etc/apk/repositories
@@ -63,7 +61,7 @@ apk search -v -d 'docker' #通过描述文件查找特定的软件包
 ```
 > 卸载软件
 ```
-apk del --purge -y xxx
+apk del --purge xxx
 ```
 > 系统升级
 ```
@@ -73,17 +71,17 @@ apk add --upgrade  --no-cache  --allow-untrusted busybox
 ## 3.通用插件
 - 常用插件
 ```vim
-apk add --no-cache -y net-tools sysstat htop glances zip gzip curl aptitude apt-transport-https ca-certificates mercurial  nfs-common dos2unix
+apk add --no-cache net-tools sysstat htop glances zip gzip curl aptitude apt-transport-https ca-certificates mercurial  nfs-common dos2unix
 
 ```
 - JDK安装
 ```vim
-apk add --no-cache -y openjdk-8-jdk-headless openjdk-8-jdk gedit
+apk add --no-cache openjdk-8-jdk-headless openjdk-8-jdk gedit
 ```
 ## 6.Docker升级
 ```
-systemctl stop docker
-apt-get autoremove --purge -y docker-ce
+service docker stop
+apk del --purge -f docker-ce
 rm -rf /usr/share/bash-completion/completions/docker
 rm -rf /usr/bin/docker*
 rm -rf /usr/libexec/docker
@@ -123,18 +121,15 @@ systemctl daemon-reload
 curl -fsSL https://get.docker.com/ | sh
 ```
 ```
-apt-get update
-apt-get install -y apt-transport-https ca-certificates curl
+apk update
+apk add --no-cache --allow-untrusted apt-transport-https ca-certificates curl
 curl -fsSL "https://download.docker.com/linux/ubuntu/gpg" | apt-key add
 #echo "deb [arch=amd64] https://download.docker.com/linux/ubuntu bionic stable" > /etc/apt/sources.list.d/docker.list
 #echo "deb [arch=amd64] https://download.docker.com/linux/ubuntu disco stable" > /etc/apt/sources.list.d/docker.list
 #echo "deb [arch=amd64] https://download.docker.com/linux/ubuntu eoan stable" > /etc/apt/sources.list.d/docker.list
 echo "deb [arch=amd64] https://download.docker.com/linux/ubuntu focal stable" > /etc/apt/sources.list.d/docker.list
-apt-get update
-apt-get install -y --no-install-recommends docker-ce
-#apt-get install -y --no-install-recommends containerd
-#apt-get install -y --no-install-recommends docker-ce  docker-ce-cli containerd
-#systemctl daemon-reload & systemctl restart containerd & systemctl restart docker
+apk update
+apk add --no-cache --allow-untrusted docker-ce
 docker version
 ```
 
