@@ -49,49 +49,36 @@ http://mirrors.cloud.tencent.com/alpine/v3.14/community/
 ```
 ## 2.软件更新/系统全部更新
 ```
+rm -rf /var/cache/apk/
+rm -rf /var/lib/apk/
+rm -rf /etc/apk/cache
 apk update && apk upgrade
 ```
-> 系统清理
+> 系统搜索
 ```
-apt-get autoremove -y
-apt-get autoclean -y
+apk search #查找所有可用软件包
+apk search -v #查找所有可用软件包及其描述内容
+apk search -v 'acf*' #通过软件包名称查找软件包
+apk search -v -d 'docker' #通过描述文件查找特定的软件包
 ```
 > 卸载软件
 ```
-apt-get autoremove --purge -y xxx
+apk del --purge -y xxx
 ```
 > 系统升级
 ```
-apt-get dist-upgrade -y
-do-release-upgrade
-或
-apt upgrade -y
-do-release-upgrade --allow-third-party -q -d
+apk add --upgrade  --no-cache  --allow-untrusted busybox 
 ```
-> 若版本不是LTS，无法升级则修改源为低版本的LTS再升级
-- 关闭防火墙：通过crontab -e添加@reboot systemctl stop ufw  > /dev/null 2>&1进行关闭（/var/spool/cron/crontabs/root）
+
 ## 3.通用插件
 - 常用插件
 ```vim
-apt-get install -y net-tools sysstat htop glances zip gzip curl aptitude apt-transport-https ca-certificates mercurial  nfs-common dos2unix
+apk add --no-cache -y net-tools sysstat htop glances zip gzip curl aptitude apt-transport-https ca-certificates mercurial  nfs-common dos2unix
 
 ```
 - JDK安装
 ```vim
-apt-get install -y openjdk-8-jdk-headless openjdk-8-jdk gedit
-```
-## 4.兼容依赖安装
-```
-curl -sSL https://get.docker.com/ | sh
-aptitude install -y docker.io
-```
-> 事件说明
-- aptitude也会想apt那样检测到依赖冲突，然后给出一个解决方案将会自动降级安装依赖的软件（如果是一系列软件版本过高的话），这个时候选择同意基本都可以安装成功,不过唯一美中不足的问题在于，这样安装之后的软件版本会比较低,不过好在确实可以用了。
-- aptitude在删除一个包时，会同时删除本身所依赖的包。这样，系统中不会残留无用的包，整个系统更为干净
-## 5.彩蛋小货车
-```
-apt-get install sl
-sl
+apk add --no-cache -y openjdk-8-jdk-headless openjdk-8-jdk gedit
 ```
 ## 6.Docker升级
 ```
@@ -150,45 +137,7 @@ apt-get install -y --no-install-recommends docker-ce
 #systemctl daemon-reload & systemctl restart containerd & systemctl restart docker
 docker version
 ```
-## 7.K8S升级
-```
-ufw disable
-swapoff -a
-```
-```
-apt-get update
-apt-get install -y apt-transport-https ca-certificates curl
-curl -fsSL "https://mirrors.aliyun.com/kubernetes/apt/doc/apt-key.gpg" | apt-key add
-echo "deb https://mirrors.aliyun.com/kubernetes/apt/ kubernetes-yakkety main" > /etc/apt/sources.list.d/kubernetes.list
-apt-get update
-apt-get install -y kubelet kubeadm kubectl
-```
-## 8.Microk8s升级
-```
-snap install microk8s --classic 
-microk8s.start
-microk8s.stop
-```
-> 如启动不起来
-```
-#修改pod的sandbox
-pod的sandbox 默认是 k8s.gcr.io/pause:3.1，这个镜像是无法获取的。需要将sandbox修改为国内可以获取的镜像。
 
-修改/var/snap/microk8s/current/args/kubelet。 添加--pod-infra-container-image=s7799653/pause:3.1
-修改/var/snap/microk8s/current/args/containerd-template.toml的plugins -> plugins.cri -> sandbox_image为s7799653/pause:3.1
-重启服务 
-```
-## 9.K3S升级
-```
-curl -sfL https://get.k3s.io | sh -
-```
-```
-#看一下执行命令
-
-```
-```
- kubectl get nodes
-```
 # 二、第三方软件
 ## 1.FTP安装
 ```vim
