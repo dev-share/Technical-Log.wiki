@@ -113,12 +113,8 @@ rm -rf /etc/systemd/system/*/containerd*
 rm -rf /etc/containerd
 rm -rf /run/containerd
 rm -rf /opt/containerd
-systemctl daemon-reload
-#apt-get purge docker.io
 # find / -name docker*
-# apt-get install -y docker.io
-# apt-get remove docker docker-engine docker.io containerd runc
-curl -fsSL https://get.docker.com/ | sh
+
 ```
 ```
 apk update
