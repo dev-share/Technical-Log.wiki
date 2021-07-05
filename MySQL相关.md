@@ -331,8 +331,8 @@ log_bin_trust_function_creators =1
 
 eq_range_index_dive_limit=100000
 
-tmp_table_size  =256M
-max_heap_table_size     = 256M
+tmp_table_size = 1G
+max_heap_table_size = 1G
 
 max_prepared_stmt_count=16382
 # 0-8M,default:1K
