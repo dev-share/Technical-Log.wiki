@@ -123,6 +123,8 @@ curl -fsSL https://get.docker.com/ | sh
 ```
 apk update
 apk add --no-cache --allow-untrusted docker
+rc-update add docker boot
+service docker start
 docker version
 ```
 
