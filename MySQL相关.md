@@ -47,7 +47,7 @@ source /home/user/db2.sql;
 select concat('KILL ',id,';') from information_schema.processlist  into outfile '/home/kill_sql.sql';
 source /home/kill_sql.sql
 ```
-# MySQL集群
+# 三.MySQL集群
 ## 3.MySQL
 > 卸载
 ```
@@ -419,7 +419,7 @@ chmod +x /etc/init.d/mysql
 ```
 > 启动报错：Could not open unix socket lock file /tmp/mysql.sock.lock 则删除/tmp/mysql*
 
-# 三.MySQL常见
+# 四.MySQL常见
 1. 查询表名
 ```sql
 select table_name from information_schema.tables where table_schema='database1' and table_name not in('table1')
