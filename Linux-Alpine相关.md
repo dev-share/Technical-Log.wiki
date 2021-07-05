@@ -1,24 +1,6 @@
 # 一、系统
 ## 1.源镜像配置
-OS | Vesion |  Image  | LTS
--|-|-|-
-Ubuntu | 22.04 | -| √
-Ubuntu | 21.10 | -| x
-Ubuntu | 21.04 | hirsute| x
-Ubuntu | 20.10 | groovy | x
-Ubuntu | 20.04 | focal | √
-Ubuntu | 19.10 | eoan | x
-Ubuntu | 19.04 | disco | x
-Ubuntu | 18.10 | cosmic | x
-Ubuntu | 18.04 | bionic | √
-Ubuntu | 17.10 | artful | x
-Ubuntu | 17.04 | zesty  | x
-Ubuntu | 16.10 | yakkety| x
-Ubuntu | 16.04 | xenial | √
-Ubuntu | 15.10 | wily   | x
-Ubuntu | 15.04 | vivid  | x
-Ubuntu | 14.04 | trusty | √
-Ubuntu | 12.04 | precise | √
+Alpine Linux 是一个面向安全，轻量级的基于musl libc与busybox项目的Linux发行版。
 ##### 查看系统版本
 ```
 lsb_release -a
@@ -33,110 +15,41 @@ Release:	20.04
 Codename:	focal
 ```
 ```
-vim /etc/apt/sources.list
+vim /etc/apk/repositories
 ```
-> 默认源：http://archive.ubuntu.com/ubuntu
-### v16.04
+### v3.12
 ```
-# tsinghua
-deb https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ xenial main restricted universe multiverse
-deb https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ xenial-updates main restricted universe multiverse
-deb https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ xenial-backports main restricted universe multiverse
-deb https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ xenial-security main restricted universe multiverse
-# deb https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ xenial-proposed main restricted universe multiverse
+http://mirrors.tuna.tsinghua.edu.cn/alpine/v3.12/main/
+http://mirrors.tuna.tsinghua.edu.cn/alpine/v3.12/community/
+http://mirrors.aliyun.com/alpine/v3.12/main/
+http://mirrors.aliyun.com/alpine/v3.12/community/
+http://mirrors.cloud.tencent.com/alpine/v3.12/main/
+http://mirrors.cloud.tencent.com/alpine/v3.12/community/
 
-# aliyun
-deb http://mirrors.aliyun.com/ubuntu/ xenial main
-deb http://mirrors.aliyun.com/ubuntu/ xenial-updates main
-deb http://mirrors.aliyun.com/ubuntu/ xenial universe
-deb http://mirrors.aliyun.com/ubuntu/ xenial-updates universe
-deb http://mirrors.aliyun.com/ubuntu/ xenial-security main
-deb http://mirrors.aliyun.com/ubuntu/ xenial-security universe
 ```
-### v18.04
+### v3.13
 ```
-# tsinghua
-deb https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ bionic main restricted universe multiverse
-deb https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ bionic-updates main restricted universe multiverse
-deb https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ bionic-backports main restricted universe multiverse
-deb https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ bionic-security main restricted universe multiverse
-# deb https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ bionic-proposed main restricted universe multiverse
+http://mirrors.tuna.tsinghua.edu.cn/alpine/v3.13/main/
+http://mirrors.tuna.tsinghua.edu.cn/alpine/v3.13/community/
+http://mirrors.aliyun.com/alpine/v3.13/main/
+http://mirrors.aliyun.com/alpine/v3.13/community/
+http://mirrors.cloud.tencent.com/alpine/v3.13/main/
+http://mirrors.cloud.tencent.com/alpine/v3.13/community/
 
-# aliyun
-deb http://mirrors.aliyun.com/ubuntu/ bionic main restricted universe multiverse
-deb http://mirrors.aliyun.com/ubuntu/ bionic-security main restricted universe multiverse
-deb http://mirrors.aliyun.com/ubuntu/ bionic-updates main restricted universe multiverse
-deb http://mirrors.aliyun.com/ubuntu/ bionic-proposed main restricted universe multiverse
-deb http://mirrors.aliyun.com/ubuntu/ bionic-backports main restricted universe multiverse
 ```
-### v19.04
+### v3.14
 ```
-# tsinghua
-deb https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ disco main restricted universe multiverse
-deb https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ disco-updates main restricted universe multiverse
-deb https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ disco-backports main restricted universe multiverse
-deb https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ disco-security main restricted universe multiverse
-# deb https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ disco-proposed main restricted universe multiverse
+http://mirrors.tuna.tsinghua.edu.cn/alpine/v3.14/main/
+http://mirrors.tuna.tsinghua.edu.cn/alpine/v3.14/community/
+http://mirrors.aliyun.com/alpine/v3.14/main/
+http://mirrors.aliyun.com/alpine/v3.14/community/
+http://mirrors.cloud.tencent.com/alpine/v3.14/main/
+http://mirrors.cloud.tencent.com/alpine/v3.14/community/
 
-# aliyun
-deb http://mirrors.aliyun.com/ubuntu/ disco main restricted universe multiverse
-deb http://mirrors.aliyun.com/ubuntu/ disco-security main restricted universe multiverse
-deb http://mirrors.aliyun.com/ubuntu/ disco-updates main restricted universe multiverse
-deb http://mirrors.aliyun.com/ubuntu/ disco-proposed main restricted universe multiverse
-deb http://mirrors.aliyun.com/ubuntu/ disco-backports main restricted universe multiverse
-```
-### v19.10
-```
-# tsinghua
-deb https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ eoan main restricted universe multiverse
-deb https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ eoan-updates main restricted universe multiverse
-deb https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ eoan-backports main restricted universe multiverse
-deb https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ eoan-security main restricted universe multiverse
-# deb https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ eoan-proposed main restricted universe multiverse
-
-# aliyun
-deb http://mirrors.aliyun.com/ubuntu/ eoan main restricted universe multiverse
-deb http://mirrors.aliyun.com/ubuntu/ eoan-security main restricted universe multiverse
-deb http://mirrors.aliyun.com/ubuntu/ eoan-updates main restricted universe multiverse
-deb http://mirrors.aliyun.com/ubuntu/ eoan-proposed main restricted universe multiverse
-deb http://mirrors.aliyun.com/ubuntu/ eoan-backports main restricted universe multiverse
-```
-### v20.04
-```
-#tsinghua
-deb http://mirrors.tuna.tsinghua.edu.cn/ubuntu/ focal main restricted universe multiverse
-deb http://mirrors.tuna.tsinghua.edu.cn/ubuntu/ focal-updates main restricted universe multiverse
-deb http://mirrors.tuna.tsinghua.edu.cn/ubuntu/ focal-backports main restricted universe multiverse
-deb http://mirrors.tuna.tsinghua.edu.cn/ubuntu/ focal-security main restricted universe multiverse
-#deb http://mirrors.tuna.tsinghua.edu.cn/ubuntu/ focal-proposed main restricted universe multiverse
-
-#aliyun
-deb http://mirrors.aliyun.com/ubuntu/ focal main restricted universe multiverse
-deb http://mirrors.aliyun.com/ubuntu/ focal-security main restricted universe multiverse
-deb http://mirrors.aliyun.com/ubuntu/ focal-updates main restricted universe multiverse
-deb http://mirrors.aliyun.com/ubuntu/ focal-backports main restricted universe multiverse
-#deb http://mirrors.aliyun.com/ubuntu/ focal-proposed main restricted universe multiverse
-
-#tencent
-deb http://mirrors.cloud.tencent.com/ubuntu/ focal main restricted universe multiverse
-deb http://mirrors.cloud.tencent.com/ubuntu/ focal-security main restricted universe multiverse
-deb http://mirrors.cloud.tencent.com/ubuntu/ focal-updates main restricted universe multiverse
-deb http://mirrors.cloud.tencent.com/ubuntu/ focal-backports main restricted universe multiverse
-#deb http://mirrors.cloud.tencent.com/ubuntu/ focal-proposed main restricted universe multiverse
-
-# 163
-deb http://mirrors.163.com/ubuntu/ focal main restricted universe multiverse
-deb http://mirrors.163.com/ubuntu/ focal-security main restricted universe multiverse
-deb http://mirrors.163.com/ubuntu/ focal-updates main restricted universe multiverse
-deb http://mirrors.163.com/ubuntu/ focal-backports main restricted universe multiverse
-#deb http://mirrors.163.com/ubuntu/ focal-proposed main restricted universe multiverse
 ```
 ## 2.软件更新/系统全部更新
 ```
-apt-get clean all
-apt-get update --fix-missing
-apt list --upgradable
-apt-get dist-upgrade -y
+apk update && apk upgrade
 ```
 > 系统清理
 ```
