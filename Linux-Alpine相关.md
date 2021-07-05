@@ -71,7 +71,7 @@ apk add --upgrade  --no-cache  --allow-untrusted busybox
 ## 3.通用插件
 - 常用插件
 ```vim
-apk add --no-cache net-tools sysstat htop glances zip gzip curl aptitude apt-transport-https ca-certificates mercurial  nfs-common dos2unix
+apk add --no-cache net-tools sysstat htop glances zip gzip curl ca-certificates mercurial dos2unix nfs-utils libnfsidmap libnfs-dev
 
 ```
 - JDK安装
