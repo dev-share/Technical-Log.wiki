@@ -3,10 +3,10 @@
 ```
 /etc/docker/daemon.json
 {
-        "registry-mirrors": ["http://hub-mirror.c.163.com"],
-        "insecure-registries":["172.21.32.128:5000"],
-        "log-driver":"json-file",
-        "log-opts":{ "max-size" :"50m","max-file":"1"}
+       "registry-mirrors": ["http://172.21.27.31:6000"],
+       "insecure-registries":["172.21.27.31:5000","172.21.27.31:6000"],
+       "log-driver":"json-file",
+       "log-opts":{ "max-size" :"50m","max-file":"1"}
 }
 
 ```
