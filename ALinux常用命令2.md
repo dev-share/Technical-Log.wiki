@@ -111,6 +111,35 @@ pool time6.aliyun.com iburst
 pool time7.aliyun.com iburst
 # Use Ubuntu's ntp server as a fallback.
 pool ntp.aliyun.com
+# By default, exchange time with everybody, but don't allow configuration.
+restrict -4 default kod notrap nomodify nopeer noquery limited
+restrict -6 default kod notrap nomodify nopeer noquery limited
+
+# Local users may interrogate the ntp server more closely.
+restrict 172.21.27.31 nomodify notrap nopeer noquery
+restrict 127.0.0.1
+restrict ::1
+
+# Needed for adding pool entries
+#restrict source notrap nomodify noquery
+
+# Clients from this (example!) subnet have unlimited access, but only if
+# cryptographically authenticated.
+#restrict 192.168.123.0 mask 255.255.255.0 notrust
+restrict 172.21.27.0 mask 255.255.255.0 nomodify notrap
+
+server 172.21.27.31
+
+server 127.127.1.0 prefer
+fudge 127.127.1.0 stratum 10
+# If you want to provide time to your local subnet, change the next line.
+# (Again, the address is an example only.)
+#broadcast 192.168.123.255
+
+# If you want to listen to time broadcasts on your local subnet, de-comment the
+# next lines.  Please do this only if you trust everybody on the network!
+#disable auth
+#broadcastclient
 ```
 B. systemd-timesyncd服务
 > 配置 /etc/systemd/timesyncd.conf
