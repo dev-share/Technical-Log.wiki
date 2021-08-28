@@ -3,12 +3,18 @@
 ```
 /etc/docker/daemon.json
 {
+        "registry-mirrors": ["http://hub-mirror.c.163.com"],
+        "insecure-registries":["172.21.32.128:5000"],
+        "log-driver":"json-file",
+        "log-opts":{ "max-size" :"50m","max-file":"1"}
+}
+
+{
        "registry-mirrors": ["http://172.21.27.31:6000"],
        "insecure-registries":["172.21.27.31:5000","172.21.27.31:6000"],
        "log-driver":"json-file",
        "log-opts":{ "max-size" :"50m","max-file":"1"}
 }
-
 ```
 2. 删除容器和镜像
 ```
@@ -167,6 +173,12 @@ systemctl restart docker
 docker swarm leave --force
 # 再次加入集群
 ```
+> 错误信息：network sandbox join failed: subnet sandbox join failed for "10.0.1.0/24": error creating vxlan inte，解决方法：
+```
+ip -d link show | grep vx
+ip link delete vx-001001-i24o5
+# 再次加入集群
+```
 ### 8. 增加节点标签
 ```
 docker node update --label-add hostname=`hostname -s` `hostname -s`
@@ -188,11 +200,11 @@ docker service create \
 --mount type=bind,src=//opt/portainer,dst=/data \
 --container-label com.docker.stack.namespace=swarm \
 --label com.docker.stack.namespace=swarm \
-portainer/portainer-ce:2.6.0  \
+portainer/portainer-ce:2.6.3  \
 -H unix:///var/run/docker.sock
 
 #更新镜像
-docker service update --image portainer/portainer-ce:2.6.0 portainer
+docker service update --image portainer/portainer-ce:2.6.3 portainer
 ```
 > 注：错误信息： invalid mount config for type "bind": bind source path does not exist: //opt/portainer，其解决办法：
 ```
