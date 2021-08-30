@@ -7,9 +7,8 @@ error processing package dbconfig-common (--configure):
 ```
 解决办法：
 ```
-cd /var/lib/dpkg
-mv info info.bak
-mkdir info 
+rm -rf /var/lib/dpkg/info
+mkdir -p /var/lib/dpkg/info
 apt-get upgrade -y
 apt-get install -f
 ```
