@@ -1,4 +1,4 @@
-### 问题1：
+### 问题1：error processing archive xxx (--install): 或error processing package xxx (--configure)
 ```
 dpkg: error while cleaning up:
 [dpkg]error processing archive rexray_0.9.1-1_amd64.deb (--install):
@@ -7,12 +7,13 @@ error processing package dbconfig-common (--configure):
 ```
 解决办法：
 ```
-rm -rf /var/lib/dpkg/info
-mkdir -p /var/lib/dpkg/info
+cd /var/lib/dpkg
+mv info info.bak
+mkdir info 
 apt-get upgrade -y
 apt-get install -f
 ```
-### 问题2：
+### 问题2：清除buffer/cache
 ```
 清除buffer/cache
 ```
@@ -27,7 +28,7 @@ sysctl -w vm.drop_caches=2
 sysctl -w vm.drop_caches=3
 ```
 
-### 问题3：
+### 问题3：Unable to lock the administration directory (/var/lib/dpkg/), is another process using it?
 ```
 Unable to lock the administration directory (/var/lib/dpkg/), is another process using it?
 ```
@@ -90,7 +91,7 @@ virsh edit ics-server160
 virsh shutdown ics-server160
 virsh start ics-server160
 ```
-### 问题7：
+### 问题7：you might want to run 'apt-get -f install' to correct these
 ```
  you might want to run 'apt-get -f install' to correct these
 ```
@@ -98,7 +99,7 @@ virsh start ics-server160
 ```
 apt-get --fix-broken install
 ```
-### 问题8：
+### 问题8：cannot *********: Read-only file system
 ```
  cannot *********: Read-only file system
 ```
@@ -107,7 +108,7 @@ apt-get --fix-broken install
 fsck.ext3 -y /dev/xvda2
 mount -o  remount rw /
 ```
-### 问题9：
+### 问题9：Sonar在docker中报错：FORBIDDEN/12/index read-only / allow delete (api)
 ```
  Sonar在docker中报错：FORBIDDEN/12/index read-only / allow delete (api)
 ```
@@ -121,7 +122,7 @@ docker system prune -a -f
 #重启docker的容器
 ```
 
-### 问题10：
+### 问题10：Failed to start XXX.service: Unit XXX.service is masked
 ```
  Failed to start docker-volume-netshare.service: Unit nfs-common.service is masked
 ```
