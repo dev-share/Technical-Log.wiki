@@ -55,7 +55,7 @@ docker network prune
 或
 docker system prune -a -f
 ```
-> 清理none镜像
+> 清理none镜像 docker images|grep none|awk '{print $3}'|xargs docker rmi
 
 6. docker stack发布
 ```
