@@ -55,6 +55,8 @@ docker network prune
 或
 docker system prune -a -f
 ```
+> 清理none镜像
+
 6. docker stack发布
 ```
 docker stack deploy --compose-file kafka-stack2.yml kz
