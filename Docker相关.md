@@ -63,6 +63,10 @@ docker images|grep none|awk '{print $3}'|xargs docker rmi
 ```vim
 docker images|grep nginx-swarm|awk '{printf ("%s:%s\n",$1,$2)}'|xargs docker rmi
 ```
+> 清理私库垃圾
+```vim
+registry garbage-collect /etc/docker/registry/config.yml
+```
 
 6. docker stack发布
 ```
