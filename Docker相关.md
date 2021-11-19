@@ -6,14 +6,18 @@
         "registry-mirrors": ["http://hub-mirror.c.163.com"],
         "insecure-registries":["172.21.32.128:5000"],
         "log-driver":"json-file",
-        "log-opts":{ "max-size" :"50m","max-file":"1"}
+        "log-opts":{ "max-size" :"50m","max-file":"1"},
+	"bip":"10.172.0.1/16",
+	"default-address-pools": [{"base": "10.192.0.1/16","size": 24}]
 }
 
 {
-       "registry-mirrors": ["http://172.21.27.31:6000"],
-       "insecure-registries":["172.21.27.31:5000","172.21.27.31:6000"],
-       "log-driver":"json-file",
-       "log-opts":{ "max-size" :"50m","max-file":"1"}
+	"registry-mirrors": ["http://172.21.27.31:6000"],
+	"insecure-registries":["172.21.32.31:5000","172.21.65.101:5000"],
+	"log-driver":"json-file",
+	"log-opts":{ "max-size" :"50m","max-file":"1"},
+	"bip":"10.172.0.1/16",
+	"default-address-pools": [{"base": "10.192.0.1/16","size": 24}]
 }
 ```
 2. 删除容器和镜像
@@ -241,6 +245,10 @@ docker service update --force
 ### 11. API接口
 ```
 http://172.21.32.182:2375/services?filters={%22label%22:[%22com.docker.stack.namespace=cps%22]}
+```
+### 12. 删除默认网关
+```
+docker network rm docker_gwbridge
 ```
 ## 三、docker集群（Ceph）
 1. 构建ceph目录
