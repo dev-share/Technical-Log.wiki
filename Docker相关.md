@@ -217,11 +217,11 @@ docker service create \
 --mount type=bind,src=//opt/portainer,dst=/data \
 --container-label com.docker.stack.namespace=swarm \
 --label com.docker.stack.namespace=swarm \
-portainer/portainer-ce:2.9.2  \
+portainer/portainer-ce:2.9.3  \
 -H unix:///var/run/docker.sock
 
 #更新镜像
-docker service update --image portainer/portainer-ce:2.9.2 portainer
+docker service update --image portainer/portainer-ce:2.9.3 portainer
 ```
 > 注：错误信息： invalid mount config for type "bind": bind source path does not exist: //opt/portainer，其解决办法：
 ```
