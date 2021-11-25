@@ -1,10 +1,29 @@
 # 一、系统
-## 1.数据源
+## 1.源镜像配置
+OS | Vesion |  Image  | LTS
+-|-|-|-
+Centos | 7 | -| √
+
+##### 查看系统版本
+```
+yum install -y redhat-lsb
+lsb_release -a
+```
+输出
+```
+root@server:~# lsb_release -a
+LSB Version:	:core-4.1-amd64:core-4.1-noarch:cxx-4.1-amd64:cxx-4.1-noarch:desktop-4.1-amd64:desktop-4.1-noarch:languages-4.1-amd64:languages-4.1-noarch:printing-4.1-amd64:printing-4.1-noarch
+Distributor ID:	CentOS
+Description:	CentOS Linux release 7.9 (Final)
+Release:	7.9
+Codename:	Final
+```
+## 2.数据源
 ```
 cd /etc/yum.repos.d
 wget http://mirrors.aliyun.com/repo/Centos-7.repo -O CentOS7-Base-aliyun.repo
 ```
-## 2.更新数据源
+## 3.更新数据源
 ```
 rm -rf /var/cache/yum/*
 yum clean all 
@@ -12,7 +31,7 @@ yum makecache
 yum update -y
 yum upgrade -y
 ```
-## 3.常用插件
+## 4.常用插件
 ```
 yum install -y vim
 yum install -y redhat-lsb
@@ -24,7 +43,7 @@ yum install -y zip
 yum install -y gzip
 yum install -y curl
 ```
-## 4.更改网卡
+## 5.更改网卡
 方式1：
 ```
 cd /usr/lib/udev/rules.d/
@@ -52,7 +71,7 @@ GRUB_CMDLINE_LINUX="crashkernel=auto rhgb net.ifnames=0 biosdevname=0 quiet"
 grub2-mkconfig -o /boot/grub2/grub.cfg
 ```
 >生成启动菜单
-## 5.升级内核
+## 6.升级内核
 ```
 rpm --import http://elrepo.org/RPM-GPG-KEY-elrepo.org
 rpm -Uvh  http://www.elrepo.org/elrepo-release-7.0-4.el7.elrepo.noarch.rpm
