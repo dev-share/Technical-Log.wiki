@@ -88,11 +88,12 @@ docker load -i redmine-v3.4.13.tar
 ```
 8. 查看容器进程与服务
 ```
-echo -e "PID \t `docker stats --no-stream -a| awk 'NR==1'`";\
+echo -e "`docker stats --no-stream -a| awk 'NR==1'`\tPID\t[%CPU %MEM]";\
 for cid in `docker ps|grep -v grep|grep -v CONTAINER |awk '{print $1}'`; do\
-	 pid=`docker top $cid |awk '{if (NR>1){print $2}}'|head -n 1`;\
-	 ctx=`docker stats --no-stream -a| grep $cid |awk -F '\t' '{print $1,$2,$3,$4,$5}'`;\
-	echo -e "$pid \t $ctx";
+	pid=`docker top $cid |awk '{if (NR>1){print $2}}'|head -n 1`;\
+	ctx=`docker stats --no-stream -a| grep $cid |awk -F '\t' '{print $1,$2,$3,$4,$5}'`;\
+	tcx=`top -n 1|grep $pid|awk '{print $10,$11}'`;\
+	echo -e "$ctx\t$pid\t[$tcx]";
 done
 ```
 9. 性能监控
