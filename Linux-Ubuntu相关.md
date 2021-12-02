@@ -19,6 +19,12 @@ Ubuntu | 15.10 | wily   | x
 Ubuntu | 15.04 | vivid  | x
 Ubuntu | 14.04 | trusty | √
 Ubuntu | 12.04 | precise | √
+Debian | 11 | bullseye | x
+Debian | 10 | buster | x
+Debian | 9 | stretch | √
+Debian | 8 | jessie | √
+Debian | 7 | wheezy | x
+Debian | 6 | squeeze | x
 ##### 查看系统版本
 ```
 lsb_release -a
