@@ -19,6 +19,7 @@ Ubuntu | 15.10 | wily   | x
 Ubuntu | 15.04 | vivid  | x
 Ubuntu | 14.04 | trusty | √
 Ubuntu | 12.04 | precise | √
+Debian | - | bookworm | x
 Debian | 11 | bullseye | x
 Debian | 10 | buster | x
 Debian | 9 | stretch | √
