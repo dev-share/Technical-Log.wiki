@@ -195,6 +195,18 @@ apt-get autoremove --purge -y docker-ce docker-ce-cli containerd.io
 rm -rf /var/lib/docker
 rm -rf /etc/docker
 rm -rf /var/lib/containerd
+
+rm -rf /var/cache/apt/archives/docker*
+rm -rf /run/docker*
+rm -rf /sys/class/net/docker0
+rm -rf /sys/devices/virtual/net/docker0
+rm -rf /sys/fs/cgroup/systemd/system.slice/docker.socket
+rm -rf /sys/fs/cgroup/unified/system.slice/docker.socket
+rm -rf /proc/sys/net/*/conf/docker0
+rm -rf /proc/sys/net/*/neigh/docker0
+rm -rf /proc/*/task/*/net/dev_snmp6/docker0
+rm -rf /proc/*/net/dev_snmp6/docker0
+
 systemctl daemon-reload
 #apt-get purge docker.io
 # find / -name docker*
