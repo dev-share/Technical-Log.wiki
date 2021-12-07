@@ -190,38 +190,11 @@ sl
 ## 6.Docker升级
 ```
 systemctl stop docker
-apt-get autoremove --purge -y docker-ce
-rm -rf /usr/share/bash-completion/completions/docker
-rm -rf /usr/bin/docker*
-rm -rf /usr/libexec/docker
-rm -rf /etc/init.d/docker
-rm -rf /etc/default/docker
-rm -rf /etc/init/docker.conf
-rm -rf /run/docker.sock
+apt-get autoremove --purge -y docker-ce docker-ce-cli containerd.io
+
 rm -rf /var/lib/docker
 rm -rf /etc/docker
-rm -rf /var/lib/systemd/deb-systemd-helper-enabled/*/docker*
-rm -rf /var/lib/systemd/deb-systemd-helper-enabled/docker*
-rm -rf /var/crash/docker*
-rm -rf /var/cache/apt/archives/docker*
-rm -rf /usr/share/doc/docker*
-rm -rf /usr/share/fish/vendor_completions.d/docker.fish
-rm -rf /usr/share/man/*/docker*
-rm -rf /usr/lib/systemd/system/docker*
-chattr -R -i /sys/fs/cgroup/*/*/docker*/*
-rm -rf /sys/fs/cgroup/*/*/docker*
-rm -rf /etc/systemd/system/*/docker*
-rm -rf /var/lib/systemd/deb-systemd-helper-enabled/*/containerd*
-rm -rf /var/lib/systemd/deb-systemd-helper-enabled/containerd*
 rm -rf /var/lib/containerd
-rm -rf /usr/share/doc/containerd*
-rm -rf /usr/share/man/*/containerd*
-rm -rf /usr/bin/containerd*
-rm -rf /usr/lib/systemd/system/containerd*
-rm -rf /etc/systemd/system/*/containerd*
-rm -rf /etc/containerd
-rm -rf /run/containerd
-rm -rf /opt/containerd
 systemctl daemon-reload
 #apt-get purge docker.io
 # find / -name docker*
