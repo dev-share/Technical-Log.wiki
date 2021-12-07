@@ -3,7 +3,7 @@
 OS | Vesion |  Image  | LTS
 -|-|-|-
 Ubuntu | 22.04 | -| √
-Ubuntu | 21.10 | -| x
+Ubuntu | 21.10 | impish| x
 Ubuntu | 21.04 | hirsute| x
 Ubuntu | 20.10 | groovy | x
 Ubuntu | 20.04 | focal | √
