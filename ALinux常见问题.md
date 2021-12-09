@@ -133,3 +133,13 @@ systemctl restart nfs-common
 systemctl enable nfs-common
 systemctl is-enabled nfs-common
 ```
+### 问题11：[wget | curl]HTTP request sent, awaiting response... 403 Forbidden
+```
+ HTTP request sent, awaiting response... 403 Forbidden 
+```
+解决办法：
+```
+wget -U NoSuchBrowser/1.0 下载地址
+#例如下载centos系统文件
+wget -U NoSuchBrowser/1.0 https://mirrors.tuna.tsinghua.edu.cn/centos/7/isos/x86_64/CentOS-7-x86_64-Minimal-2009.iso
+```
