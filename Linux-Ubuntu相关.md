@@ -154,6 +154,13 @@ apt-get autoclean -y
 ```
 apt-get autoremove --purge -y xxx
 ```
+> 安装软件
+```
+apt install -y  xxx
+apt install -y  xxx=x.y.z
+#apt install -y  mysql-client=8.0.27-26.9+1ubuntu20.04
+```
+
 > 系统升级
 ```
 apt-get dist-upgrade -y
