@@ -43,6 +43,9 @@ yum install -y zip
 yum install -y gzip
 yum install -y curl
 ```
+```
+yum install -y vim redhat-lsb  net-tools sysstat atsar rpm zip gzip curl
+```
 ## 5.更改网卡
 方式1：
 ```
