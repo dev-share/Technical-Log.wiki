@@ -324,3 +324,13 @@ nfsstat -c, --client
 nfsstat -s, --server
 ```
 > 这里需要注意的是，将文件系统挂载到嵌入式linux目标版时，由于这里使用的ubuntu版本是19的，ubuntu 17.10之后的nfs默认就只支持协议3和协议4，但是uboot默认启动的是协议2，要想让nfs支持协议2，就得在/etc/default/nfs-kernel-server添加RPCNFSDOPTS="--nfs-version 2,3,4 --debug --syslog"，然后重新启动nfs服务。（vim /etc/default/nfs-kernel-server 最后追加）
+
+## 3.Redis 7
+```vim
+curl -fsSL https://packages.redis.io/gpg | sudo gpg --dearmor -o /etc/apt/trusted.gpg.d/ubuntu_redis-io.gpg
+
+echo "deb [signed-by=/etc/apt/trusted.gpg.d/ubuntu_redis-io.gpg] https://packages.redis.io/deb $(lsb_release -cs) main" | sudo tee /etc/apt/sources.list.d/redis-io.list
+
+sudo apt-get update
+sudo apt-get install redis
+```
