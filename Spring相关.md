@@ -30,7 +30,15 @@ AckMode BATCH = org.springframework.kafka.listener.AbstractMessageListenerContai
 @Value("#{${enable.auto.commit}?B(BATCH):B(MANUAL)}")
 private AckMode ackMode;
 ```
-
+4.Spring的填充方法处理
+```java
+@Value("#{'${tagschema.cache.name:}'?.split(',')}")
+private String[] names;
+```
+>配置
+```yml
+tagschema.cache.name=unit05,unit06
+```
 ## 四、Spring xml配置
 1.Spring的枚举
 ```xml
