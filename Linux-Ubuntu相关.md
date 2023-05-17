@@ -148,12 +148,12 @@ apt dist-upgrade -y
 ```
 > 系统清理
 ```
-apt-get autoremove -y
-apt-get autoclean -y
+apt autoremove -y
+apt autoclean -y
 ```
 > 卸载软件
 ```
-apt-get autoremove --purge -y xxx
+apt autoremove --purge -y xxx
 ```
 > 安装软件
 ```
@@ -164,7 +164,7 @@ apt install -y  xxx=x.y.z
 
 > 系统升级
 ```
-apt-get dist-upgrade -y
+apt dist-upgrade -y
 do-release-upgrade
 或
 apt upgrade -y
@@ -176,12 +176,12 @@ do-release-upgrade --allow-third-party -q -d
 ## 3.通用插件
 - 常用插件
 ```vim
-apt-get install -y net-tools sysstat htop glances zip gzip curl aptitude apt-transport-https ca-certificates mercurial  nfs-common dos2unix
+apt install -y net-tools sysstat htop glances zip gzip curl aptitude apt-transport-https ca-certificates mercurial  nfs-common dos2unix
 
 ```
 - JDK安装
 ```vim
-apt-get install -y openjdk-8-jdk-headless openjdk-8-jdk gedit
+apt install -y openjdk-8-jdk-headless openjdk-8-jdk gedit
 ```
 ## 4.兼容依赖安装
 ```
@@ -193,13 +193,13 @@ aptitude install -y docker.io
 - aptitude在删除一个包时，会同时删除本身所依赖的包。这样，系统中不会残留无用的包，整个系统更为干净
 ## 5.彩蛋小货车
 ```
-apt-get install sl
+apt install sl
 sl
 ```
 ## 6.Docker升级
 ```
 systemctl stop docker
-apt-get autoremove --purge -y docker-ce docker-ce-cli containerd.io
+apt autoremove --purge -y docker-ce docker-ce-cli containerd.io
 
 rm -rf /var/lib/docker
 rm -rf /etc/docker
@@ -217,25 +217,25 @@ rm -rf /proc/*/task/*/net/dev_snmp6/docker0
 rm -rf /proc/*/net/dev_snmp6/docker0
 
 systemctl daemon-reload
-#apt-get purge docker.io
+#apt purge docker.io
 # find / -name docker*
-# apt-get install -y docker.io
-# apt-get remove docker docker-engine docker.io containerd runc
+# apt install -y docker.io
+# apt remove docker docker-engine docker.io containerd runc
 curl -fsSL https://get.docker.com/ | sh
 ```
 ```
-apt-get update
-apt-get install -y apt-transport-https ca-certificates curl
+apt update
+apt install -y apt-transport-https ca-certificates curl
 curl -fsSL "https://download.docker.com/linux/ubuntu/gpg" | apt-key add
 #curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo gpg --dearmor -o /etc/apt/trusted.gpg.d/ubuntu_docker.gpg
 #echo "deb [arch=amd64] https://download.docker.com/linux/ubuntu bionic stable" > /etc/apt/sources.list.d/docker.list
 #echo "deb [arch=amd64] https://download.docker.com/linux/ubuntu disco stable" > /etc/apt/sources.list.d/docker.list
 #echo "deb [arch=amd64] https://download.docker.com/linux/ubuntu eoan stable" > /etc/apt/sources.list.d/docker.list
 echo "deb [arch=amd64] https://download.docker.com/linux/ubuntu focal stable" > /etc/apt/sources.list.d/docker.list
-apt-get update
-apt-get install -y --no-install-recommends docker-ce
-#apt-get install -y --no-install-recommends containerd
-#apt-get install -y --no-install-recommends docker-ce  docker-ce-cli containerd
+apt update
+apt install -y --no-install-recommends docker-ce
+#apt install -y --no-install-recommends containerd
+#apt install -y --no-install-recommends docker-ce  docker-ce-cli containerd
 #systemctl daemon-reload & systemctl restart containerd & systemctl restart docker
 docker version
 ```
@@ -245,12 +245,12 @@ ufw disable
 swapoff -a
 ```
 ```
-apt-get update
-apt-get install -y apt-transport-https ca-certificates curl
+apt update
+apt install -y apt-transport-https ca-certificates curl
 curl -fsSL "https://mirrors.aliyun.com/kubernetes/apt/doc/apt-key.gpg" | apt-key add
 echo "deb https://mirrors.aliyun.com/kubernetes/apt/ kubernetes-yakkety main" > /etc/apt/sources.list.d/kubernetes.list
-apt-get update
-apt-get install -y kubelet kubeadm kubectl
+apt update
+apt install -y kubelet kubeadm kubectl
 ```
 ## 8.Microk8s升级
 ```
@@ -281,7 +281,7 @@ curl -sfL https://get.k3s.io | sh -
 # 二、第三方软件
 ## 1.FTP安装
 ```vim
-apt-get install -y vsftpd
+apt install -y vsftpd
 ```
 修改配置(/etc/vsftpd.conf)
 ```vim
@@ -301,7 +301,7 @@ systemctl status vsftpd
 ## 2.nfs共享服务
 - 安装
 ```vim
-apt-get install -y nfs-kernel-server
+apt install -y nfs-kernel-server
 ```
 - 配置(/etc/exports)
 ```vim
