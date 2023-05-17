@@ -2,7 +2,10 @@
 ## 1.源镜像配置
 OS | Vesion |  Image  | LTS
 -|-|-|-
-Ubuntu | 22.04 | -| √
+Ubuntu | 24.04 | - | √
+Ubuntu | 23.04 | lunar| x
+Ubuntu | 22.10 | kinetic| x
+Ubuntu | 22.04 | jammy | √
 Ubuntu | 21.10 | impish| x
 Ubuntu | 21.04 | hirsute| x
 Ubuntu | 20.10 | groovy | x
@@ -35,7 +38,7 @@ lsb_release -a
 root@server:~# lsb_release -a
 No LSB modules are available.
 Distributor ID:	Ubuntu
-Description:	Ubuntu 20.04.1 LTS
+Description:	Ubuntu 20.04.6 LTS
 Release:	20.04
 Codename:	focal
 ```
@@ -43,70 +46,35 @@ Codename:	focal
 vim /etc/apt/sources.list
 ```
 > 默认源：http://archive.ubuntu.com/ubuntu
-### v16.04
+### v22.04
 ```
-# tsinghua
-deb https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ xenial main restricted universe multiverse
-deb https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ xenial-updates main restricted universe multiverse
-deb https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ xenial-backports main restricted universe multiverse
-deb https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ xenial-security main restricted universe multiverse
-# deb https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ xenial-proposed main restricted universe multiverse
+#tsinghua
+deb http://mirrors.tuna.tsinghua.edu.cn/ubuntu/ jammy main restricted universe multiverse
+deb http://mirrors.tuna.tsinghua.edu.cn/ubuntu/ jammy-updates main restricted universe multiverse
+deb http://mirrors.tuna.tsinghua.edu.cn/ubuntu/ jammy-backports main restricted universe multiverse
+deb http://mirrors.tuna.tsinghua.edu.cn/ubuntu/ jammy-security main restricted universe multiverse
+#deb http://mirrors.tuna.tsinghua.edu.cn/ubuntu/ jammy-proposed main restricted universe multiverse
 
-# aliyun
-deb http://mirrors.aliyun.com/ubuntu/ xenial main
-deb http://mirrors.aliyun.com/ubuntu/ xenial-updates main
-deb http://mirrors.aliyun.com/ubuntu/ xenial universe
-deb http://mirrors.aliyun.com/ubuntu/ xenial-updates universe
-deb http://mirrors.aliyun.com/ubuntu/ xenial-security main
-deb http://mirrors.aliyun.com/ubuntu/ xenial-security universe
-```
-### v18.04
-```
-# tsinghua
-deb https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ bionic main restricted universe multiverse
-deb https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ bionic-updates main restricted universe multiverse
-deb https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ bionic-backports main restricted universe multiverse
-deb https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ bionic-security main restricted universe multiverse
-# deb https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ bionic-proposed main restricted universe multiverse
+#aliyun
+deb http://mirrors.aliyun.com/ubuntu/ jammy main restricted universe multiverse
+deb http://mirrors.aliyun.com/ubuntu/ jammy-security main restricted universe multiverse
+deb http://mirrors.aliyun.com/ubuntu/ jammy-updates main restricted universe multiverse
+deb http://mirrors.aliyun.com/ubuntu/ jammy-backports main restricted universe multiverse
+#deb http://mirrors.aliyun.com/ubuntu/ jammy-proposed main restricted universe multiverse
 
-# aliyun
-deb http://mirrors.aliyun.com/ubuntu/ bionic main restricted universe multiverse
-deb http://mirrors.aliyun.com/ubuntu/ bionic-security main restricted universe multiverse
-deb http://mirrors.aliyun.com/ubuntu/ bionic-updates main restricted universe multiverse
-deb http://mirrors.aliyun.com/ubuntu/ bionic-proposed main restricted universe multiverse
-deb http://mirrors.aliyun.com/ubuntu/ bionic-backports main restricted universe multiverse
-```
-### v19.04
-```
-# tsinghua
-deb https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ disco main restricted universe multiverse
-deb https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ disco-updates main restricted universe multiverse
-deb https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ disco-backports main restricted universe multiverse
-deb https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ disco-security main restricted universe multiverse
-# deb https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ disco-proposed main restricted universe multiverse
+#tencent
+deb http://mirrors.cloud.tencent.com/ubuntu/ jammy main restricted universe multiverse
+deb http://mirrors.cloud.tencent.com/ubuntu/ jammy-security main restricted universe multiverse
+deb http://mirrors.cloud.tencent.com/ubuntu/ jammy-updates main restricted universe multiverse
+deb http://mirrors.cloud.tencent.com/ubuntu/ jammy-backports main restricted universe multiverse
+#deb http://mirrors.cloud.tencent.com/ubuntu/ jammy-proposed main restricted universe multiverse
 
-# aliyun
-deb http://mirrors.aliyun.com/ubuntu/ disco main restricted universe multiverse
-deb http://mirrors.aliyun.com/ubuntu/ disco-security main restricted universe multiverse
-deb http://mirrors.aliyun.com/ubuntu/ disco-updates main restricted universe multiverse
-deb http://mirrors.aliyun.com/ubuntu/ disco-proposed main restricted universe multiverse
-deb http://mirrors.aliyun.com/ubuntu/ disco-backports main restricted universe multiverse
-```
-### v19.10
-```
-# tsinghua
-deb https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ eoan main restricted universe multiverse
-deb https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ eoan-updates main restricted universe multiverse
-deb https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ eoan-backports main restricted universe multiverse
-deb https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ eoan-security main restricted universe multiverse
-# deb https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ eoan-proposed main restricted universe multiverse
-
-# aliyun
-deb http://mirrors.aliyun.com/ubuntu/ eoan main restricted universe multiverse
-deb http://mirrors.aliyun.com/ubuntu/ eoan-security main restricted universe multiverse
-deb http://mirrors.aliyun.com/ubuntu/ eoan-updates main restricted universe multiverse
-deb http://mirrors.aliyun.com/ubuntu/ eoan-proposed main restricted universe multiverse
-deb http://mirrors.aliyun.com/ubuntu/ eoan-backports main restricted universe multiverse
+# 163
+deb http://mirrors.163.com/ubuntu/ jammy main restricted universe multiverse
+deb http://mirrors.163.com/ubuntu/ jammy-security main restricted universe multiverse
+deb http://mirrors.163.com/ubuntu/ jammy-updates main restricted universe multiverse
+deb http://mirrors.163.com/ubuntu/ jammy-backports main restricted universe multiverse
+#deb http://mirrors.163.com/ubuntu/ jammy-proposed main restricted universe multiverse
 ```
 ### v20.04
 ```
@@ -138,12 +106,45 @@ deb http://mirrors.163.com/ubuntu/ focal-updates main restricted universe multiv
 deb http://mirrors.163.com/ubuntu/ focal-backports main restricted universe multiverse
 #deb http://mirrors.163.com/ubuntu/ focal-proposed main restricted universe multiverse
 ```
+### v18.04
+```
+# tsinghua
+deb https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ bionic main restricted universe multiverse
+deb https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ bionic-updates main restricted universe multiverse
+deb https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ bionic-backports main restricted universe multiverse
+deb https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ bionic-security main restricted universe multiverse
+# deb https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ bionic-proposed main restricted universe multiverse
+
+# aliyun
+deb http://mirrors.aliyun.com/ubuntu/ bionic main restricted universe multiverse
+deb http://mirrors.aliyun.com/ubuntu/ bionic-security main restricted universe multiverse
+deb http://mirrors.aliyun.com/ubuntu/ bionic-updates main restricted universe multiverse
+deb http://mirrors.aliyun.com/ubuntu/ bionic-proposed main restricted universe multiverse
+deb http://mirrors.aliyun.com/ubuntu/ bionic-backports main restricted universe multiverse
+```
+### v16.04
+```
+# tsinghua
+deb https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ xenial main restricted universe multiverse
+deb https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ xenial-updates main restricted universe multiverse
+deb https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ xenial-backports main restricted universe multiverse
+deb https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ xenial-security main restricted universe multiverse
+# deb https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ xenial-proposed main restricted universe multiverse
+
+# aliyun
+deb http://mirrors.aliyun.com/ubuntu/ xenial main
+deb http://mirrors.aliyun.com/ubuntu/ xenial-updates main
+deb http://mirrors.aliyun.com/ubuntu/ xenial universe
+deb http://mirrors.aliyun.com/ubuntu/ xenial-updates universe
+deb http://mirrors.aliyun.com/ubuntu/ xenial-security main
+deb http://mirrors.aliyun.com/ubuntu/ xenial-security universe
+```
 ## 2.软件更新/系统全部更新
 ```
-apt-get clean all
-apt-get update --fix-missing
+apt clean all
+apt update --fix-missing
 apt list --upgradable
-apt-get dist-upgrade -y
+apt dist-upgrade -y
 ```
 > 系统清理
 ```
@@ -170,7 +171,8 @@ apt upgrade -y
 do-release-upgrade --allow-third-party -q -d
 ```
 > 若版本不是LTS，无法升级则修改源为低版本的LTS再升级
-- 关闭防火墙：通过crontab -e添加@reboot systemctl stop ufw  > /dev/null 2>&1进行关闭（/var/spool/cron/crontabs/root）
+>
+> - 关闭防火墙：通过crontab -e添加@reboot systemctl stop ufw  > /dev/null 2>&1进行关闭（/var/spool/cron/crontabs/root）
 ## 3.通用插件
 - 常用插件
 ```vim
@@ -324,13 +326,3 @@ nfsstat -c, --client
 nfsstat -s, --server
 ```
 > 这里需要注意的是，将文件系统挂载到嵌入式linux目标版时，由于这里使用的ubuntu版本是19的，ubuntu 17.10之后的nfs默认就只支持协议3和协议4，但是uboot默认启动的是协议2，要想让nfs支持协议2，就得在/etc/default/nfs-kernel-server添加RPCNFSDOPTS="--nfs-version 2,3,4 --debug --syslog"，然后重新启动nfs服务。（vim /etc/default/nfs-kernel-server 最后追加）
-
-## 3.Redis 7
-```vim
-curl -fsSL https://packages.redis.io/gpg | sudo gpg --dearmor -o /etc/apt/trusted.gpg.d/ubuntu_redis-io.gpg
-
-echo "deb [signed-by=/etc/apt/trusted.gpg.d/ubuntu_redis-io.gpg] https://packages.redis.io/deb $(lsb_release -cs) main" | sudo tee /etc/apt/sources.list.d/redis-io.list
-
-sudo apt-get update
-sudo apt-get install redis
-```
