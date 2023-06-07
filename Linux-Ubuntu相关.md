@@ -161,7 +161,14 @@ apt install -y  xxx
 apt install -y  xxx=x.y.z
 #apt install -y  mysql-client=8.0.27-26.9+1ubuntu20.04
 ```
+> 桌面版设置
+```
+#中文版(设置->区域与语言->中文)
+apt install language-pack-zh-hans language-pack-gnome-zh-hans language-pack-zh-hans-base language-pack-gnome-zh-hans-base
 
+#分辨率设置(GRUB_GFXMODE=1920x1080)
+vim /etc/default/grub
+```
 > 系统升级
 ```
 apt dist-upgrade -y
