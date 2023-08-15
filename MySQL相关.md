@@ -1,4 +1,4 @@
-# 一.MySQL配置
+# 一.MySQL配置(Windows)
 1. 下载
 [纯净版](http://ftp.ntu.edu.tw/MySQL/Downloads/MySQL-8.0/mysql-8.0.28-winx64.msi)
 [完全版](https://cdn.mysql.com//Downloads/MySQLInstaller/mysql-installer-community-8.0.31.0.msi)
